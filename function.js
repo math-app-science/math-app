@@ -1,0 +1,4669 @@
+window.MathProblems = window.MathProblems || {};
+
+window.MathProblems["関数"] = {
+
+        "変域": {
+            level: "公立",
+            formula: "変域 <br>" +
+                     "変域の問題では，必ずグラフをかくこと。<br>" +
+                     "定義域…x の変域　　値域…y の変域",
+            generateRandom: function() {
+                const patterns = [
+                    function() {
+                        const aChoices = [0.5, 1, 2, 3, 1/3];
+                        const a = aChoices[Math.floor(Math.random() * aChoices.length)];
+                        const x1 = -(Math.floor(Math.random() * 3) + 2);
+                        const x2 = Math.floor(Math.random() * 3) + 2;
+                        const maxAbsX = Math.max(Math.abs(x1), x2);
+                        const maxYVal = Math.round(a * maxAbsX * maxAbsX * 10) / 10;
+                        const graphSvg = createFunctionGraphSVG("quadratic", a, x1, x2);
+                        
+                        return {
+                            problem: `与えられた関数 \\(y = ax^2\\) において，\\(${x1} \\leqq x \\leqq ${x2}\\) における \\(y\\) の変域は \\(0 \\leqq y \\leqq ${maxYVal}\\) であった。\\(a\\) の値を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. <strong>変域の問題では必ずグラフをかく</strong>ことが基本です。<br>` +
+                                         `2. \\(x\\) の変域が \\(${x1} \\leqq x \\leqq ${x2}\\) で、\\(y\\) の変域が \\(0\\) を含む \\(0 \\leqq y \\leqq ${maxYVal}\\) であることから、グラフは上に開く放物線（\\(a > 0\\)）であり、\\(x = 0\\) のときに最小値 \\(0\\) をとることがわかります。<br>` +
+                                         `3. \\(x\\) の絶対値が大きい方の端のとき、最大値 \\(y = ${maxYVal}\\) をとります。<br>` +
+                                         `4. \\(y = ax^2\\) に代入して \\(a\\) を求めます。<br>` +
+                                         `　\\(${maxYVal} = a \\times (${maxAbsX})^2 \\implies ${maxAbsX * maxAbsX}a = ${maxYVal} \\implies a = ${a === 0.5 ? "\\frac{1}{2}" : (a === 1/3 ? "\\frac{1}{3}" : a)}\\)`
+                        };
+                    },
+                    function() {
+                        const aChoices = [-0.5, -1, -2, -3];
+                        const a = aChoices[Math.floor(Math.random() * aChoices.length)];
+                        const x1 = -(Math.floor(Math.random() * 2) + 2);
+                        const x2 = Math.floor(Math.random() * 2) + 2;
+                        const maxAbsX = Math.max(Math.abs(x1), x2);
+                        const minYVal = Math.round(a * maxAbsX * maxAbsX);
+                        const graphSvg = createFunctionGraphSVG("quadratic", a, x1, x2);
+                        
+                        return {
+                            problem: `関数 \\(y = ax^2\\) について，\\(${x1} \\leqq x \\leqq ${x2}\\) のときの \\(y\\) の変域は \\(${minYVal} \\leqq y \\leqq 0\\) である。\\(a\\) の値を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. <strong>変域の問題では必ずグラフをかく</strong>こと。<br>` +
+                                         `2. \\(y\\) の変域が \\(${minYVal} \\leqq y \\leqq 0\\) であるため、グラフは下に開く放物線（\\(a < 0\\)）であり、\\(x = 0\\) のときに最大値 \\(0\\) をとります。<br>` +
+                                         `3. \\(x\\) の絶対値が大きい方の端のとき、最小値 \\(y = ${minYVal}\\) をとります。<br>` +
+                                         `4. \\(y = ax^2\\) に代入して \\(a\\) を求めます。<br>` +
+                                         `　\\(${minYVal} = a \\times (${maxAbsX})^2 \\implies ${maxAbsX * maxAbsX}a = ${minYVal} \\implies a = ${a}\\)`
+                        };
+                    },
+                    function() {
+                        const a = Math.floor(Math.random() * 2) + 1;
+                        const x1 = Math.floor(Math.random() * 2) + 1;
+                        const x2 = x1 + Math.floor(Math.random() * 2) + 1;
+                        const y1 = a * x1 * x1, y2 = a * x2 * x2;
+                        const graphSvg = createFunctionGraphSVG("quadratic", a, x1, x2);
+
+                        return {
+                            problem: `関数 \\(y = ${a === 1 ? "" : a}x^2\\) において、\\(${x1} \\leqq x \\leqq ${x2}\\) のときの \\(y\\) の変域を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. <strong>変域の問題では必ずグラフをかく</strong>。<br>` +
+                                         `2. \\(x\\) の変域 \\(${x1} \\leqq x \\leqq ${x2}\\) は \\(0\\) を含まず、ともに正の範囲にあります。<br>` +
+                                         `3. \\(x = ${x1}\\) のとき最小値 \\(${y1}\\)、\\(x = ${x2}\\) のとき最大値 \\(${y2}\\) をとります。<br>` +
+                                         `4. したがって、求める \\(y\\) の変域は \\(\\mathbf{${y1} \\leqq y \\leqq ${y2}}\\) です。`
+                        };
+                    },
+                    function() {
+                        const kChoices = [4, 6, 8, 12, -4, -6, -8, -12];
+                        const k = kChoices[Math.floor(Math.random() * kChoices.length)];
+                        let x1, x2;
+                        if (Math.random() < 0.5) {
+                            x1 = Math.floor(Math.random() * 2) + 1;
+                            x2 = x1 + Math.floor(Math.random() * 2) + 2;
+                        } else {
+                            x2 = -(Math.floor(Math.random() * 2) + 1);
+                            x1 = x2 - (Math.floor(Math.random() * 2) + 2);
+                        }
+                        const y1 = Math.round((k / x1) * 10) / 10;
+                        const y2 = Math.round((k / x2) * 10) / 10;
+                        const minY = Math.min(y1, y2);
+                        const maxY = Math.max(y1, y2);
+                        const graphSvg = createFunctionGraphSVG("inverse", k, x1, x2);
+
+                        let kStr = k;
+                        return {
+                            problem: `関数 \\(y = \\frac{${kStr}}{x}\\) について、\\(${x1} \\leqq x \\leqq ${x2}\\) のときの \\(y\\) の変域を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. <strong>変域の問題では必ずグラフをかく</strong>ことが基本です。<br>` +
+                                         `2. 反比例のグラフは双曲線になります。\\(x\\) の変域 \\(${x1} \\leqq x \\leqq ${x2}\\) における \\(y\\) の値の両端を計算します。<br>` +
+                                         `　\\(x = ${x1}\\) のとき \\(y = \\frac{${kStr}}{${x1}} = ${y1}\\)<br>` +
+                                         `　\\(x = ${x2}\\) のとき \\(y = \\frac{${kStr}}{${x2}} = ${y2}\\)<br>` +
+                                         `3. グラフの形状から、この区間内での \\(y\\) の値の最小値と最大値を求めると、<br>` +
+                                         `　求める \\(y\\) の変域は \\(\\mathbf{${minY} \\leqq y \\leqq ${maxY}}\\) となります。`
+                        };
+                    },
+                    function() {
+                        const a = (Math.floor(Math.random() * 4) + 1) * (Math.random() < 0.5 ? 1 : -1);
+                        const b = Math.floor(Math.random() * 7) - 3;
+                        const x1 = Math.floor(Math.random() * 5) - 3;
+                        const x2 = x1 + Math.floor(Math.random() * 3) + 1;
+                        const y1 = a * x1 + b;
+                        const y2 = a * x2 + b;
+                        const minY = Math.min(y1, y2);
+                        const maxY = Math.max(y1, y2);
+                        const graphSvg = createFunctionGraphSVG("linear", a, x1, x2);
+                        const aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                        const bStr = b === 0 ? "" : (b > 0 ? "+ " + b : "- " + Math.abs(b));
+
+                        return {
+                            problem: `一次関数 \\(y = ${aStr}x ${bStr}\\) について、\\(${x1} \\leqq x \\leqq ${x2}\\) のときの \\(y\\) の変域を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. <strong>変域の問題では必ずグラフをかく</strong>こと。<br>` +
+                                         `2. 一次関数は直線なので、\\(x\\) の変域の両端（ \\(x = ${x1}\\)、\\(x = ${x2}\\) ）のときに対称的に最大・最小をとります。<br>` +
+                                         `　\\(x = ${x1}\\) のとき \\(y = ${a}(${x1}) ${b >= 0 ? "+ " + b : "- " + Math.abs(b)} = ${y1}\\)<br>` +
+                                         `　\\(x = ${x2}\\) のとき \\(y = ${a}(${x2}) ${b >= 0 ? "+ " + b : "- " + Math.abs(b)} = ${y2}\\)<br>` +
+                                         `3. したがって、求める \\(y\\) の変域は \\(\\mathbf{${minY} \\leqq y \\leqq ${maxY}}\\) です。`
+                        };
+                    },
+                    function() {
+                        const a = Math.floor(Math.random() * 3) + 1;
+                        const x1 = 1, x2 = 4;
+                        const yMin = Math.floor(Math.random() * 5) - 2;
+                        const yMax = yMin + a * (x2 - x1);
+                        const b = yMin - a * x1;
+                        const graphSvg = createFunctionGraphSVG("linear", a, x1, x2);
+                        const aStr = a === 1 ? "" : a;
+
+                        return {
+                            problem: `一次関数 \\(y = ax + b\\) において、\\(${x1} \\leqq x \\leqq ${x2}\\) のときの \\(y\\) の変域が \\(${yMin} \\leqq y \\leqq ${yMax}\\) である。 \\(a, b\\) の値を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. \\(a > 0\\) のとき、\\(x\\) が最小のときに \\(y\\) も最小、\\(x\\) が最大のときに \\(y\\) も最大となります。<br>` +
+                                         `2. よって、\\(x = ${x1}\\) のとき \\(y = ${yMin}\\)、\\(x = ${x2}\\) のとき \\(y = ${yMax}\\) となる1次関数の式を求めます。<br>` +
+                                         `3. 変化の割合（傾き \\(a\\)）は、\\(a = \\frac{${yMax} - (${yMin})}{${x2} - (${x1})} = ${a}\\)<br>` +
+                                         `4. \\(y = ${aStr}x + b\\) に \\((${x1}, ${y1})\\) を代入すると、\\(${yMin} = ${a} \\times ${x1} + b \\implies b = ${b}\\)<br>` +
+                                         `5. したがって、\\(\\mathbf{a = ${a}, b = ${b}}\\) となります。`
+                        };
+                    },
+                    function() {
+                        const absA = Math.floor(Math.random() * 2) + 2; 
+                        const xMin = -2, xMax = 3;
+                        const yLow = -6, yHigh = yLow + absA * (xMax - xMin);
+                        const graphSvg = createFunctionGraphSVG("linear", absA, xMin, xMax);
+
+                        return {
+                            problem: `一次関数 \\(y = ax + b\\) において、\\(${xMin} \\leqq x \\leqq ${xMax}\\) のときの \\(y\\) の変域が \\(${yLow} \\leqq y \\leqq ${yHigh}\\) である。このような \\(a, b\\) の組をすべて求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. <strong>傾き \\(a\\) の正負（増加・減少）が問題文の条件から指定されていない</strong>ため、2つの場合（\\(a > 0\\) の場合と \\(a < 0\\) の場合）に分けて考える必要があります。<br>` +
+                                         `2. <strong>① \\(a > 0\\) の場合：</strong><br>` +
+                                         `　\\(x = ${xMin}\\) のとき \\(y = ${yLow}\\)、\\(x = ${xMax}\\) のとき \\(y = ${yHigh}\\) となります。<br>` +
+                                         `　これを解くと、\\(a = ${absA}, b = ${yLow + absA * Math.abs(xMin)}\\)<br>` +
+                                         `3. <strong>② \\(a < 0\\) の場合：</strong><br>` +
+                                         `　\\(x = ${xMin}\\) のとき \\(y = ${yHigh}\\)、\\(x = ${xMax}\\) のとき \\(y = ${yLow}\\) となります。<br>` +
+                                         `　これを解くと、\\(a = -${absA}, b = ${yHigh - absA * Math.abs(xMin)}\\)<br>` +
+                                         `4. したがって、答えは \\(\\mathbf{a = ${absA}, b = ${yLow + absA * Math.abs(xMin)}} \\) および \\( \\mathbf{a = -${absA}, b = ${yHigh - absA * Math.abs(xMin)}}\\) の2通りになります。`
+                        };
+                    }
+                ];
+                return patterns[Math.floor(Math.random() * patterns.length)]();
+            },
+            problem: "与えられた関数 \\(y = ax^2\\) において，\\(-3 \\leqq x \\leqq 4\\) における \\(y\\) の変域は \\(0 \\leqq y \\leqq 8\\) であった。\\(a\\) の値を求めなさい。" + createFunctionGraphSVG("quadratic", 0.5, -3, 4),
+            explanation: "【解説】<br>" +
+                         "1. <strong>変域の問題では必ずグラフをかく</strong>こと。<br>" +
+                         "2. 定義域（\\(x\\) の変域）と値域（\\(y\\) の変域）の関係を確認します。<br>" +
+                         "3. \\(x = 4\\) のとき \\(y = 8\\) となるので、\\(8 = a \\times 4^2 \\implies 16a = 8 \\implies a = \\frac{1}{2}\\) です。"
+        },
+        
+        "変化の割合": {
+            level: "公立",
+            formula: "【変化の割合の基本】<br>" +
+                     "・<strong>変化の割合</strong> = \\(\\frac{yの増加量}{xの増加量} = \\frac{y_2 - y_1}{x_2 - x_1}\\)<br>" +
+                     "・<strong>1次関数 \\(y = ax + b\\)</strong>：区間にかかわらず、変化の割合は常に一定で傾き \\(a\\) に等しい。<br>" +
+                     "・<strong>反比例 \\(y = \\frac{a}{x}\\)</strong>：変化の割合は一定ではなく、\\(\\frac{y_2 - y_1}{x_2 - x_1}\\) の定義通りに計算して求める。<br>" +
+                     "・<strong>2次関数 \\(y = ax^2\\)</strong>：\\(x\\) が \\(p\\) から \\(q\\) まで変化するときの変化の割合は \\(a(p + q)\\)",
+            generateRandom: function() {
+                const patterns = [
+                    function() {
+                        const a = Math.floor(Math.random() * 2) + 1;
+                        const x1 = -(Math.floor(Math.random() * 3) + 2);
+                        const x2 = Math.floor(Math.random() * 3) + 1;
+                        const m = a * (x1 + x2), n = Math.floor(Math.random() * 10) - 5;
+                        const mStr = m === 1 ? "" : (m === -1 ? "-" : m);
+                        const nStr = n === 0 ? "" : (n > 0 ? "+ " + n : "- " + Math.abs(n));
+                        const graphSvg = createFunctionGraphSVG("quadratic", a, x1, x2);
+
+                        return {
+                            problem: `\\(x\\) が \\(${x1}\\) から \\(${x2}\\) まで変化するとき、\\(y = ${a === 1 ? "" : a}x^2\\) と \\(y = ${mStr}x ${nStr}\\) の変化の割合が一致した。\\(a\\) の値を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. \\(y = ${a === 1 ? "" : a}x^2\\) における変化の割合は、\\(a(p + q)\\) より、<br>　\\(${a}((${x1}) + (${x2})) = ${a * (x1 + x2)}\\<br>` +
+                                         `2. 1次関数 \\(y = ${mStr}x ${nStr}\\) の変化の割合は常に傾きと等しいため \\(${m}\\) です。<br>` +
+                                         `3. 変化の割合が一致することから、<br>　\\(${a * (x1 + x2)}a = ${m} \\implies a = ${a}\\)`
+                        };
+                    },
+                    function() {
+                        const a = Math.floor(Math.random() * 2) + 2;
+                        const p = Math.floor(Math.random() * 3) + 1;
+                        const q = p + (Math.floor(Math.random() * 2) + 1);
+                        const yp = a * p * p, yq = a * q * q;
+                        const ansRate = a * (p + q);
+                        const graphSvg = createFunctionGraphSVG("quadratic", a, p, q);
+
+                        return {
+                            problem: `関数 \\(y = ${a}x^2\\) について、\\(x\\) が \\(${p}\\) から \\(${q}\\) まで変化するときの変化の割合を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. \\(x = ${p}\\) のとき \\(y = ${a} \\times ${p}^2 = ${yp}\\)、\\(x = ${q}\\) のとき \\(y = ${a} \\times ${q}^2 = ${yq}\\) です。<br>` +
+                                         `2. 変化の割合の公式 \\(\\frac{yの増加量}{xの増加量}\\) に代入します。<br>` +
+                                         `　\\(\\frac{${yq} - ${yp}}{${q} - ${p}} = \\frac{${yq - yp}}{${q - p}} = ${ansRate}\\)<br>` +
+                                         `（※ \\(y = ax^2\\) の変化の割合の公式 \\(a(p + q)\\) を使うと \\(${a} \\times (${p} + ${q}) = ${ansRate}\\) と一発で求まります）`
+                        };
+                    },
+                    function() {
+                        const a = Math.floor(Math.random() * 5) - 2 || 3;
+                        const b = Math.floor(Math.random() * 10) - 5;
+                        const x1 = Math.floor(Math.random() * 3);
+                        const x2 = x1 + Math.floor(Math.random() * 3) + 1;
+                        const aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                        const bStr = b === 0 ? "" : (b > 0 ? "+ " + b : "- " + Math.abs(b));
+                        const graphSvg = createFunctionGraphSVG("linear", a, x1, x2);
+
+                        return {
+                            problem: `1次関数 \\(y = ${aStr}x ${bStr}\\) について、\\(x\\) が \\(${x1}\\) から \\(${x2}\\) まで変化するときの変化の割合を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. 1次関数 \\(y = ax + b\\) の変化の割合は、区間にかかわらず<strong>常に一定で傾き \\(a\\)</strong>に等しくなります。<br>` +
+                                         `2. したがって、この関数の変化の割合は \\(\\mathbf{${a}}\\) です。`
+                        };
+                    },
+                    function() {
+                        const k = 12;
+                        const pairs = [{ p: 2, q: 6 }, { p: 3, q: 4 }, { p: 1, q: 4 }, { p: 2, q: 4 }];
+                        const pair = pairs[Math.floor(Math.random() * pairs.length)];
+                        const p = pair.p, q = pair.q;
+                        const yp = k / p, yq = k / q;
+                        const ans = (yq - yp) / (q - p);
+                        const graphSvg = createFunctionGraphSVG("inverse", k, p, q);
+
+                        return {
+                            problem: `反比例 \\(y = \\frac{${k}}{x}\\) について、\\(x\\) が \\(${p}\\) から \\(${q}\\) まで変化するときの変化の割合を求めなさい。` + graphSvg,
+                            explanation: `【解説】<br>` +
+                                         `1. \\(x = ${p}\\) のとき \\(y = \\frac{${k}}{${p}} = ${yp}\\)、\\(x = ${q}\\) のとき \\(y = \\frac{${k}}{${q}} = ${yq}\\) です。<br>` +
+                                         `2. 変化の割合の公式 \\(\\frac{yの増加量}{xの増加量}\\) に代入して計算します。<br>` +
+                                         `　\\(\\frac{${yq} - ${yp}}{${q} - ${p}} = \\frac{${yq - yp}}{${q - p}} = \\mathbf{${ans}}\\) `
+                        };
+                    }
+                ];
+                return patterns[Math.floor(Math.random() * patterns.length)]();
+            },
+            problem: "\\(x\\) が \\(-3\\) から \\(1\\) まで变化するとき、 \\(y = ax^2\\) と \\(y = 6x - 4\\) の変化の割合が一致した。\\(a\\) の値を求めなさい。",
+            explanation: "【解説】<br>" +
+                         "1. \\(y = ax^2\\) における変化の割合は \\(a(p + q)\\) より、\\(a((-3) + 1) = -2a\\) です。<br>" +
+                         "2. 1次関数 \\(y = 6x - 4\\) の変化の割合は常に傾きと等しいため \\(6\\) です。<br>" +
+                         "3. 変化の割合が一致することから、\\(-2a = 6 \\implies a = -3\\) と求まります。"
+        },
+          "一次関数の式決定": {
+            level: "基礎",
+            formula: "【一次関数の式決定の基本方針】<br>" +
+                     "・基本形：\\( y = ax + b \\) （\\(a\\) は傾き、\\(b\\) は切片）<br>" +
+                     "・点 \\((p, q)\\) を通る直線の公式：\\( y = m(x - p) + q \\)<br>" +
+                     "・2点を通る直線：変化の割合（傾き）を求めた後、どちらかの座標を代入して \\(b\\) を求める。<br>" +
+                     "・平行な直線：**傾きが同じ**になる。<br>" +
+                     "・垂直な直線：傾きの積が \\(-1\\)（つまり、傾きが**逆数の符号違い**になる）。",
+            generateRandom: function() {
+                const patterns = [
+                    function() {
+                        const a = Math.floor(Math.random() * 5) - 2 || 2; 
+                        const p = Math.floor(Math.random() * 7) - 3;      
+                        const q = Math.floor(Math.random() * 10) - 5;     
+                        const b = q - a * p;
+                        const aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                        return {
+                            problem: `点 \\((${p}, ${q})\\) を通り、傾きが \\(${a}\\) の直線の方程式を求めなさい。`,
+                            explanation: `【解説】<br>` +
+                                         `1. 求める直線の式を \\( y = ${aStr}x + b \\) とおきます。<br>` +
+                                         `2. \\( x = ${p}, y = ${q} \\) を代入して \\( b \\) を求めます。<br>` +
+                                         `　\\(${q} = ${a} \\times (${p}) + b \\implies b = ${b}\\)<br>` +
+                                         `3. したがって、求める直線の方程式は \\( y = ${aStr}x ${b >= 0 ? "+ " + b : "- " + Math.abs(b)} \\) です。`
+                        };
+                    },
+                    function() {
+                        const b = Math.floor(Math.random() * 10) - 5;     
+                        const p = Math.floor(Math.random() * 6) - 3 || 1; 
+                        const q_val = Math.floor(Math.random() * 10) - 5;
+                        const a = (q_val - b) / p;
+                        const aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                        return {
+                            problem: `切片が \\(${b}\\) で、点 \\((${p}, ${q_val})\\) を通る直線の方程式を求めなさい。`,
+                            explanation: `【解説】<br>` +
+                                         `1. 求める直線の式を \\( y = ax + ${b} \\) とおきます。<br>` +
+                                         `2. \\( x = ${p}, y = ${q_val} \\) を代入して \\( a \\) を求めます。<br>` +
+                                         `　\\(${q_val} = a \\times ${p} + ${b} \\implies ${p}a = ${q_val - b} \\implies a = ${a}\\)<br>` +
+                                         `3. したがって、求める直線の方程式は \\( y = ${aStr}x ${b >= 0 ? "+ " + b : "- " + Math.abs(b)} \\) です。`
+                        };
+                    },
+                    function() {
+                        const x1 = Math.floor(Math.random() * 5) - 2;
+                        const y1 = Math.floor(Math.random() * 10) - 5;
+                        let x2;
+                        do { x2 = Math.floor(Math.random() * 5) - 2; } while (x2 === x1);
+                        const y2 = Math.floor(Math.random() * 10) - 5;
+                        const a = (y2 - y1) / (x2 - x1);
+                        const b = y1 - a * x1;
+                        const aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                        return {
+                            problem: `2点 \\((${x1}, ${y1})\\)、\\((${x2}, ${y2})\\) を通る直線の方程式を求めなさい。`,
+                            explanation: `【解説】<br>` +
+                                         `1. 変化の割合（傾き \\(a\\)）を求めます。<br>` +
+                                         `　\\(a = \\frac{${y2} - (${y1})}{${x2} - (${x1})} = \\frac{${y2 - y1}}{${x2 - x1}} = ${a}\\)<br>` +
+                                         `2. \\( y = ${aStr}x + b \\) に \\( (${x1}, ${y1}) \\) を代入して \\( b \\) を求めます。<br>` +
+                                         `　\\(${y1} = ${a} \\times (${x1}) + b \\implies b = ${b}\\)<br>` +
+                                         `3. したがって、求める直線の方程式は \\( y = ${aStr}x ${b >= 0 ? "+ " + b : "- " + Math.abs(b)} \\) です。`
+                        };
+                    },
+                    function() {
+                        const baseA = Math.floor(Math.random() * 5) - 2 || 2;
+                        const baseB = Math.floor(Math.random() * 10) - 5;
+                        const p = Math.floor(Math.random() * 7) - 3;
+                        const q = Math.floor(Math.random() * 10) - 5;
+                        const newB = q - baseA * p;
+                        const baseAStr = baseA === 1 ? "" : (baseA === -1 ? "-" : baseA);
+                        return {
+                            problem: `直線 \\( y = ${baseAStr}x ${baseB >= 0 ? "+ " + baseB : "- " + Math.abs(baseB)} \\) に平行で、点 \\((${p}, ${q})\\) を通る直線の方程式を求めなさい。`,
+                            explanation: `【解説】<br>` +
+                                         `1. 平行な直線は<strong>傾きが等しい</strong>ので、求める直線の傾きも \\(${baseA}\\) です。<br>` +
+                                         `2. \\( y = ${baseAStr}x + b \\) に \\( x = ${p}, y = ${q} \\) を代入します。<br>` +
+                                         `　\\(${q} = ${baseA} \\times (${p}) + b \\implies b = ${newB}\\)<br>` +
+                                         `3. したがって、求める直線の方程式は \\( y = ${baseAStr}x ${newB >= 0 ? "+ " + newB : "- " + Math.abs(newB)} \\) です。`
+                        };
+                    },
+                    function() {
+                        const baseA = Math.random() < 0.5 ? 2 : -2;
+                        const perpA = -1 / baseA; 
+                        const baseB = Math.floor(Math.random() * 6) - 3;
+                        const p = (Math.floor(Math.random() * 3) - 1) * 2; 
+                        const q = Math.floor(Math.random() * 10) - 5;
+                        const newB = q - perpA * p;
+                        const baseAStr = baseA === 1 ? "" : (baseA === -1 ? "-" : baseA);
+                        const perpAStr = perpA === 0.5 ? "\\frac{1}{2}" : (perpA === -0.5 ? "-\\frac{1}{2}" : (perpA === 1 ? "" : (perpA === -1 ? "-" : perpA)));
+
+                        return {
+                            problem: `直線 \\( y = ${baseAStr}x ${baseB >= 0 ? "+ " + baseB : "- " + Math.abs(baseB)} \\) に垂直で、点 \\((${p}, ${q})\\) を通る直線の方程式を求めなさい。`,
+                            explanation: `【解説】<br>` +
+                                         `1. 垂直な直線の傾きの積は \\(-1\\) なので、求める直線の傾きは \\( -\\frac{1}{${baseA}} = ${perpAStr} \\) です。<br>` +
+                                         `2. \\( y = ${perpAStr}x + b \\) に \\( x = ${p}, y = ${q} \\) を代入します。<br>` +
+                                         `　\\(${q} = ${perpAStr} \\times (${p}) + b \\implies b = ${newB}\\)<br>` +
+                                         `3. したがって、求める直線の方程式は \\( y = ${perpAStr}x ${newB >= 0 ? "+ " + newB : "- " + Math.abs(newB)} \\) です。`
+                        };
+                    }
+                ];
+                return patterns[Math.floor(Math.random() * patterns.length)]();
+            },
+            problem: "点 \\((1, 3)\\) を通り、傾きが \\(2\\) の直線の方程式を求めなさい。",
+            explanation: "【解説】<br>1. \\( y = 2x + b \\) と置きます。<br>2. \\( x=1, y=3 \\) を代入します。<br>　\\( 3 = 2(1) + b \\implies b = 1 \\)<br>3. したがって \\( y = 2x + 1 \\) です。"
+        },
+        "放物線に交わる直線": {
+            level: "公立",
+            formula: "放物線と直線の公式 <br>" +
+                     "放物線 \\(y = ax^2\\) が直線と \\(2\\) 点 \\(A(p, \\ ), B(q, \\ )\\) に交わるとき，<br>" +
+                     "直線の傾き \\(= a(p + q)\\)、切片 \\(= -apq\\)",
+            generateRandom: function() {
+                const aChoices = [1/2, 1, 2];
+                const a = aChoices[Math.floor(Math.random() * aChoices.length)];
+                // p と q をランダムに決定（異なる値）
+                let p = Math.floor(Math.random() * 5) - 3; // -3 から 1
+                let q = p + Math.floor(Math.random() * 4) + 1; // 必ず p < q にする
+                if (Math.random() < 0.5) {
+                    // 負の範囲を混ぜる調整
+                    p = -(Math.floor(Math.random() * 3) + 1);
+                    q = Math.floor(Math.random() * 3) + 1;
+                }
+                
+                const m = a * (p + q);
+                const n = -a * p * q;
+                const yp = a * p * p;
+                const yq = a * q * q;
+
+                const aStr = a === 0.5 ? "\\frac{1}{2}" : (a === 1 ? "" : a);
+                const graphSvg = createFunctionGraphSVG("secant", a, p, q, m, n);
+
+                const mStr = m === 1 ? "" : (m === -1 ? "-" : m);
+                const nStr = n === 0 ? "" : (n > 0 ? "+ " + n : "- " + Math.abs(n));
+
+                return {
+                    problem: `放物線 \\(y = ${aStr}x^2\\) 上の \\(2\\) 点 \\(A、B\\) で直線が交わっており、\\(x\\) 座標はそれぞれ \\(${p}\\) と \\(${q}\\) である。直線ABの式を求めなさい。` + graphSvg,
+                    explanation: `【解説】<br>` +
+                                 `1. 点Aの \\(x\\) 座標は \\(${p}\\)、点Bの \\(x\\) 座標は \\(${q}\\) です。<br>` +
+                                 `2. \\(y = ${aStr}x^2\\) に代入してそれぞれの \\(y\\) 座標を求めます。<br>` +
+                                 `　点A \\((${p}, ${yp})\\)、点B \\((${q}, ${yq})\\)<br>` +
+                                 `3. 公式（または2点を通る直線の式）より、直線の傾きと切片を求めます。<br>` +
+                                 `　傾き \\(= a(p + q) = ${a} \\times (${p} + ${q}) = ${m}\\)<br>` +
+                                 `　切片 \\(= -apq = -${a} \\times (${p}) \\times (${q}) = ${n}\\)<br>` +
+                                 `4. したがって、直線ABの式は \\(\\mathbf{y = ${mStr}x ${nStr}}\\) となります。`
+                };
+            },
+            problem: "y＝x²上の２点A、Bで直線が交わっておりx座標はそれぞれ−2と4である。直線ABの式を求めなさい。" + createFunctionGraphSVG("secant", 1, -2, 4, 2, 8),
+            explanation: "【解説】<br>" +
+                         "1. 点Aの \\(x\\) 座標は \\(-2\\)、点Bの \\(x\\) 座標は \\(4\\) です。<br>" +
+                         "2. それぞれの \\(y\\) 座標は、点A \\((-2, 4)\\)、点B \\((4, 16)\\) となります。<br>" +
+                         "3. 公式より、直線の傾きは \\(1 \\times ((-2) + 4) = 2\\)、切片は \\(-1 \\times (-2) \\times 4 = 8\\) です。<br>" +
+                         "4. したがって、直線ABの式は \\(\\mathbf{y = 2x + 8}\\) となります。"
+        },
+           "放物線に交わる 2 つの平行線": {
+        level: "難関私立",
+        formula: "放物線に平行な 2 つの直線が交わるとき，放物線に交わる直線の傾きの公式から，両方の傾きを求めると，<br>直線①：a(p+q)，直線②：a(r+s)<br>①と②の傾きが等しいので，<br>a(p+q) = a(r+s) より p+q = r+s<br>よって，x 座標どうしの和が等しくなる。",
+        generateRandom: function() {
+            // 係数 a をランダムに決定（下に凸: 1, 2 ／ 上に凸: -1, -2）
+            const aOptions = [1, 2, -1, -2];
+            const a = aOptions[Math.floor(Math.random() * aOptions.length)];
+
+            // P, Q の x 座標を決定（絶対値が一致しないようにする）
+            let xP, xQ;
+            do {
+                xP = -(Math.floor(Math.random() * 3) + 1); // -1, -2, -3 のいずれか
+                xQ = Math.floor(Math.random() * 3) + 1;     // 1, 2, 3 のいずれか
+            } while (Math.abs(xP) === Math.abs(xQ));
+
+            const yP = a * xP * xP; 
+            const yQ = a * xQ * xQ; 
+
+            // 直線 l の傾き m = a(p + q)
+            const m = a * (xP + xQ);
+            // 直線 l の切片 n1 (点 P を通る)
+            const n1 = yP - m * xP;
+
+            // 直線 m の交点 R, S (p + q = r + s を満たし、絶対値が一致しないようにする)
+            let xR, xS;
+            do {
+                xR = -(Math.floor(Math.random() * 3) + 3); // -3, -4, -5 のいずれか
+                xS = (xP + xQ) - xR; 
+            } while (Math.abs(xR) === Math.abs(xS) || xR === xP || xR === xQ);
+
+            const yR = a * xR * xR;
+            const yS = a * xS * xS;
+            // 直線 m の切片 n2 (点 R を通る) -> 点 A の y 座標
+            const n2 = yR - m * xR;
+
+            // --- 全ての点とグラフが確実に見切れないよう範囲を動的に計算 ---
+            const allX = [xP, xQ, xR, xS, 0];
+            const allY = [yP, yQ, yR, yS, n1, n2, 0];
+            
+            const minX = Math.min(...allX);
+            const maxX = Math.max(...allX);
+            const minY = Math.min(...allY);
+            const maxY = Math.max(...allY);
+
+            // 余白（マージン）を持たせる
+            const xMin = minX - 2;
+            const xMax = maxX + 2;
+            const yMin = Math.min(-5, minY - 5);
+            const yMax = Math.max(10, maxY + 5);
+
+            const width = 320;
+            const height = 320;
+
+            function toSvgX(x) {
+                return ((x - xMin) / (xMax - xMin)) * width;
+            }
+            function toSvgY(y) {
+                return height - ((y - yMin) / (yMax - yMin)) * height;
+            }
+
+            let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" style="background:#fff; border:1px solid #ccc; border-radius:4px; max-width:320px; display:block; margin:0 auto;">`;
+
+            // グリッド線・軸
+            svg += `<line x1="${toSvgX(0)}" y1="0" x2="${toSvgX(0)}" y2="${height}" stroke="#ccc" stroke-width="1" />`;
+            svg += `<line x1="0" y1="${toSvgY(0)}" x2="${width}" y2="${toSvgY(0)}" stroke="#ccc" stroke-width="1" />`;
+
+            // 放物線の描画
+            let parabolaPath = "";
+            for (let px = xMin; px <= xMax; px += 0.05) {
+                let py = a * px * px;
+                let sx = toSvgX(px);
+                let sy = toSvgY(py);
+                parabolaPath += (parabolaPath === "" ? "M " : "L ") + `${sx} ${sy} `;
+            }
+            svg += `<path d="${parabolaPath}" fill="none" stroke="#2563eb" stroke-width="2" />`;
+
+            // 直線 l の描画
+            svg += `<line x1="${toSvgX(xMin)}" y1="${toSvgY(m * xMin + n1)}" x2="${toSvgX(xMax)}" y2="${toSvgY(m * xMax + n1)}" stroke="#dc2626" stroke-width="1.5" />`;
+
+            // 直線 m の描画
+            svg += `<line x1="${toSvgX(xMin)}" y1="${toSvgY(m * xMin + n2)}" x2="${toSvgX(xMax)}" y2="${toSvgY(m * xMax + n2)}" stroke="#16a34a" stroke-width="1.5" />`;
+
+            const P = { x: xP, y: yP };
+            const Q = { x: xQ, y: yQ };
+            const R = { x: xR, y: yR };
+            const S = { x: xS, y: yS };
+            const A = { x: 0, y: n2 }; 
+
+            const points = [
+                { name: "P", ...P },
+                { name: "Q", ...Q },
+                { name: "R", ...R },
+                { name: "S", ...S },
+                { name: "A", ...A }
+            ];
+
+            points.forEach(pt => {
+                svg += `<circle cx="${toSvgX(pt.x)}" cy="${toSvgY(pt.y)}" r="4" fill="#000" />`;
+                svg += `<text x="${toSvgX(pt.x) + 6}" y="${toSvgY(pt.y) - 6}" font-size="13" font-weight="bold" fill="#000">${pt.name}</text>`;
+            });
+
+            svg += `</svg>`;
+
+            const aDisplay = a === 1 ? '' : (a === -1 ? '-' : a);
+
+            const problemText = `
+                放物線 y = ${aDisplay}x<sup>2</sup> と交わる平行な 2 直線 l, m がある。<br>
+                放物線と直線 l の交点を x 座標の小さい方から P, Q とし、放物線と直線 m の交点を x 座標の小さい方から R, S とする。<br>
+                また、直線 m と y 軸との交点を A とする。<br>
+                いま、P(${xP}, ${yP}), Q(${xQ}, ${yQ}) であり、R の x 座標が ${xR} であるとき、点 A の y 座標を求めなさい。
+                <div style="text-align:center; margin-top:10px;">${svg}</div>
+            `;
+
+            const explanationText = `
+                【解説】<br>
+                1. 直線 l の傾きを求めます。<br>
+                放物線 y = ${aDisplay}x<sup>2</sup> と直線の交点の x 座標を p, q とすると、直線の傾きは ${a}(p + q) で表されます。<br>
+                p = ${xP}, q = ${xQ} より、直線 l の傾きは ${a} × (${xP} + (${xQ})) = ${m} です。<br><br>
+                2. 直線 m についても平行（傾きが等しい）なので、x 座標の和は等しくなります。<br>
+                p + q = r + s より、${xP} + ${xQ} = ${xR} + s から ${(xP + xQ)} = ${xR} + s となり、s = ${xS} となります。<br><br>
+                3. 直線 m の式を求めます。<br>
+                傾きが ${m} で点 R(${xR}, ${yR}) を通るため、<br>
+                y = ${m}x + n<sub>2</sub> に代入すると ${yR} = ${m} × (${xR}) + n<sub>2</sub> より n<sub>2</sub> = ${n2} となります。<br>
+                点 A は直線 m と y 軸の交点なので、その y 座標は ${n2} です。<br><br>
+                【答え】 ${n2}
+            `;
+
+            return {
+                problem: problemText,
+                explanation: explanationText
+            };
+        }
+    },
+    "放物線と y 座標の比": {
+        level: "難関私立",
+        formula: "放物線上にある 2 点の y 座標の比を表せば，x 軸上の原点と挟む部分の長さの比も求められる。<br>y 座標の比が a : b なら x 軸上の原点からの長さの比 = √a : √b",
+        generateRandom: function() {
+            // 放物線の係数 a の候補（1/4, 1/2, 1, 2, 3, 4）からランダムに選択
+            const a_options = [
+                { val: 0.25, num: 1, den: 4, str: "1/4" },
+                { val: 0.5,  num: 1, den: 2, str: "1/2" },
+                { val: 1,    num: 1, den: 1, str: "1" },
+                { val: 2,    num: 2, den: 1, str: "2" },
+                { val: 3,    num: 3, den: 1, str: "3" },
+                { val: 4,    num: 4, den: 1, str: "4" }
+            ];
+            const chosenA = a_options[Math.floor(Math.random() * a_options.length)];
+            const a = chosenA.val;
+
+            // B, C の x 座標のペア（緩やかな傾きから、傾きが急なパターンまで網羅）
+            // ※ a=1/4 のときも y 座標が整数になるよう偶数を中心に設定
+            let pairs = [
+                { xB: -2, xC: 4 },
+                { xB: -4, xC: 2 },
+                { xB: -2, xC: 6 },
+                { xB: -6, xC: 2 },
+                { xB: -4, xC: 6 },
+                { xB: -6, xC: 4 },
+                // 傾きが急になるペア（左右の原点からの距離の差が大きい）
+                { xB: -2, xC: 8 },
+                { xB: -8, xC: 2 },
+                { xB: -2, xC: 10 },
+                { xB: -10, xC: 2 },
+                // 奇数を含む標準ペア
+                { xB: -3, xC: 5 },
+                { xB: -5, xC: 3 },
+                { xB: -3, xC: 7 },
+                { xB: -7, xC: 3 }
+            ];
+
+            // 1/4や1/2のときは、分母の制約に合うペアを少し絞る（偶数xB, xC）
+            let filteredPairs = pairs;
+            if (chosenA.den === 4) {
+                filteredPairs = pairs.filter(p => p.xB % 2 === 0 && p.xC % 2 === 0);
+            }
+
+            const chosenPair = filteredPairs[Math.floor(Math.random() * filteredPairs.length)];
+            const xB = chosenPair.xB;
+            const xC = chosenPair.xC;
+
+            const yB = a * xB * xB;
+            const yC = a * xC * xC;
+
+            // 2点 B(xB, yB), C(xC, yC) を通る直線の式 y = m * x + n を求める
+            const m = (yC - yB) / (xC - xB);
+            const n = yB - m * xB;
+
+            // 直線と x 軸の交点 A の x 座標 (-n / m) を厳密な分数として計算
+            let xA_num = -n;
+            let xA_den = m;
+            if (xA_den < 0) {
+                xA_num = -xA_num;
+                xA_den = -xA_den;
+            }
+            function gcd(x, y) {
+                return y === 0 ? x : gcd(y, x % y);
+            }
+            const gA = gcd(Math.abs(xA_num), Math.abs(xA_den));
+            xA_num /= gA;
+            xA_den /= gA;
+
+            const xA_val = xA_num / xA_den;
+            
+            // 綺麗に縦に並ぶ分数用のHTML生成関数
+            function formatFraction(num, den) {
+                if (den === 1) return `${num}`;
+                let displayNum = num;
+                let isNegative = false;
+                if (num < 0) {
+                    isNegative = true;
+                    displayNum = Math.abs(num);
+                }
+                const fracHtml = `<span style="display: inline-block; vertical-align: middle; text-align: center; font-size: 0.9em; margin: 0 2px;"><span style="display: block; border-bottom: 1px solid #000; padding-bottom: 1px;">${displayNum}</span><span style="display: block; padding-top: 1px;">${den}</span></span>`;
+                return isNegative ? `-${fracHtml}` : fracHtml;
+            }
+
+            const xA_str = formatFraction(xA_num, xA_den);
+
+            // 問題文用の AB : BC の比を計算（分母を揃えて整数比にする）
+            const scale = xA_den;
+            const intAB = Math.abs(xA_num - xB * scale);
+            const intBC = Math.abs(xB * scale - xC * scale);
+            const gRatio = gcd(intAB, intBC);
+            const ratioAB = intAB / gRatio;
+            const ratioBC = intBC / gRatio;
+
+            // 1. BP と CQ の比（y 座標の比 = yB : yC）
+            let bpY = yB * chosenA.den;
+            let cqY = yC * chosenA.den;
+            const gY = gcd(Math.abs(bpY), Math.abs(cqY));
+            const ratioBP = bpY / gY;
+            const ratioCQ = cqY / gY;
+
+            // 2. OP と OQ の長さの比
+            const opLen = Math.abs(xB);
+            const oqLen = Math.abs(xC);
+            const gO = gcd(opLen, oqLen);
+            const ratioOP = opLen / gO;
+            const ratioOQ = oqLen / gO;
+
+            // 3. AP : OP : OQ の連比を計算
+            const r3_1 = intAB;
+            const r3_2 = Math.abs(xB) * scale;
+            const r3_3 = Math.abs(xC) * scale;
+            const g3 = gcd(gcd(r3_1, r3_2), r3_3);
+            const rAP = r3_1 / g3;
+            const rOP = r3_2 / g3;
+            const rOQ = r3_3 / g3;
+
+            // --- グラフの描画範囲を動的に計算して見切れを完全に防止（急な傾きにも完全対応） ---
+            const xMin = Math.min(xA_val, xB, 0) - 6;
+            const xMax = Math.max(xC, xA_val, 0) + 6;
+            
+            const yMin = Math.min(-6, yB, yC, m * xMin + n, m * xMax + n, 0) - 5;
+            const yMax = Math.max(25, yB, yC, m * xMin + n, m * xMax + n, a * xMin * xMin, a * xMax * xMax) + 8;
+
+            const width = 320;
+            const height = 320;
+
+            function toSvgX(x) {
+                return ((x - xMin) / (xMax - xMin)) * width;
+            }
+            function toSvgY(y) {
+                return height - ((y - yMin) / (yMax - yMin)) * height;
+            }
+
+            let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" style="background:#fff; border:1px solid #ccc; border-radius:4px; max-width:320px; display:block; margin:0 auto;">`;
+
+            // 軸の描画
+            svg += `<line x1="${toSvgX(0)}" y1="0" x2="${toSvgX(0)}" y2="${height}" stroke="#ccc" stroke-width="1" />`;
+            svg += `<line x1="0" y1="${toSvgY(0)}" x2="${width}" y2="${toSvgY(0)}" stroke="#ccc" stroke-width="1" />`;
+
+            // 放物線の描画 (y = ax²)
+            let parabolaPath = "";
+            for (let px = xMin; px <= xMax; px += 0.05) {
+                let py = a * px * px;
+                let sx = toSvgX(px);
+                let sy = toSvgY(py);
+                parabolaPath += (parabolaPath === "" ? "M " : "L ") + `${sx} ${sy} `;
+            }
+            svg += `<path d="${parabolaPath}" fill="none" stroke="#2563eb" stroke-width="2" />`;
+
+            // 直線の描画 (y = mx + n)
+            svg += `<line x1="${toSvgX(xMin)}" y1="${toSvgY(m * xMin + n)}" x2="${toSvgX(xMax)}" y2="${toSvgY(m * xMax + n)}" stroke="#dc2626" stroke-width="1.5" />`;
+
+            // 垂線 P(xB, 0), Q(xC, 0) の描画
+            svg += `<line x1="${toSvgX(xB)}" y1="${toSvgY(0)}" x2="${toSvgX(xB)}" y2="${toSvgY(yB)}" stroke="#666" stroke-dasharray="3,3" stroke-width="1" />`;
+            svg += `<line x1="${toSvgX(xC)}" y1="${toSvgY(0)}" x2="${toSvgX(xC)}" y2="${toSvgY(yC)}" stroke="#666" stroke-dasharray="3,3" stroke-width="1" />`;
+
+            // 点 A, B, C, P, Q のプロット
+            const points = [
+                { name: "A", x: xA_val, y: 0 },
+                { name: "B", x: xB, y: yB },
+                { name: "C", x: xC, y: yC },
+                { name: "P", x: xB, y: 0 },
+                { name: "Q", x: xC, y: 0 }
+            ];
+
+            points.forEach(pt => {
+                svg += `<circle cx="${toSvgX(pt.x)}" cy="${toSvgY(pt.y)}" r="3" fill="#000" />`;
+                let offsetH = pt.name === "P" || pt.name === "Q" ? -10 : 6;
+                let offsetV = pt.name === "P" || pt.name === "Q" ? 12 : -6;
+                svg += `<text x="${toSvgX(pt.x) + offsetH}" y="${toSvgY(pt.y) + offsetV}" font-size="12" font-weight="bold" fill="#000">${pt.name}</text>`;
+            });
+
+            svg += `</svg>`;
+
+            const aDisplay = chosenA.str === "1" ? '' : (chosenA.den > 1 ? formatFraction(chosenA.num, chosenA.den) : chosenA.str);
+
+            const problemText = `
+                放物線 y = ${aDisplay}x<sup>2</sup> と直線が 2 点 B, C で交わっている。<br>
+                直線と x 軸の交点を A とする。2 点 B, C から x 軸に向けた垂線の足をそれぞれ P, Q とする。<br>
+                AB : BC = ${ratioAB} : ${ratioBC}、点 A の x 座標が ${xA_str} のとき、B と C の x 座標を求めなさい。
+                <div style="text-align:center; margin-top:10px;">${svg}</div>
+            `;
+
+            const explanationText = `
+                【解説】<br>
+                1. まず、点 B, C の y 座標の比（BP : CQ）を求めます。<br>
+                BP : CQ は相似を利用して ${ratioBP} : ${ratioCQ} となります。<br>
+                ここから公式（原点からの長さの比 = √y座標の比）を使うと、原点 O からの長さの比は OP : OQ = ${ratioOP} : ${ratioOQ} と求められます。<br><br>
+                2. 次に、三角形の相似や線分の比を利用して、AP : OP : OQ の連比を求めます。<br>
+                問題文の AB : BC = ${ratioAB} : ${ratioBC} の情報と組み合わせることで、具体的な連比は <br>
+                AP : OP : OQ = ${rAP} : ${rOP} : ${rOQ} となります。<br><br>
+                3. 点 A の x 座標が ${xA_str} であることを基準にして比例配分し、B と C の x 座標を求めます。<br><br>
+                【答え】 B の x 座標：${xB}、C の x 座標：${xC}
+            `;
+
+            return {
+                problem: problemText,
+                explanation: explanationText
+            };
+        }
+    },
+        "斜めの線分の長さを求める": {
+            level: "公立",
+            formula: "座標平面では，座標軸に対して，「平行」や「垂直」をどこでも作ることができるので，斜めの線分の長さを求める問題では斜めの線分を斜辺とする直角三角形を作り、2点の座標から三平方の定理で求める。<br>また3 辺の比は，斜辺の傾きに注目し，三平方の定理を利用することで求められる。よって，あとは x 座標の差がわかれば，斜めの線分の長さを求められる。",
+            generateRandom: function() {
+                // 綺麗な比になる組み合わせ (横の比 q, 縦の比 p, 平方根の中身 sq)
+                const basePatterns = [
+                    { p: 2, q: 3, sq: 13, ratioStr: "3 : 2 : \\sqrt{13}" },
+                    { p: 3, q: 4, sq: 25, ratioStr: "4 : 3 : 5" },
+                    { p: 4, q: 3, sq: 25, ratioStr: "3 : 4 : 5" },
+                    { p: 1, q: 2, sq: 5,  ratioStr: "2 : 1 : \\sqrt{5}" },
+                    { p: 1, q: 1, sq: 2,  ratioStr: "1 : 1 : \\sqrt{2}" }
+                ];
+                const pat = basePatterns[Math.floor(Math.random() * basePatterns.length)];
+                
+                // 傾きをランダムで「正」または「負」にする
+                const sign = Math.random() < 0.5 ? 1 : -1;
+                const p = pat.p * sign;
+                
+                const mText = (sign === -1 ? "-" : "") + (pat.p === 1 && pat.q === 1 ? "1" : `\\frac{${pat.p}}{${pat.q}}`);
+
+                const k = 1;
+                const dx = pat.q * k;
+                const dy = p * k;
+
+                // 座標のランダム配置（第1〜第4象限）
+                const xA = Math.floor(Math.random() * 7) - 4; // -4 〜 2
+                const xB = xA + dx;
+                const yA = Math.floor(Math.random() * 7) - 3; // -3 〜 3
+                const yB = yA + dy;
+
+                const slope = dy / dx;
+
+                // --- 平方根を必ず「√」の形で美しく表現する処理 ---
+                let lengthStr = "";
+                const rawVal = dx * Math.sqrt(pat.sq) / pat.q;
+                
+                if (Number.isInteger(rawVal)) {
+                    lengthStr = rawVal.toString();
+                } else {
+                    const coeff = dx / pat.q;
+                    lengthStr = (coeff === 1 ? "" : coeff) + `\\sqrt{${pat.sq}}`;
+                }
+
+                // --- グラフ（SVG）の動的生成 ---
+                const svgW = 220, svgH = 220;
+                
+                const minX = Math.min(xA, xB, 0) - 2;
+                const maxX = Math.max(xA, xB, 0) + 2;
+                const minY = Math.min(yA, yB, 0) - 2;
+                const maxY = Math.max(yA, yB, 0) + 2;
+                
+                const toSvgX = (x) => 30 + (x - minX) / (maxX - minX) * 160;
+                const toSvgY = (y) => 190 - (y - minY) / (maxY - minY) * 160;
+
+                const axSvg = toSvgX(xA), aySvg = toSvgY(yA);
+                const bxSvg = toSvgX(xB), bySvg = toSvgY(yB);
+
+                const lineX1 = minX;
+                const lineY1 = slope * (minX - xA) + yA;
+                const lineX2 = maxX;
+                const lineY2 = slope * (maxX - xA) + yA;
+
+                let svgGraph = `<svg width="${svgW}" height="${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto;">`;
+                
+                const originX = toSvgX(0);
+                const originY = toSvgY(0);
+                svgGraph += `<line x1="20" y1="${originY}" x2="200" y2="${originY}" stroke="#555" stroke-width="1.2" />`; // x軸
+                svgGraph += `<line x1="${originX}" y1="20" x2="${originX}" y2="200" stroke="#555" stroke-width="1.2" />`; // y軸
+                svgGraph += `<text x="205" y="${originY + 4}" font-size="11" fill="#333">x</text>`;
+                svgGraph += `<text x="${originX + 4}" y="15" font-size="11" fill="#333">y</text>`;
+                svgGraph += `<text x="${originX - 12}" y="${originY + 12}" font-size="10" fill="#333">0</text>`;
+
+                // 直線AB（全体）
+                svgGraph += `<line x1="${toSvgX(lineX1)}" y1="${toSvgY(lineY1)}" x2="${toSvgX(lineX2)}" y2="${toSvgY(lineY2)}" stroke="#337ab7" stroke-width="1.5" />`;
+
+                // 線分ABの強調
+                svgGraph += `<line x1="${axSvg}" y1="${aySvg}" x2="${bxSvg}" y2="${bySvg}" stroke="#d9534f" stroke-width="2.5" />`;
+
+                // 点A, Bのプロットとラベル
+                svgGraph += `<circle cx="${axSvg}" cy="${aySvg}" r="4" fill="#d9534f" />`;
+                svgGraph += `<text x="${axSvg - 14}" y="${aySvg + 4}" font-size="11" font-weight="bold" fill="#d9534f">A</text>`;
+                svgGraph += `<circle cx="${bxSvg}" cy="${bySvg}" r="4" fill="#d9534f" />`;
+                svgGraph += `<text x="${bxSvg + 6}" y="${bySvg - 4}" font-size="11" font-weight="bold" fill="#d9534f">B</text>`;
+                svgGraph += `</svg>`;
+
+                return {
+                    problem: `2 点 \\(A(${xA}, ${yA})\\)、\\(B(${xB}, ${yB})\\) があります。直線 \\(AB\\) の傾きが \\(${mText}\\) のとき、線分 \\(AB\\) の長さを求めなさい。<br>` +
+                             svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `1. 直線の傾きの絶対値に注目すると、直角三角形の（横：縦：斜め）の比は \\(${pat.ratioStr}\\) になります。<br>` +
+                                 `2. 点 \\(A\\) から点 \\(B\\) までの \\(x\\) 座標の差（横の長さ）は、<br>` +
+                                 `　\\(${xB} - (${xA}) = ${dx}\\)<br>` +
+                                 `3. したがって、線分 \\(AB\\) の長さは、\\(x\\) 座標の差に「\\(\\frac{\\text{斜めの比}}{\\text{横の比}}\\)」をかけて求めます。<br>` +
+                                 `　\\(${dx} \\times \\frac{\\sqrt{${pat.sq}}}{${pat.q}} = \\mathbf{${lengthStr}}\\) と求められます。`
+                };
+            },
+            problem: "\\(x\\) 座標はそれぞれ 2、8 の 2 点 \\(A\\)、\\(B\\) があります。直線 \\(AB\\) の傾きが \\(\\frac{2}{3}\\) のとき、線分 \\(AB\\) の長さを求めなさい。",
+            explanation: "【解説】<br>1. 傾きが \\(\\frac{2}{3}\\) より、直角三角形の比（横：縦：斜め）は \\(3 : 2 : \\sqrt{13}\\) です。<br>2. \\(x\\) 座標の差は \\(8 - 2 = 6\\) です。<br>3. \\(x\\) 座標の差 \\(6\\) に斜めの比を横の比で割ったもの（\\(\\frac{\\sqrt{13}}{3}\\)）をかけて、\\(6 \\times \\frac{\\sqrt{13}}{3} = 2\\sqrt{13}\\) と求められます。"
+        },
+        "直線と点の距離": {
+            level: "難関私立",
+            formula: "点Aから直線に下ろした 垂線の長さを求めたい 時、点Aを通り y 軸に平行な線を引く。<br>" +
+                     "直線の傾きがわかると，直角三角形の 3 辺の比が求められる。 直線によってできる直角三角形BCPと，△APH は相似になる。AP の長さを求めることができるので，垂線の長さが求められる。<br>" +
+                     // --- 公式欄用の例グラフ (SVG: 固定の基本例) ---
+                     (() => {
+                         const svgW = 200, svgH = 200;
+                         const ox = 50, oy = 155, scale = 22;
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         const B = {x: 0, y: 3}, A = {x: 3, y: 2}, P = {x: 3, y: 4.5}, H = {x: 2, y: 4}, C = {x: 3, y: 3};
+                         
+                         let s = `<svg width="${svgW}" height="${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 6px auto;">`;
+                         s += `<line x1="20" y1="${oy}" x2="190" y2="${oy}" stroke="#555" stroke-width="1.2" />`;
+                         s += `<line x1="${ox}" y1="20" x2="${ox}" y2="180" stroke="#555" stroke-width="1.2" />`;
+                         s += `<text x="193" y="${oy + 12}" font-size="10" fill="#333">x</text>`;
+                         s += `<text x="${ox + 6}" y="25" font-size="10" fill="#333">y</text>`;
+                         s += `<text x="${ox - 10}" y="${oy + 12}" font-size="9" fill="#333">0</text>`;
+                         
+                         s += `<line x1="${tx(-1)}" y1="${ty(2.5)}" x2="${tx(5)}" y2="${ty(5.5)}" stroke="#337ab7" stroke-width="1.5" />`;
+                         s += `<line x1="${tx(B.x)}" y1="${ty(B.y)}" x2="${tx(C.x)}" y2="${ty(C.y)}" stroke="#666" stroke-dasharray="3,3" stroke-width="1.2" />`;
+                         s += `<line x1="${tx(C.x)}" y1="${ty(C.y)}" x2="${tx(P.x)}" y2="${ty(P.y)}" stroke="#666" stroke-dasharray="3,3" stroke-width="1.2" />`;
+                         s += `<line x1="${tx(A.x)}" y1="${ty(A.y)}" x2="${tx(P.x)}" y2="${ty(P.y)}" stroke="#d9534f" stroke-width="2.5" />`;
+                         s += `<line x1="${tx(P.x)}" y1="${ty(P.y)}" x2="${tx(H.x)}" y2="${ty(H.y)}" stroke="#d9534f" stroke-width="2.5" />`;
+                         s += `<line x1="${tx(H.x)}" y1="${ty(H.y)}" x2="${tx(A.x)}" y2="${ty(A.y)}" stroke="#d9534f" stroke-width="2.5" />`;
+                         
+                         s += `<circle cx="${tx(A.x)}" cy="${ty(A.y)}" r="3.5" fill="#d9534f" /><text x="${tx(A.x) + 5}" y="${ty(A.y) + 4}" font-size="10" fill="#d9534f" font-weight="bold">A</text>`;
+                         s += `<circle cx="${tx(B.x)}" cy="${ty(B.y)}" r="3.5" fill="#337ab7" /><text x="${tx(B.x) - 15}" y="${ty(B.y) + 3}" font-size="10" fill="#337ab7" font-weight="bold">B</text>`;
+                         s += `<circle cx="${tx(P.x)}" cy="${ty(P.y)}" r="3.5" fill="#337ab7" /><text x="${tx(P.x) + 5}" y="${ty(P.y) - 4}" font-size="10" fill="#337ab7" font-weight="bold">P</text>`;
+                         s += `<circle cx="${tx(H.x)}" cy="${ty(H.y)}" r="3.5" fill="#d9534f" /><text x="${tx(H.x) - 16}" y="${ty(H.y) - 4}" font-size="10" fill="#d9534f" font-weight="bold">H</text>`;
+                         s += `</svg>`;
+                         return s;
+                     })(),
+            generateRandom: function() {
+                // 第1〜第4象限に散らばる、解説の数値をすべて分数で表現したランダムパターン
+                const pats = [
+                    { m: 0.5,  mText: "\\frac{1}{2}",  n: 3,  xA: 3,  yA: 2,   yVal: 4.5, yPText: "\\frac{9}{2}", ap: "\\frac{5}{2}", ratio: "1 : 2 : \\sqrt{5}", formulaCalc: "\\frac{5}{2} \\times \\frac{2}{\\sqrt{5}}", ans: "\\sqrt{5}" },
+                    { m: 2,    mText: "2",           n: 1,  xA: 2,  yA: -3,  yVal: 5,   yPText: "5",          ap: "8",           ratio: "2 : 1 : \\sqrt{5}", formulaCalc: "8 \\times \\frac{1}{\\sqrt{5}}", ans: "\\frac{8\\sqrt{5}}{5}" },
+                    { m: -0.5, mText: "-\\frac{1}{2}", n: 4,  xA: -2, yA: 1,   yVal: 5,   yPText: "5",          ap: "4",           ratio: "1 : 2 : \\sqrt{5}", formulaCalc: "4 \\times \\frac{2}{\\sqrt{5}}", ans: "\\frac{8\\sqrt{5}}{5}" },
+                    { m: 1.5,  mText: "\\frac{3}{2}",  n: 2,  xA: -2, yA: -3,  yVal: -1,  yPText: "-1",         ap: "2",           ratio: "3 : 2 : \\sqrt{13}", formulaCalc: "2 \\times \\frac{2}{\\sqrt{13}}", ans: "\\frac{4\\sqrt{13}}{13}" },
+                    { m: -2,   mText: "-2",          n: 5,  xA: 1,  yA: -1,  yVal: 3,   yPText: "3",          ap: "4",           ratio: "2 : 1 : \\sqrt{5}", formulaCalc: "4 \\times \\frac{1}{\\sqrt{5}}", ans: "\\frac{4\\sqrt{5}}{5}" }
+                ];
+                const pat = pats[Math.floor(Math.random() * pats.length)];
+                
+                const B = {x: 0, y: pat.n}, A = {x: pat.xA, y: pat.yA};
+                const P = {x: pat.xA, y: pat.yVal};
+                
+                const denom = 1 + pat.m * pat.m;
+                const hx = (pat.xA + pat.m * pat.yA - pat.m * pat.n) / denom;
+                const hy = pat.m * hx + pat.n;
+                const H = {x: hx, y: hy};
+                const C = {x: pat.xA, y: pat.n};
+
+                // --- グラフが絶対に見切れないよう、座標範囲からスケールと原点を動的計算 ---
+                const allX = [0, A.x, H.x];
+                const allY = [pat.n, A.y, P.y, H.y];
+                const minX = Math.min(...allX) - 2;
+                const maxX = Math.max(...allX) + 2;
+                const minY = Math.min(...allY) - 2;
+                const maxY = Math.max(...allY) + 2;
+
+                const svgW = 200, svgH = 200;
+                const scaleX = 150 / (maxX - minX || 1);
+                const scaleY = 150 / (maxY - minY || 1);
+                const scale = Math.min(scaleX, scaleY);
+
+                const ox = 20 + (-minX) * scale;
+                const oy = 180 - (-minY) * scale;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg width="${svgW}" height="${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto;">`;
+                
+                // 軸の描画
+                svgGraph += `<line x1="15" y1="${oy}" x2="185" y2="${oy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="15" x2="${ox}" y2="185" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="188" y="${oy + 4}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 4}" y="12" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 10}" font-size="8" fill="#333">0</text>`;
+
+                // 直線
+                svgGraph += `<line x1="${tx(minX - 1)}" y1="${ty(pat.m * (minX - 1) + pat.n)}" x2="${tx(maxX + 1)}" y2="${ty(pat.m * (maxX + 1) + pat.n)}" stroke="#337ab7" stroke-width="1.5" />`;
+                
+                // 三角形BCP（破線）
+                svgGraph += `<line x1="${tx(B.x)}" y1="${ty(B.y)}" x2="${tx(C.x)}" y2="${ty(C.y)}" stroke="#666" stroke-dasharray="3,3" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${tx(C.x)}" y1="${ty(C.y)}" x2="${tx(P.x)}" y2="${ty(P.y)}" stroke="#666" stroke-dasharray="3,3" stroke-width="1.2" />`;
+                
+                // 三角形APH（太線）
+                svgGraph += `<line x1="${tx(A.x)}" y1="${ty(A.y)}" x2="${tx(P.x)}" y2="${ty(P.y)}" stroke="#d9534f" stroke-width="2.5" />`;
+                svgGraph += `<line x1="${tx(P.x)}" y1="${ty(P.y)}" x2="${tx(H.x)}" y2="${ty(H.y)}" stroke="#d9534f" stroke-width="2.5" />`;
+                svgGraph += `<line x1="${tx(H.x)}" y1="${ty(H.y)}" x2="${tx(A.x)}" y2="${ty(A.y)}" stroke="#d9534f" stroke-width="2.5" />`;
+                
+                // 点
+                svgGraph += `<circle cx="${tx(A.x)}" cy="${ty(A.y)}" r="3.5" fill="#d9534f" /><text x="${tx(A.x) + 5}" y="${ty(A.y) + 4}" font-size="10" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(B.x)}" cy="${ty(B.y)}" r="3.5" fill="#337ab7" /><text x="${tx(B.x) - 14}" y="${ty(B.y) + 3}" font-size="10" fill="#337ab7" font-weight="bold">B</text>`;
+                svgGraph += `<circle cx="${tx(P.x)}" cy="${ty(P.y)}" r="3.5" fill="#337ab7" /><text x="${tx(P.x) + 5}" y="${ty(P.y) - 4}" font-size="10" fill="#337ab7" font-weight="bold">P</text>`;
+                svgGraph += `<circle cx="${tx(H.x)}" cy="${ty(H.y)}" r="3.5" fill="#d9534f" /><text x="${tx(H.x) - 16}" y="${ty(H.y) - 4}" font-size="10" fill="#d9534f" font-weight="bold">H</text>`;
+                svgGraph += `</svg>`;
+
+                return {
+                    problem: `点 \\(A(${pat.xA}, ${pat.yA})\\) から直線 \\(y = ${pat.mText}x + ${pat.n}\\) まで引いた垂線の長さを求めなさい。<br>` + svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `1. 直線の傾きが \\(${pat.mText}\\) なので、三角形の三辺比（縦 : 横 : 斜辺）は \\(${pat.ratio}\\) です。<br>` +
+                                 `2. 点 \\(A(${pat.xA}, ${pat.yA})\\) を通り \\(y\\) 軸に平行な線を引き、直線 \\(y = ${pat.mText}x + ${pat.n}\\) との交点 \\(P\\) の座標を求めると、\\(P(${pat.xA}, ${pat.yPText})\\) となります。<br>` +
+                                 `3. 線分 \\(AP\\) の長さを求めると、\\(${pat.ap}\\) になります。<br>` +
+                                 `4. 垂線の長さを求める式は \\(${pat.formulaCalc} = \\mathbf{${pat.ans}}\\) と求められます。`
+                };
+            },
+            problem: "点 \\(A(3, 2)\\) から直線 \\(y = \\frac{1}{2}x + 3\\) まで引いた垂線の長さを求めなさい。",
+            explanation: "【解説】<br>1. 直線の傾きが \\(\\frac{1}{2}\\) なので、三角形の三辺比（縦 : 横 : 斜辺）は \\(1 : 2 : \\sqrt{5}\\) です。<br>2. 点 \\(A\\) から \\(y\\) 軸に平行な線を引いて直線との交点 \\(P\\) の座標を求めると、\\(P(3, \\frac{9}{2})\\) となります。<br>3. 線分 \\(AP\\) の長さを求めると、\\(\\frac{5}{2}\\) になります。<br>4. 垂線の長さを求める式は \\(\\frac{5}{2} \\times \\frac{2}{\\sqrt{5}} = \\mathbf{\\sqrt{5}}\\) と求められます。"
+        },
+        "中点の座標": {
+            level: "公立",
+            formula: "2点 \\((a, b)\\) と \\((c, d)\\) の中点は、それぞれの \\(x\\) 座標、\\(y\\) 座標を足して 2 で割ることで求めることができる。<br>" +
+                     "中点の \\(x\\) 座標は \\(\\frac{a + c}{2}\\)、\\(y\\) 座標は \\(\\frac{b + d}{2}\\) となり、座標は \\(\\left(\\frac{a + c}{2}, \\frac{b + d}{2}\\right)\\) で表される。",
+            generateRandom: function() {
+                // ランダムなパターン（整数および分数で綺麗に表せる組み合わせ）
+                const pats = [
+                    { x1: -2, y1: 3, x2: 4, y2: -1, xSum: "(-2) + 4", xRes: "1", ySum: "3 + (-1)", yRes: "1", ans: "(1, 1)" },
+                    { x1: -3, y1: 2, x2: 5, y2: 6,  xSum: "(-3) + 5", xRes: "1", ySum: "2 + 6", yRes: "4", ans: "(1, 4)" },
+                    { x1: 1,  y1: -2, x2: 4, y2: 5,  xSum: "1 + 4", xRes: "\\frac{5}{2}", ySum: "(-2) + 5", yRes: "\\frac{3}{2}", ans: "\\left(\\frac{5}{2}, \\frac{3}{2}\\right)" },
+                    { x1: -4, y1: -3, x2: 2, y2: 1,  xSum: "(-4) + 2", xRes: "-1", ySum: "(-3) + 1", yRes: "-1", ans: "(-1, -1)" },
+                    { x1: -1, y1: 5,  x2: 3, y2: -2, xSum: "(-1) + 3", xRes: "1", ySum: "5 + (-2)", yRes: "\\frac{3}{2}", ans: "\\left(1, \\frac{3}{2}\\right)" }
+                ];
+                const pat = pats[Math.floor(Math.random() * pats.length)];
+                
+                const A = {x: pat.x1, y: pat.y1}, B = {x: pat.x2, y: pat.y2};
+                const mxVal = (pat.x1 + pat.x2) / 2;
+                const myVal = (pat.y1 + pat.y2) / 2;
+
+                // --- グラフが絶対に見切れないよう、座標範囲からスケールと原点を動的計算 ---
+                const allX = [A.x, B.x, mxVal];
+                const allY = [A.y, B.y, myVal];
+                const minX = Math.min(...allX) - 2;
+                const maxX = Math.max(...allX) + 2;
+                const minY = Math.min(...allY) - 2;
+                const maxY = Math.max(...allY) + 2;
+
+                const svgW = 200, svgH = 200;
+                const scaleX = 150 / (maxX - minX || 1);
+                const scaleY = 150 / (maxY - minY || 1);
+                const scale = Math.min(scaleX, scaleY);
+
+                const ox = 20 + (-minX) * scale;
+                const oy = 180 - (-minY) * scale;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg width="${svgW}" height="${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto;">`;
+                
+                // 軸の描画
+                svgGraph += `<line x1="15" y1="${oy}" x2="185" y2="${oy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="15" x2="${ox}" y2="185" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="188" y="${oy + 4}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 4}" y="12" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 10}" font-size="8" fill="#333">0</text>`;
+
+                // 線分AB
+                svgGraph += `<line x1="${tx(A.x)}" y1="${ty(A.y)}" x2="${tx(B.x)}" y2="${ty(B.y)}" stroke="#337ab7" stroke-width="1.5" />`;
+                
+                // 点A, B, M
+                svgGraph += `<circle cx="${tx(A.x)}" cy="${ty(A.y)}" r="3.5" fill="#d9534f" /><text x="${tx(A.x) - 14}" y="${ty(A.y) + 4}" font-size="10" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(B.x)}" cy="${ty(B.y)}" r="3.5" fill="#d9534f" /><text x="${tx(B.x) + 5}" y="${ty(B.y) + 4}" font-size="10" fill="#d9534f" font-weight="bold">B</text>`;
+                svgGraph += `<circle cx="${tx(mxVal)}" cy="${ty(myVal)}" r="3.5" fill="#f0ad4e" /><text x="${tx(mxVal) + 5}" y="${ty(myVal) - 5}" font-size="10" fill="#d9534f" font-weight="bold">M</text>`;
+                svgGraph += `</svg>`;
+
+                return {
+                    problem: `2点 \\(A(${pat.x1}, ${pat.y1})\\), \\(B(${pat.x2}, ${pat.y2})\\) を結ぶ線分の中点の座標を求めなさい。<br>` + svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `1. 中点の公式 \\(\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)\\) にそれぞれの座標を代入します。<br>` +
+                                 `2. \\(x\\) 座標は \\(\\frac{${pat.xSum}}{2} = ${pat.xRes}\\) です。<br>` +
+                                 `3. \\(y\\) 座標は \\(\\frac{${pat.ySum}}{2} = ${pat.yRes}\\) です。<br>` +
+                                 `4. したがって、中点の座標は \\(\\mathbf{${pat.ans}}\\) と求められます。`
+                };
+            },
+            problem: "2点 \\(A(-2, 3)\\), \\(B(4, -1)\\) を結ぶ線分の中点の座標を求めなさい。",
+            explanation: "【解説】<br>1. 中点の公式 \\(\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)\\) にそれぞれの座標を代入します。<br>2. \\(x\\) 座標は \\(\\frac{-2 + 4}{2} = 1\\) です。<br>3. \\(y\\) 座標は \\(\\frac{3 + (-1)}{2} = 1\\) です。<br>4. したがって、中点の座標は \\(\\mathbf{(1, 1)}\\) と求められます。"
+        },
+        "グラフ上の内分点": {
+            level: "難関私立",
+            formula: "2点 \\((a, b)\\) と \\((c, d)\\) を結ぶ線分を \\(m : n\\) に内分する点の座標は、<br>" +
+                     "\\(\\left(\\frac{an + cm}{m + n}, \\frac{bn + dm}{m + n}\\right)\\) で表すことができる。<br>" +
+                     "分子はクロスのかけ算の和（\\(a\\) に \\(n\\) をかけ、\\(c\\) に \\(m\\) をかける）、分母は比の和 \\((m + n)\\) で覚えると覚えやすい。<br>" +
+                     "※ <span style=\"color: #c0392b; font-weight: bold;\">x軸に垂線を下ろして横に比にした方が簡単かも</span>",
+            generateRandom: function() {
+                // 最大公約数を求めるヘルパー
+                const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+
+                let x1, y1, x2, y2, m, n;
+                do {
+                    x1 = Math.floor(Math.random() * 11) - 5; // -5 から 5
+                    y1 = Math.floor(Math.random() * 11) - 5;
+                    x2 = Math.floor(Math.random() * 11) - 5;
+                    y2 = Math.floor(Math.random() * 11) - 5;
+                    
+                    m = Math.floor(Math.random() * 4) + 1; // 1 から 4
+                    n = Math.floor(Math.random() * 4) + 1; // 1 から 4
+
+                    // 条件：AとBのx座標やy座標の絶対値がそれぞれ一致しない、かつ x1 !== x2, y1 !== y2, m !== n (1:1回避)、最も簡単な整数比
+                } while (
+                    Math.abs(x1) === Math.abs(x2) || 
+                    Math.abs(y1) === Math.abs(y2) || 
+                    x1 === x2 || 
+                    y1 === y2 || 
+                    m === n || 
+                    gcd(m, n) !== 1
+                );
+
+                // 常に左側をA、右側をBにする
+                let A = {x: x1, y: y1};
+                let B = {x: x2, y: y2};
+                if (A.x > B.x) {
+                    const temp = A;
+                    A = B;
+                    B = temp;
+                }
+
+                // 内分点 C の計算 (ABを m:n に内分する点)
+                const cx = (n * A.x + m * B.x) / (m + n);
+                const cy = (n * A.y + m * B.y) / (m + n);
+                const C = {x: cx, y: cy};
+
+                // ACの中点、BCの中点を計算（点は表示しない、比の表示用）
+                const midAC = {x: (A.x + C.x) / 2, y: (A.y + C.y) / 2};
+                const midBC = {x: (C.x + B.x) / 2, y: (C.y + B.y) / 2};
+
+                // 既約分数化の関数
+                const toFrac = (num, den) => {
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen < 0) { nNum *= -1; nDen *= -1; }
+                    if (nDen === 1) return `${nNum}`;
+                    return `\\frac{${nNum}}{${nDen}}`;
+                };
+
+                const resX = toFrac(n * A.x + m * B.x, m + n);
+                const resY = toFrac(n * A.y + m * B.y, m + n);
+                const ansStr = (resX.includes('\\frac') || resY.includes('\\frac')) ? `\\left(${resX}, ${resY}\\right)` : `(${resX}, ${resY})`;
+
+                // 別解用のパーツ計算
+                const a_line_num = B.y - A.y;
+                const a_line_den = B.x - A.x;
+                const slopeStr = toFrac(a_line_num, a_line_den);
+                
+                const b_num = A.y * a_line_den - a_line_num * A.x;
+                const b_den = a_line_den;
+                const interceptStr = toFrac(b_num, b_den);
+                const lineEq = `y = ${slopeStr === "1" ? "" : slopeStr === "-1" ? "-" : slopeStr}x ${b_num >= 0 ? "+ " + interceptStr : "- " + interceptStr.replace("-", "")}`;
+
+                // --- グラフが絶対に見切れないよう、座標範囲からスケールと原点を動的計算 ---
+                const allX = [A.x, B.x, C.x];
+                const allY = [A.y, B.y, C.y];
+                const minX = Math.min(...allX) - 2;
+                const maxX = Math.max(...allX) + 2;
+                const minY = Math.min(...allY) - 2;
+                const maxY = Math.max(...allY) + 2;
+
+                const svgW = 200, svgH = 200;
+                const scaleX = 150 / (maxX - minX || 1);
+                const scaleY = 150 / (maxY - minY || 1);
+                const scale = Math.min(scaleX, scaleY);
+
+                const ox = 20 + (-minX) * scale;
+                const oy = 180 - (-minY) * scale;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg width="${svgW}" height="${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto;">`;
+                
+                // 軸の描画
+                svgGraph += `<line x1="15" y1="${oy}" x2="185" y2="${oy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="15" x2="${ox}" y2="185" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="188" y="${oy + 4}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 4}" y="12" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 10}" font-size="8" fill="#333">0</text>`;
+
+                // 線分AB
+                svgGraph += `<line x1="${tx(A.x)}" y1="${ty(A.y)}" x2="${tx(B.x)}" y2="${ty(B.y)}" stroke="#337ab7" stroke-width="1.5" />`;
+                
+                // 点A, B, Cの描画
+                svgGraph += `<circle cx="${tx(A.x)}" cy="${ty(A.y)}" r="3.5" fill="#d9534f" /><text x="${tx(A.x) - 14}" y="${ty(A.y) + 4}" font-size="10" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(B.x)}" cy="${ty(B.y)}" r="3.5" fill="#d9534f" /><text x="${tx(B.x) + 5}" y="${ty(B.y) + 4}" font-size="10" fill="#d9534f" font-weight="bold">B</text>`;
+                svgGraph += `<circle cx="${tx(C.x)}" cy="${ty(C.y)}" r="3.5" fill="#f0ad4e" /><text x="${tx(C.x) + 5}" y="${ty(C.y) - 5}" font-size="10" fill="#f0ad4e" font-weight="bold">C</text>`;
+
+                // 丸付き数字の割り当て
+                const circledNums = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
+                const circM = circledNums[m] || `(${m})`;
+                const circN = circledNums[n] || `(${n})`;
+
+                svgGraph += `<text x="${tx(midAC.x) - 6}" y="${ty(midAC.y) - 6}" font-size="11" fill="#333" font-weight="bold">${circM}</text>`;
+                svgGraph += `<text x="${tx(midBC.x) - 6}" y="${ty(midBC.y) - 6}" font-size="11" fill="#333" font-weight="bold">${circN}</text>`;
+
+                svgGraph += `</svg>`;
+
+                return {
+                    problem: `点 \\(A(${A.x}, ${A.y})\\) と点 \\(B(${B.x}, ${B.y})\\) を結ぶ線分 \\(AB\\) を \\(${m} : ${n}\\) に内分する点 \\(C\\) の座標を求めなさい。<br>` + svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `<strong>【解法1：公式を使う方法】</strong><br>` +
+                                 `1. 内分点の公式 \\(\\left(\\frac{nX_1 + mX_2}{m + n}, \\frac{nY_1 + mY_2}{m + n}\\right)\\) に値を代入します。<br>` +
+                                 `2. \\(x\\) 座標は \\(\\frac{${n} \\times (${A.x}) + ${m} \\times (${B.x})}{${m} + ${n}} = ${resX}\\) です。<br>` +
+                                 `3. \\(y\\) 座標は \\(\\frac{${n} \\times (${A.y}) + ${m} \\times (${B.y})}{${m} + ${n}} = ${resY}\\) です。<br>` +
+                                 `4. したがって、点 \\(C\\) の座標は \\(\\mathbf{${ansStr}}\\) と求められます。<br><br>` +
+                                 `<strong>【解法2：別解（x軸に垂線を下ろす方法）】</strong><br>` +
+                                 `1. 点 \\(A\\)、\\(B\\)、\\(C\\) から \\(x\\) 軸に垂線を下ろし、\\(x\\) 軸上の横の長さを考えます。<br>` +
+                                 `2. \\(x\\) 軸上の比も問題文の比 \\(${m} : ${n}\\)（丸付き数字で \\(${circM} : ${circN}\\)）と一致することから、\\(A\\) から \\(C\\) までの横の距離の比が \\(${m}\\)、\\(C\\) から \\(B\\) までの横の距離の比が \\(${n}\\) となるため、この比を利用して \\(C\\) の \\(x\\) 座標を \\(${resX}\\) と求めることができます。<br>` +
+                                 `3. 点 \\(A(${A.x}, ${A.y})\\) と点 \\(B(${B.x}, ${B.y})\\) の座標から直線 \\(AB\\) の式を求めると、\\(${lineEq}\\) となります。<br>` +
+                                 `4. 求めた直線 \\(AB\\) の式に \\(C\\) の \\(x\\) 座標（\\(${resX}\\)）を代入すると、\\(y\\) 座標が \\(${resY}\\) と求まり、座標は \\(\\mathbf{${ansStr}}\\) となります。`
+                };
+            },
+            problem: "点 \\(A(-9, 10)\\) と点 \\(B(3, 6)\\) を結ぶ線分 \\(AB\\) を \\(5:3\\) に分ける点 \\(C\\) の座標を求めなさい。",
+            explanation: "【解説】<br>1. 内分点の公式に値を代入します。<br>2. \\(x\\) 座標は \\(\\frac{3 \\times (-9) + 5 \\times 3}{5 + 3} = -\\frac{9}{2}\\) です。<br>3. \\(y\\) 座標は \\(\\frac{3 \\times 10 + 5 \\times 6}{5 + 3} = 15\\) です。<br>4. したがって、点 \\(C\\) の座標は \\(\\mathbf{\\left(-\\frac{9}{2}, 15\\right)}\\) と求められます。"
+        },
+        "グラフ上のナナメの△の面積": {
+            level: "公立",
+            formula: "グラフ上のナナメの△の面積は、たてはば×よこはば×\\(\\frac{1}{2}\\)で求めることができる。<br>" +
+                     // 公式欄用のグラフ
+                     `<svg width="220" height="200" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto;">` +
+                     `<defs>` +
+                     `  <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">` +
+                     `    <path d="M 0 0 L 10 5 L 0 10 z" fill="#e67e22"/>` +
+                     `  </marker>` +
+                     `  <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">` +
+                     `    <path d="M 0 0 L 10 5 L 0 10 z" fill="#27ae60"/>` +
+                     `  </marker>` +
+                     `</defs>` +
+                     // 三角形ABC
+                     `<polygon points="55,60 100,150 145,105" fill="rgba(51, 122, 183, 0.15)" stroke="#337ab7" stroke-width="1.5" />` +
+                     // 点A, B, C
+                     `<circle cx="55" cy="60" r="3.5" fill="#d9534f" /><text x="40" y="63" font-size="10" fill="#d9534f" font-weight="bold">A</text>` +
+                     `<circle cx="100" cy="150" r="3.5" fill="#d9534f" /><text x="108" y="155" font-size="10" fill="#d9534f" font-weight="bold">B</text>` +
+                     `<circle cx="145" cy="105" r="3.5" fill="#d9534f" /><text x="152" y="105" font-size="10" fill="#d9534f" font-weight="bold">C</text>` +
+                     // よこはば
+                     `<line x1="55" y1="105" x2="145" y2="105" stroke="#e67e22" stroke-width="1.2" stroke-dasharray="3,3" marker-start="url(#arrow)" marker-end="url(#arrow)" />` +
+                     `<text x="62" y="100" font-size="9" fill="#e67e22" font-weight="bold">よこはば</text>` +
+                     // たてはば
+                     `<line x1="100" y1="82.5" x2="100" y2="150" stroke="#27ae60" stroke-width="1.2" stroke-dasharray="3,3" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)" />` +
+                     `<text x="106" y="120" font-size="9" fill="#27ae60" font-weight="bold">たてはば</text>` +
+                     `</svg>`,
+            generateRandom: function() {
+                // 放物線の係数 a をランダム（上に凸・下に凸を含む）
+                const aValues = [0.5, 1, 2, -0.5, -1, -2];
+                const a = aValues[Math.floor(Math.random() * aValues.length)];
+
+                // x座標を3つランダムに選ぶ
+                let xs = [];
+                while (xs.length < 3) {
+                    let rx = Math.floor(Math.random() * 9) - 4; // -4 から 4
+                    if (!xs.includes(rx) && rx !== 0) xs.push(rx);
+                }
+                xs.sort((p, q) => p - q); // 昇順にソート (x1 < x2 < x3)
+
+                const x1 = xs[0], x2 = xs[1], x3 = xs[2];
+                const y1 = a * x1 * x1;
+                const y2 = a * x2 * x2;
+                const y3 = a * x3 * x3;
+
+                const toFrac = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen < 0) { nNum *= -1; nDen *= -1; }
+                    if (nDen === 1) return `${nNum}`;
+                    return `\\frac{${nNum}}{${nDen}}`;
+                };
+
+                // マイナスを分数の前に綺麗に出し、分母が1のときは省略するカスタム分数変換
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    
+                    let body = "";
+                    if (nDen === 1) {
+                        body = `${nNum}`;
+                    } else {
+                        body = `\\frac{${nNum}}{${nDen}}`;
+                    }
+                    if (isNeg && body !== "0") {
+                        if (nDen === 1) {
+                            return `-${nNum}`;
+                        } else {
+                            return `-\\frac{${nNum}}{${nDen}}`;
+                        }
+                    }
+                    return body;
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 2);
+                    const den = 2;
+                    return formatFracClean(num, den);
+                };
+
+                // 放物線と交わる直線の公式を用いた係数計算
+                const m_val = a * (x1 + x3);
+                const k_val = -a * x1 * x3;
+
+                // 傾き m の文字列表現（1や-1の省略、マイナスを前に出す、分母1の省略対応）
+                let m_expr = "";
+                if (m_val === 1) m_expr = "";
+                else if (m_val === -1) m_expr = "-";
+                else {
+                    m_expr = formatFracVal(m_val);
+                }
+
+                // 切片 k の文字列表現（0の場合は完全に省略）
+                let k_expr = "";
+                if (k_val !== 0) {
+                    const k_abs_str = formatFracVal(Math.abs(k_val));
+                    if (k_val > 0) {
+                        k_expr = ` + ${k_abs_str}`;
+                    } else {
+                        k_expr = ` - ${k_abs_str}`;
+                    }
+                }
+
+                // 直線の式に B の x 座標を代入したときの y 値
+                const subY_val = m_val * x2 + k_val;
+                const subY_expr = formatFracVal(subY_val);
+
+                // 厳密な数値計算用
+                const m_num = y3 - y1;
+                const m_den = x3 - x1;
+                const k_num = y1 * m_den - m_num * x1;
+                const k_den = m_den;
+
+                const lineY_num = m_num * x2 * k_den + k_num * m_den;
+                const lineY_den = m_den * k_den;
+
+                const tate_num = Math.abs(lineY_num - y2 * lineY_den);
+                const tate_den = lineY_den;
+
+                const yoko = x3 - x1;
+
+                const area_num = yoko * tate_num;
+                const area_den = 2 * tate_den;
+                const ansArea = toFrac(area_num, area_den);
+
+                // --- 問題用グラフの安定化（y軸を中央に配置、原点を通る放物線） ---
+                const svgW = 200, svgH = 200;
+                
+                const maxAbsX = Math.max(Math.abs(x1), Math.abs(x3)) + 1.0;
+                const rangeX = maxAbsX;
+                
+                const allY = [y1, y2, y3, 0];
+                let minY = Math.min(...allY) - 1.0;
+                let maxY = Math.max(...allY) + 1.0;
+
+                const plotW = 150;
+                const plotH = 150;
+                const scaleX = plotW / (2 * rangeX);
+                const scaleY = plotH / (maxY - minY || 1);
+                const scale = Math.min(scaleX, scaleY);
+
+                const ox = 100;
+                const oy = 25 + maxY * scale;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg width="${svgW}" height="${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto;">`;
+                
+                const axisMinX = 15, axisMaxX = 185;
+                const axisMinY = 15, axisMaxY = 185;
+                const clampedOy = Math.max(axisMinY, Math.min(axisMaxY, oy));
+
+                svgGraph += `<line x1="${axisMinX}" y1="${clampedOy}" x2="${axisMaxX}" y2="${clampedOy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX + 3}" y="${clampedOy + 4}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 4}" y="${axisMinY - 2}" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${clampedOy + 10}" font-size="8" fill="#333">0</text>`;
+
+                let pathD = "";
+                for (let px = -rangeX; px <= rangeX; px += 0.1) {
+                    let py = a * px * px;
+                    pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#2c3e50" stroke-width="1.2" />`;
+
+                svgGraph += `<polygon points="${tx(x1)},${ty(y1)} ${tx(x2)},${ty(y2)} ${tx(x3)},${ty(y3)}" fill="rgba(51, 122, 183, 0.15)" stroke="#337ab7" stroke-width="1.5" />`;
+
+                svgGraph += `<circle cx="${tx(x1)}" cy="${ty(y1)}" r="3" fill="#d9534f" /><text x="${tx(x1) - 12}" y="${ty(y1) + 4}" font-size="9" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(x2)}" cy="${ty(y2)}" r="3" fill="#d9534f" /><text x="${tx(x2) + 5}" y="${ty(y2) - 5}" font-size="9" fill="#d9534f" font-weight="bold">B</text>`;
+                svgGraph += `<circle cx="${tx(x3)}" cy="${ty(y3)}" r="3" fill="#d9534f" /><text x="${tx(x3) + 5}" y="${ty(y3) + 4}" font-size="9" fill="#d9534f" font-weight="bold">C</text>`;
+
+                svgGraph += `</svg>`;
+
+                let aStr = "";
+                if (a === 1) aStr = "";
+                else if (a === -1) aStr = "-";
+                else aStr = formatFracVal(a);
+
+                return {
+                    problem: `\\(y = ${aStr}x^2\\) の放物線上に点 \\(A\\)、\\(B\\)、\\(C\\) がある。\\(x\\) 座標はそれぞれ \\(${x1}\\)、\\(${x2}\\)、\\(${x3}\\) である。<br>` +
+                             `\\(\\triangle ABC\\) の面積を求めなさい。<br>` + svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `1. グラフ上のナナメの三角形の面積は、公式「<strong>たてはば × よこはば × \\(\\frac{1}{2}\\)</strong>」を使ってすばやく求めることができます。<br>` +
+                                 `2. <strong>よこはば</strong>は、最も左の点 \\(A(${x1})\\) と最も右の点 \\(C(${x3})\\) の \\(x\\) 座標の差です。<br>` +
+                                 `   \\(\\text{よこはば} = ${x3} - (${x1}) = ${yoko}\\)<br>` +
+                                 `3. <strong>たてはば</strong>を求めるため、点 \\(A\\) と点 \\(C\\) を結ぶ直線の式を求めます。<br>` +
+                                 `   放物線と交わる直線の公式（傾き \\(a(x_1 + x_3)\\)、切片 \\(-ax_1x_3\\)）より、直線ACの式は<br>` +
+                                 `   \\(y = ${m_expr}x${k_expr}\\) と表されます。<br>` +
+                                 `4. この直線の式に点 \\(B\\) の \\(x\\) 座標 \\(${x2}\\) を代入すると、直線上の \\(y\\) 座標は \\(${subY_expr}\\) と求められます。<br>` +
+                                 `   ここから点 \\(B\\) の \\(y\\) 座標との差をとることで、たてはば \\(${toFrac(tate_num, tate_den)}\\) が求められます。<br>` +
+                                 `5. したがって、面積は \\(${yoko} \\times ${toFrac(tate_num, tate_den)} \\times \\frac{1}{2} = \\mathbf{${ansArea}}\\) となります。`
+                };
+            },
+            problem: "...",
+            explanation: "..."
+        },
+        "三角形の面積を等積変形で求める": {
+            level: "公立",
+            formula: "グラフ上の三角形の面積は、等積変形を利用して縦幅を \\(y\\) 軸上で求めると簡単に計算できる。<br>" +
+                     "【手順 1】点 B から直線 AC に平行な線をひき、放物線との交点を D、\\(y\\) 軸との交点を E とする。また, 直線 AC と \\(y\\) 軸の交点を F とする。<br>" +
+                     "【手順 2】等積変形し、\\(\\triangle ABC = \\triangle ACE\\)。たてはばは EF、よこはばは点 A と B の \\(x\\) 座標の差などで求める。<br>" +
+                     "＊A，B，C の \\(x\\) 座標が全て数字であるときに特に威力を発揮する。<br>" +
+                     // 【公式欄用SVG】ΔABCは半透明の灰色、ΔACEは青の実線と青の半透明で塗り潰し、点Fを追加
+                     (() => {
+                         const svgW = 220, svgH = 220;
+                         const ox = 110, oy = 190, scale = 14;
+                         const f = (x) => x * x; // y = x^2
+                         
+                         const xa = -3, xb = 1, xc = 2;
+                         const ya = f(xa), yb = f(xb), yc = f(xc);
+                         const xd = -2, yd = f(xd); // 点Dの座標 (-2, 4)
+                         const ye = 2;              // 点Eのy座標 (0, 2)
+                         const yf = 6;              // 点Fのy座標 (0, 6) ※直線AC: y = -x + 6 の切片
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         let pathD = "";
+                         for (let px = -4.2; px <= 4.2; px += 0.1) {
+                             let py = f(px);
+                             pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                         }
+                         
+                         // 直線ACの平行線（点B(1, 1)を通る傾き -1 の直線: y = -x + 2）
+                         const m = -1;
+                         const k_parallel = yb - m * xb;
+                         const xStart = -4.2, xEnd = 4.2;
+                         const parallelLineD = `M ${tx(xStart)} ${ty(m * xStart + k_parallel)} L ${tx(xEnd)} ${ty(m * xEnd + k_parallel)}`;
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 220px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                // 軸
+                                `<line x1="20" y1="${oy}" x2="200" y2="${oy}" stroke="#000" stroke-width="1"/>` +
+                                `<line x1="${ox}" y1="20" x2="${ox}" y2="210" stroke="#000" stroke-width="1"/>` +
+                                `<polygon points="195,${oy-3} 200,${oy} 195,${oy+3}" fill="#000"/>` +
+                                `<polygon points="${ox},17 ${ox-3},20 ${ox+3},20" fill="#000"/>` +
+                                `<text x="203" y="${oy+3}" class="svg-text" font-style="italic">x</text>` +
+                                `<text x="${ox-12}" y="25" class="svg-text" font-style="italic">y</text>` +
+                                `<text x="${ox+4}" y="${oy+12}" class="svg-text">O</text>` +
+                                // 放物線
+                                `<path d="${pathD}" fill="none" stroke="#000" stroke-width="1.2"/>` +
+                                // 点Bを通るACの平行線（破線）
+                                `<path d="${parallelLineD}" fill="none" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                // ΔABC (半透明の灰色)
+                                `<polygon points="${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)} ${tx(xc)},${ty(yc)}" fill="rgba(128, 128, 128, 0.3)" stroke="#000" stroke-width="1.5"/>` +
+                                // ΔACE (青の半透明塗りつぶし ＆ 青の実線)
+                                `<polygon points="${tx(xa)},${ty(ya)} ${tx(xc)},${ty(yc)} ${ox},${ty(ye)}" fill="rgba(51, 122, 183, 0.25)" stroke="#337ab7" stroke-width="1.5"/>` +
+                                // 点とラベル (O, A, B, C, D, E, F)
+                                `<circle cx="${ox}" cy="${oy}" r="2.5" fill="#000"/>` +
+                                `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="2.5" fill="#000"/><text x="${tx(xa)-14}" y="${ty(ya)+4}" class="svg-text svg-bold">A</text>` +
+                                `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="2.5" fill="#000"/><text x="${tx(xb)+6}" y="${ty(yb)+12}" class="svg-text svg-bold">B</text>` +
+                                `<circle cx="${tx(xc)}" cy="${ty(yc)}" r="2.5" fill="#000"/><text x="${tx(xc)+6}" y="${ty(yc)+4}" class="svg-text svg-bold">C</text>` +
+                                `<circle cx="${tx(xd)}" cy="${ty(yd)}" r="2.5" fill="#27ae60"/><text x="${tx(xd)-14}" y="${ty(yd)+4}" class="svg-text svg-bold" fill="#27ae60">D</text>` +
+                                `<circle cx="${ox}" cy="${ty(ye)}" r="2.5" fill="#27ae60"/><text x="${ox+6}" y="${ty(ye)+3}" class="svg-text svg-bold" fill="#27ae60">E</text>` +
+                                `<circle cx="${ox}" cy="${ty(yf)}" r="2.5" fill="#c0392b"/><text x="${ox+6}" y="${ty(yf)+3}" class="svg-text svg-bold" fill="#c0392b">F</text>` +
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                const aValues = [0.5, 1, 2, -0.5, -1, -2];
+                const a = aValues[Math.floor(Math.random() * aValues.length)];
+
+                // Aのx座標は負、Cのx座標は正に固定
+                const x1 = -(Math.floor(Math.random() * 3) + 1); // -3, -2, -1 のいずれか
+                const x3 = Math.floor(Math.random() * 3) + 1;   // 1, 2, 3 のいずれか
+
+                // Bのx座標はAとCの間からランダム（A, Cと重複しないように）
+                let possibleB = [];
+                for (let rx = x1 + 1; rx < x3; rx++) {
+                    if (rx !== 0) possibleB.push(rx);
+                }
+                // もし挟める整数がなければA, Cの外側から選ぶか調整
+                if (possibleB.length === 0) {
+                    possibleB = [x1 - 1, x3 + 1];
+                }
+                const x2 = possibleB[Math.floor(Math.random() * possibleB.length)];
+
+                const y1 = a * x1 * x1;
+                const y2 = a * x2 * x2;
+                const y3 = a * x3 * x3;
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    
+                    let body = "";
+                    if (nDen === 1) {
+                        body = `${nNum}`;
+                    } else {
+                        body = `\\frac{${nNum}}{${nDen}}`;
+                    }
+                    if (isNeg && body !== "0") {
+                        if (nDen === 1) {
+                            return `-${nNum}`;
+                        } else {
+                            return `-\\frac{${nNum}}{${nDen}}`;
+                        }
+                    }
+                    return body;
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 2);
+                    const den = 2;
+                    return formatFracClean(num, den);
+                };
+
+                const m_ac = a * (x1 + x3);
+                const k_b = y2 - m_ac * x2;
+                const e_y = k_b;
+                const e_y_expr = formatFracVal(e_y);
+
+                const k_ac = -a * x1 * x3;
+                const f_y = k_ac; 
+                const f_y_expr = formatFracVal(f_y);
+
+                const ef_val = Math.abs(e_y - f_y);
+                const ef_expr = formatFracVal(ef_val);
+
+                const yoko_abc = Math.abs(x2 - x1); // 横幅の計算（適宜調整）
+                // ※元の面積計算ロジック（x2 - x1など）に合わせる
+                const yoko_calc = x2 - x1;
+                const actual_area_val = Math.abs(yoko_calc) * ef_val * 0.5;
+                const ansArea = formatFracVal(actual_area_val);
+
+                // --- 問題用グラフ描画 ---
+                const svgW = 200, svgH = 200;
+                const maxAbsX = Math.max(Math.abs(x1), Math.abs(x3), Math.abs(x2)) + 1.0;
+                const rangeX = maxAbsX;
+                
+                const allY = [y1, y2, y3, 0, e_y, f_y];
+                let minY = Math.min(...allY) - 1.0;
+                let maxY = Math.max(...allY) + 1.0;
+
+                const plotW = 150;
+                const plotH = 150;
+                const scaleX = plotW / (2 * rangeX);
+                const scaleY = plotH / (maxY - minY || 1);
+                const scale = Math.min(scaleX, scaleY);
+
+                const ox = 100;
+                const oy = 25 + maxY * scale;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg width="${svgW}" height="${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto;">`;
+                
+                const axisMinX = 15, axisMaxX = 185;
+                const axisMinY = 15, axisMaxY = 185;
+                const clampedOy = Math.max(axisMinY, Math.min(axisMaxY, oy));
+
+                svgGraph += `<line x1="${axisMinX}" y1="${clampedOy}" x2="${axisMaxX}" y2="${clampedOy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX + 3}" y="${clampedOy + 4}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 4}" y="${axisMinY - 2}" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${clampedOy + 10}" font-size="8" fill="#333">0</text>`;
+
+                let pathD = "";
+                for (let px = -rangeX; px <= rangeX; px += 0.1) {
+                    let py = a * px * px;
+                    pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#2c3e50" stroke-width="1.2" />`;
+
+                let lineParaD = `M ${tx(-rangeX)} ${ty(m_ac * (-rangeX) + k_b)} L ${tx(rangeX)} ${ty(m_ac * rangeX + k_b)}`;
+                svgGraph += `<path d="${lineParaD}" fill="none" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,3" />`;
+
+                svgGraph += `<polygon points="${tx(x1)},${ty(y1)} ${tx(x2)},${ty(y2)} ${tx(x3)},${ty(y3)}" fill="rgba(51, 122, 183, 0.15)" stroke="#337ab7" stroke-width="1.5" />`;
+
+                svgGraph += `<circle cx="${tx(x1)}" cy="${ty(y1)}" r="3" fill="#d9534f" /><text x="${tx(x1) - 12}" y="${ty(y1) + 4}" font-size="9" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(x2)}" cy="${ty(y2)}" r="3" fill="#d9534f" /><text x="${tx(x2) + 5}" y="${ty(y2) - 5}" font-size="9" fill="#d9534f" font-weight="bold">B</text>`;
+                svgGraph += `<circle cx="${tx(x3)}" cy="${ty(y3)}" r="3" fill="#d9534f" /><text x="${tx(x3) + 5}" y="${ty(y3) + 4}" font-size="9" fill="#d9534f" font-weight="bold">C</text>`;
+                svgGraph += `<circle cx="${ox}" cy="${ty(e_y)}" r="3" fill="#27ae60" /><text x="${ox + 5}" y="${ty(e_y) + 3}" font-size="9" fill="#27ae60" font-weight="bold">E</text>`;
+
+                svgGraph += `</svg>`;
+
+                let aStr = "";
+                if (a === 1) aStr = "";
+                else if (a === -1) aStr = "-";
+                else aStr = formatFracVal(a);
+
+                return {
+                    problem: `\\(y = ${aStr}x^2\\) の放物線上に点 \\(A\\)、\\(B\\)、\\(C\\) がある。\\(x\\) 座標はそれぞれ \\(${x1}\\)、\\(${x2}\\)、\\(${x3}\\) である。<br>` +
+                             `図のように点 \\(B\\) から直線 \\(AC\\) に平行な線を引き、放物線との交点を \\(D\\)、\\(y\\) 軸との交点を \\(E\\) とする。また、直線 \\(AC\\) と \\(y\\) 軸の交点を \\(F\\) とする。<br>` +
+                             `\\(\\triangle ABC\\) の面積を求めなさい。<br>` + svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>手順 1</strong>：点 \\(B\\) を通り直線 \\(AC\\) に平行な線をひき、放物線との交点を \\(D\\)、\\(y\\) 軸との交点を \\(E\\) とします。また、直線 \\(AC\\) と \\(y\\) 軸の交点を \\(F\\) とします。<br>` +
+                                 `   放物線と直線の公式から直線 \\(AC\\) の傾きは \\(${formatFracVal(m_ac)}\\)、切片（点 \\(F\\) の \\(y\\) 座標）は \\(${f_y_expr}\\) となります。<br>` +
+                                 `   これに平行で点 \\(B\\) を通る直線の切片（\\(y\\) 軸との交点 \\(E\\)）を求めると、\\(y\\) 座標は \\(${e_y_expr}\\) となります。<br>` +
+                                 `2. <strong>手順 2</strong>：等積変形を利用して、\\(\\triangle ABC = \\triangle ACE\\) に変形します。<br>` +
+                                 `   これにより、三角形の高さにかかる \\(y\\) 軸上の幅 \\(EF\\) は \\(${ef_expr}\\) と求められます。<br>` +
+                                 `   よこはばは点 \\(A\\) と点 \\(B\\) の \\(x\\) 座標の差などから求められます。<br>` +
+                                 `3. したがって、面積は \\(\\mathbf{${ansArea}}\\) となります。`
+                };
+            },
+            problem: "...",
+            explanation: "..."
+        },
+        "等積変形を利用した座標の決定": {
+            level: "公立",
+            formula: "\\(\\triangle ABO = \\triangle ABP\\) となる点 \\(P\\) を放物線上にとる問題の解法。<br>" +
+                     "【手順 1】直線 \\(AB\\) に平行な線を、原点 \\(O\\) や \\(y\\) 軸上の点 \\(O'\\) を通るように引く。<br>" +
+                     "【手順 2】引いた平行線と放物線の交点（ \\(P_1, P_2, P_3\\) など）をすべて求め、座標を決定する。<br>" +
+                     "＊共通の底辺 \\(AB\\) に対し、高さが等しくなる性質（平行線と面積）を利用する。<br>" +
+                     // 【公式欄用SVG】
+                     (() => {
+                         const svgW = 220, svgH = 210;
+                         const ox = 110, oy = 160, scale = 8.5;
+                         const f = (x) => x * x;
+                         
+                         const xa = -2, xb = 3;
+                         const ya = f(xa), yb = f(xb);
+                         
+                         const xp1 = xa + xb;
+                         const yp1 = f(xp1);
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         let pathD = "";
+                         for (let px = -6; px <= 6; px += 0.1) {
+                             let py = f(px);
+                             pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                         }
+                         
+                         const m_ab = (yb - ya) / (xb - xa);
+                         const n_ab = ya - m_ab * xa; 
+                         const y_op2 = 2 * n_ab;
+                         
+                         const disc = m_ab * m_ab + 4 * y_op2;
+                         const xp2 = (m_ab - Math.sqrt(disc)) / 2;
+                         const xp3 = (m_ab + Math.sqrt(disc)) / 2;
+                         const yp2 = f(xp2);
+                         const yp3 = f(xp3);
+                         
+                         const xStart = -6, xEnd = 6;
+                         const parallelLineD = `M ${tx(xStart)} ${ty(m_ab * xStart)} L ${tx(xEnd)} ${ty(m_ab * xEnd)}`;
+                         const parallelLine2D = `M ${tx(xStart)} ${ty(m_ab * xStart + y_op2)} L ${tx(xEnd)} ${ty(m_ab * xEnd + y_op2)}`;
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 220px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                `<line x1="20" y1="${oy}" x2="200" y2="${oy}" stroke="#000" stroke-width="1"/>` +
+                                `<line x1="${ox}" y1="15" x2="${ox}" y2="195" stroke="#000" stroke-width="1"/>` +
+                                `<polygon points="${ox},${oy} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(128, 128, 128, 0.25)" stroke="#888" stroke-width="1"/>` +
+                                `<polygon points="${tx(xp1)},${ty(yp1)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(51, 122, 183, 0.25)" stroke="#337ab7" stroke-width="1"/>` +
+                                `<polygon points="${tx(xp2)},${ty(yp2)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(217, 83, 79, 0.25)" stroke="#d9534f" stroke-width="1"/>` +
+                                `<polygon points="${tx(xp3)},${ty(yp3)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(46, 204, 113, 0.25)" stroke="#27ae60" stroke-width="1"/>` +
+                                `<polygon points="${tx(0)},${ty(y_op2)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="2,2"/>` +
+                                `<path d="${pathD}" fill="none" stroke="#000" stroke-width="1.2"/>` +
+                                `<path d="${parallelLineD}" fill="none" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<path d="${parallelLine2D}" fill="none" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<circle cx="${ox}" cy="${oy}" r="2.5" fill="#000"/><text x="${ox+4}" y="${oy+12}" class="svg-text svg-bold">O</text>` +
+                                `<circle cx="${tx(0)}" cy="${ty(y_op2)}" r="2.5" fill="#27ae60"/><text x="${ox+5}" y="${ty(y_op2)+3}" class="svg-text svg-bold" fill="#27ae60">O´</text>` +
+                                `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="2.5" fill="#000"/><text x="${tx(xa)-12}" y="${ty(ya)+4}" class="svg-text svg-bold">A</text>` +
+                                `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="2.5" fill="#000"/><text x="${tx(xb)+6}" y="${ty(yb)+4}" class="svg-text svg-bold">B</text>` +
+                                `<circle cx="${tx(xp1)}" cy="${ty(yp1)}" r="2.5" fill="#27ae60"/><text x="${tx(xp1)+6}" y="${ty(yp1)+4}" class="svg-text svg-bold" fill="#27ae60">P₁</text>` +
+                                `<circle cx="${tx(xp2)}" cy="${ty(yp2)}" r="2.5" fill="#e67e22"/><text x="${tx(xp2)-14}" y="${ty(yp2)+10}" class="svg-text svg-bold" fill="#d35400">P₂</text>` +
+                                `<circle cx="${tx(xp3)}" cy="${ty(yp3)}" r="2.5" fill="#e67e22"/><text x="${tx(xp3)+6}" y="${ty(yp3)+10}" class="svg-text svg-bold" fill="#d35400">P₃</text>` +
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                const aValues = [0.5, 1, 2, -0.5, -1, -2];
+                const a = aValues[Math.floor(Math.random() * aValues.length)];
+
+                let xa = -(Math.floor(Math.random() * 2) + 2); // -3 または -2
+                let xb = Math.floor(Math.random() * 2) + 1;   // 1 または 2
+                if (Math.abs(xa) === Math.abs(xb)) {
+                    xb += 1;
+                }
+
+                const ya = a * xa * xa;
+                const yb = a * xb * xb;
+
+                const m_ab = a * (xa + xb);
+                const xp1 = xa + xb;
+                const yp1 = a * xp1 * xp1;
+
+                const n_ab = ya - m_ab * xa;
+                const y_op2 = 2 * n_ab;
+
+                const disc = m_ab * m_ab + 4 * y_op2;
+                const xp2 = (m_ab - Math.sqrt(disc)) / 2;
+                const xp3 = (m_ab + Math.sqrt(disc)) / 2;
+                const yp2 = a * xp2 * xp2;
+                const yp3 = a * xp3 * xp3;
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    
+                    if (nDen === 1) return (isNeg ? `-${nNum}` : `${nNum}`);
+                    return (isNeg ? `-\\frac{${nNum}}{${nDen}}` : `\\frac{${nNum}}{${nDen}}`);
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 10);
+                    const den = 10;
+                    return formatFracClean(num, den);
+                };
+
+                const formatCoeff = (val) => {
+                    const frac = formatFracVal(val);
+                    if (frac === "1") return "";
+                    if (frac === "-1") return "-";
+                    return frac;
+                };
+
+                // --- 問題用グラフ描画 ---
+                const svgW = 220, svgH = 210;
+                const maxAbsX = Math.max(Math.abs(xa), Math.abs(xb), Math.abs(xp1), Math.abs(xp2), Math.abs(xp3)) + 1.8;
+                const rangeX = maxAbsX;
+                
+                const allY = [ya, yb, 0, yp1, yp2, yp3];
+                let minY = Math.min(...allY);
+                let maxY = Math.max(...allY);
+
+                const plotW = 160;
+                const plotH = 150;
+                const scaleX = plotW / (2 * rangeX);
+                
+                let ySpan = maxY - minY;
+                if (ySpan < 5) ySpan = 7;
+                const scaleY = plotH / ySpan;
+                const scale = Math.min(scaleX, scaleY);
+
+                const ox = 110;
+                const oy = a > 0 ? 170 : 45;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 220px;">`;
+                
+                const axisMinX = 20, axisMaxX = 200;
+                const axisMinY = 15, axisMaxY = 195;
+                const clampedOy = Math.max(axisMinY, Math.min(axisMaxY, oy));
+
+                svgGraph += `<line x1="${axisMinX}" y1="${clampedOy}" x2="${axisMaxX}" y2="${clampedOy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX + 3}" y="${clampedOy + 4}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 4}" y="${axisMinY - 2}" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${clampedOy + 10}" font-size="8" fill="#333">0</text>`;
+
+                svgGraph += `<polygon points="${ox},${clampedOy} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(128, 128, 128, 0.25)" stroke="#888" stroke-width="1" />`;
+
+                let pathD = "";
+                for (let px = -rangeX; px <= rangeX; px += 0.1) {
+                    let py = a * px * px;
+                    pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#2c3e50" stroke-width="1.2" />`;
+
+                svgGraph += `<circle cx="${ox}" cy="${clampedOy}" r="2.5" fill="#000" /><text x="${ox + 4}" y="${clampedOy - 4}" font-size="9" fill="#000" font-weight="bold">O</text>`;
+                svgGraph += `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="3" fill="#d9534f" /><text x="${tx(xa) - 12}" y="${ty(ya) + 4}" font-size="9" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="3" fill="#d9534f" /><text x="${tx(xb) + 5}" y="${ty(yb) + 4}" font-size="9" fill="#d9534f" font-weight="bold">B</text>`;
+
+                svgGraph += `</svg>`;
+
+                let aStr = formatCoeff(a);
+                let xaStr = formatFracVal(xa);
+                let yaStr = formatFracVal(ya);
+                let xbStr = formatFracVal(xb);
+                let ybStr = formatFracVal(yb);
+
+                let p1Coord = `(${formatFracVal(xp1)}, ${formatFracVal(yp1)})`;
+                let p2Coord = `(${formatFracVal(xp2)}, ${formatFracVal(yp2)})`;
+                let p3Coord = `(${formatFracVal(xp3)}, ${formatFracVal(yp3)})`;
+
+                let mabStr = formatCoeff(m_ab);
+                let mabFullStr = formatFracVal(m_ab);
+                let yOp2Str = formatFracVal(y_op2);
+
+                return {
+                    problem: `\\(y = ${aStr}x^2\\) の放物線上にある点 \\(A(${xaStr}, ${yaStr})\\)、\\(B(${xbStr}, ${ybStr})\\) について、<br>` +
+                             `\\(\\triangle ABO = \\triangle ABP\\) となる放物線上の点 \\(P\\) の座標をすべて求めなさい。<br>` + svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>手順 1（原点を通る場合）</strong>：原点 \\(O\\) を通り直線 \\(AB\\) に平行な直線と放物線の交点 \\(P_1\\) を求めます。<br>` +
+                                 `   傾きは \\(${mabFullStr}\\)、交点の \\(x\\) 座標は \\(${formatFracVal(xp1)}\\) となり、点 \\(P_1\\) は \\(${p1Coord}\\) です。<br>` +
+                                 `2. <strong>手順 2（軸上の点を通る場合）</strong>：直線 \\(AB\\) と \\(y\\) 軸の交点を \\(O'\\) とし、\\(O'\\) を通り直線 \\(AB\\) に平行な直線 \\(y = ${mabStr}x + ${yOp2Str}\\) を引きます。<br>` +
+                                 `3. この平行線と放物線の交点 \\(P_2, P_3\\) を求めると、 \\(P_2(${formatFracVal(xp2)}, ${formatFracVal(yp2)})\\)、\\(P_3(${formatFracVal(xp3)}, ${formatFracVal(yp3)})\\) となります。<br>` +
+                                 `   したがって、求める点 \\(P\\) の座標は \\(\\mathbf{${p1Coord}, ${p2Coord}, ${p3Coord}}\\) です。`
+                };
+            },
+            problem: "...",
+            explanation: "..."
+        },
+         "等積変形を利用した座標の決定": {
+            level: "公立",
+            formula: "\\(\\triangle ABO = \\triangle ABP\\) となる点 \\(P\\) を放物線上にとる問題の解法。<br>" +
+                     "【手順 1】直線 \\(AB\\) に平行な線を、原点 \\(O\\) を通るように引く。<br>" +
+                     "【手順 2】\\(\\triangle ABO\\) のたてはばの 2 倍を切片にもつ平行線を引く。<br>" +
+                     "【手順 3】引いた平行線と放物線の交点 \\(P_1, P_2, P_3\\) をすべて求め、座標を決定する。<br>" +
+                     "＊共通の底辺 \\(AB\\) に対し、高さが等しくなる性質（平行線と面積）を利用する。<br>" +
+                     // 【公式欄用SVG】（すべての要素を復元した完全版）
+                     (() => {
+                         const svgW = 220, svgH = 210;
+                         const ox = 110, oy = 160, scale = 8.5;
+                         const f = (x) => x * x;
+                         
+                         const xa = -2, xb = 3;
+                         const ya = f(xa), yb = f(xb);
+                         
+                         const xp1 = xa + xb;
+                         const yp1 = f(xp1);
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         let pathD = "";
+                         for (let px = -6; px <= 6; px += 0.1) {
+                             let py = f(px);
+                             pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                         }
+                         
+                         const m_ab = (yb - ya) / (xb - xa);
+                         const n_ab = ya - m_ab * xa; 
+                         const y_op2 = 2 * n_ab; // たてはばの 2 倍を切片
+                         
+                         const disc = m_ab * m_ab + 4 * y_op2;
+                         const xp2 = (m_ab - Math.sqrt(disc)) / 2;
+                         const xp3 = (m_ab + Math.sqrt(disc)) / 2;
+                         const yp2 = f(xp2);
+                         const yp3 = f(xp3);
+                         
+                         const xStart = -6, xEnd = 6;
+                         const parallelLineD = `M ${tx(xStart)} ${ty(m_ab * xStart)} L ${tx(xEnd)} ${ty(m_ab * xEnd)}`;
+                         const parallelLine2D = `M ${tx(xStart)} ${ty(m_ab * xStart + y_op2)} L ${tx(xEnd)} ${ty(m_ab * xEnd + y_op2)}`;
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 220px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                `<line x1="20" y1="${oy}" x2="200" y2="${oy}" stroke="#000" stroke-width="1"/>` +
+                                `<line x1="${ox}" y1="15" x2="${ox}" y2="195" stroke="#000" stroke-width="1"/>` +
+                                `<polygon points="${ox},${oy} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(128, 128, 128, 0.25)" stroke="#888" stroke-width="1"/>` +
+                                `<polygon points="${tx(xp1)},${ty(yp1)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(51, 122, 183, 0.25)" stroke="#337ab7" stroke-width="1"/>` +
+                                `<polygon points="${tx(xp2)},${ty(yp2)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(217, 83, 79, 0.25)" stroke="#d9534f" stroke-width="1"/>` +
+                                `<polygon points="${tx(xp3)},${ty(yp3)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(46, 204, 113, 0.25)" stroke="#27ae60" stroke-width="1"/>` +
+                                `<polygon points="${tx(0)},${ty(y_op2)} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="2,2"/>` +
+                                `<path d="${pathD}" fill="none" stroke="#000" stroke-width="1.2"/>` +
+                                `<path d="${parallelLineD}" fill="none" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<path d="${parallelLine2D}" fill="none" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<circle cx="${ox}" cy="${oy}" r="2.5" fill="#000"/><text x="${ox+4}" y="${oy+12}" class="svg-text svg-bold">O</text>` +
+                                `<circle cx="${tx(0)}" cy="${ty(y_op2)}" r="2.5" fill="#27ae60"/><text x="${ox+5}" y="${ty(y_op2)+3}" class="svg-text svg-bold" fill="#27ae60">O´</text>` +
+                                `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="2.5" fill="#000"/><text x="${tx(xa)-12}" y="${ty(ya)+4}" class="svg-text svg-bold">A</text>` +
+                                `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="2.5" fill="#000"/><text x="${tx(xb)+6}" y="${ty(yb)+4}" class="svg-text svg-bold">B</text>` +
+                                `<circle cx="${tx(xp1)}" cy="${ty(yp1)}" r="2.5" fill="#27ae60"/><text x="${tx(xp1)+6}" y="${ty(yp1)+4}" class="svg-text svg-bold" fill="#27ae60">P₁</text>` +
+                                `<circle cx="${tx(xp2)}" cy="${ty(yp2)}" r="2.5" fill="#e67e22"/><text x="${tx(xp2)-14}" y="${ty(yp2)+10}" class="svg-text svg-bold" fill="#d35400">P₂</text>` +
+                                `<circle cx="${tx(xp3)}" cy="${ty(yp3)}" r="2.5" fill="#e67e22"/><text x="${tx(xp3)+6}" y="${ty(yp3)+10}" class="svg-text svg-bold" fill="#d35400">P₃</text>` +
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                const aValues = [0.5, 1, 2, -0.5, -1, -2];
+                const a = aValues[Math.floor(Math.random() * aValues.length)];
+
+                let xa = -(Math.floor(Math.random() * 2) + 2); 
+                let xb = Math.floor(Math.random() * 2) + 1;   
+                if (Math.abs(xa) === Math.abs(xb)) {
+                    xb += 1;
+                }
+
+                const ya = a * xa * xa;
+                const yb = a * xb * xb;
+
+                const m_ab = a * (xa + xb); // 直線ABの傾き
+                const n_ab = ya - m_ab * xa; // 直線ABの切片（たてはばの基準）
+
+                // P1: 原点Oを通る直線 y = m_ab * x と放物線の交点
+                const xp1 = xa + xb;
+                const yp1 = a * xp1 * xp1;
+
+                // P2, P3: ΔABOのたてはばの2倍を切片とした平行線 y = m_ab * x + 2 * n_ab と放物線の交点
+                const target_c = 2 * n_ab;
+                const discriminant = m_ab * m_ab + 4 * a * target_c;
+                const xp2 = (m_ab - Math.sqrt(discriminant)) / (2 * a);
+                const xp3 = (m_ab + Math.sqrt(discriminant)) / (2 * a);
+                const yp2 = a * xp2 * xp2;
+                const yp3 = a * xp3 * xp3;
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    
+                    if (nDen === 1) return (isNeg ? `-${nNum}` : `${nNum}`);
+                    return (isNeg ? `-\\frac{${nNum}}{${nDen}}` : `\\frac{${nNum}}{${nDen}}`);
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 10);
+                    const den = 10;
+                    return formatFracClean(num, den);
+                };
+
+                const formatCoeff = (val) => {
+                    const frac = formatFracVal(val);
+                    if (frac === "1") return "";
+                    if (frac === "-1") return "-";
+                    return frac;
+                };
+
+                // --- 問題用グラフ描画 ---
+                const svgW = 220, svgH = 210;
+                const maxAbsX = Math.max(Math.abs(xa), Math.abs(xb), Math.abs(xp1), Math.abs(xp2), Math.abs(xp3)) + 1.8;
+                const rangeX = maxAbsX;
+                
+                const allY = [ya, yb, 0, yp1, yp2, yp3];
+                let minY = Math.min(...allY);
+                let maxY = Math.max(...allY);
+
+                const plotW = 160;
+                const plotH = 150;
+                const scaleX = plotW / (2 * rangeX);
+                
+                let ySpan = maxY - minY;
+                if (ySpan < 5) ySpan = 7;
+                const scaleY = plotH / ySpan;
+                const scale = Math.min(scaleX, scaleY);
+
+                const ox = 110;
+                const oy = a > 0 ? 170 : 45;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 220px;">`;
+                
+                const axisMinX = 20, axisMaxX = 200;
+                const axisMinY = 15, axisMaxY = 195;
+                const clampedOy = Math.max(axisMinY, Math.min(axisMaxY, oy));
+
+                svgGraph += `<line x1="${axisMinX}" y1="${clampedOy}" x2="${axisMaxX}" y2="${clampedOy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX + 3}" y="${clampedOy + 4}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 4}" y="${axisMinY - 2}" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${clampedOy + 10}" font-size="8" fill="#333">0</text>`;
+
+                svgGraph += `<polygon points="${ox},${clampedOy} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(128, 128, 128, 0.25)" stroke="#888" stroke-width="1" />`;
+
+                let pathD = "";
+                for (let px = -rangeX; px <= rangeX; px += 0.1) {
+                    let py = a * px * px;
+                    pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#2c3e50" stroke-width="1.2" />`;
+
+                svgGraph += `<circle cx="${ox}" cy="${clampedOy}" r="2.5" fill="#000" /><text x="${ox + 4}" y="${clampedOy - 4}" font-size="9" fill="#000" font-weight="bold">O</text>`;
+                svgGraph += `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="3" fill="#d9534f" /><text x="${tx(xa) - 12}" y="${ty(ya) + 4}" font-size="9" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="3" fill="#d9534f" /><text x="${tx(xb) + 5}" y="${ty(yb) + 4}" font-size="9" fill="#d9534f" font-weight="bold">B</text>`;
+
+                svgGraph += `</svg>`;
+
+                let aStr = formatCoeff(a);
+                let xaStr = formatFracVal(xa);
+                let yaStr = formatFracVal(ya);
+                let xbStr = formatFracVal(xb);
+                let ybStr = formatFracVal(yb);
+
+                let p1Coord = `(${formatFracVal(xp1)}, ${formatFracVal(yp1)})`;
+                let p2Coord = `(${formatFracVal(xp2)}, ${formatFracVal(yp2)})`;
+                let p3Coord = `(${formatFracVal(xp3)}, ${formatFracVal(yp3)})`;
+
+                let mabStr = formatCoeff(m_ab);
+                let mabFullStr = formatFracVal(m_ab);
+                let targetCStr = formatFracVal(target_c);
+                let nAbStr = formatFracVal(n_ab);
+
+                return {
+                    problem: `\\(y = ${aStr}x^2\\) の放物線上にある点 \\(A(${xaStr}, ${yaStr})\\)、\\(B(${xbStr}, ${ybStr})\\) について、<br>` +
+                             `\\(\\triangle ABO = \\triangle ABP\\) となる放物線上の点 \\(P\\) の座標をすべて求めなさい。<br>` + svgGraph,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>手順 1（原点を通る場合）</strong>：直線 \\(AB\\) の切片は \\(${nAbStr}\\) （\\(\\triangle ABO\\) のたてはばの基準）です。<br>` +
+                                 `   原点 \\(O\\) を通り直線 \\(AB\\) に平行な直線 \\(y = ${mabFullStr}x\\) と放物線の交点 \\(P_1\\) は \\(${p1Coord}\\) です。<br>` +
+                                 `2. <strong>手順 2（たてはばの 2 倍を切片にもつ場合）</strong>：たてはばの 2 倍の切片 \\(${targetCStr}\\) をもつ平行線 \\(y = ${mabStr}x + ${targetCStr}\\) を引きます。<br>` +
+                                 `3. この直線と放物線の交点 \\(P_2, P_3\\) を \\(ax^2 - (${mabFullStr})x - (${targetCStr}) = 0\\) を解いて求めると、\\(P_2(${formatFracVal(xp2)}, ${formatFracVal(yp2)})\\)、\\(P_3(${formatFracVal(xp3)}, ${formatFracVal(yp3)})\\) となります。<br>` +
+                                 `   したがって、求める点 \\(P\\) の座標は \\(\\mathbf{${p1Coord}, ${p2Coord}, ${p3Coord}}\\) です。`
+                };
+            },
+            problem: "...",
+            explanation: "..."
+        },
+                "面積○倍の△の座標決定": {
+            level: "難関私立",
+            formula: "\\(y\\) 軸上に \\(\\triangle ABO\\) のたてはば（直線 \\(AB\\) の切片）からの距離を基準として \\(\\bigcirc\\) 倍した点 \\(C, D\\) をとる。<br>" +
+                     "そこから等積変形を用いて、点 \\(P\\) が<strong>放物線上</strong>にある場合や、<strong>\\(x\\) 軸上</strong>にある場合の座標を求める。<br>" +
+                     "＊反対側（上下など）にも条件を満たす点が存在する場合があるので注意しよう！<br>" +
+                     // 【公式欄用SVG】
+                     (() => {
+                         const svgW = 240, svgH = 220;
+                         const ox = 120, oy = 160, scale = 11;
+                         const f = (x) => x * x;
+                         
+                         const xa = -2, xb = 3;
+                         const ya = f(xa), yb = f(xb);
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         let pathD = "";
+                         for (let px = -5; px <= 5; px += 0.1) {
+                             let py = f(px);
+                             pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                         }
+                         
+                         const m_ab = (yb - ya) / (xb - xa);
+                         const n_ab = ya - m_ab * xa; // 直線ABの切片
+                         
+                         // 切片からの距離の 1/3 倍を基準にする
+                         const dist = Math.abs(n_ab) * (1 / 3);
+                         const y_c = n_ab - dist;   // 下側の点C
+                         const y_d = n_ab + dist;   // 上側の点D
+                         
+                         // Cを通る平行線と放物線 y = x^2 の交点の x 座標を計算 (P1, P2)
+                         const discC = m_ab * m_ab + 4 * y_c;
+                         let xp1 = 0, xp2 = 0;
+                         if (discC >= 0) {
+                             xp1 = (m_ab - Math.sqrt(discC)) / 2;
+                             xp2 = (m_ab + Math.sqrt(discC)) / 2;
+                         }
+
+                         // Dを通る平行線と放物線 y = x^2 の交点の x 座標を計算 (P3, P4)
+                         const discD = m_ab * m_ab + 4 * y_d;
+                         let xp3 = 0, xp4 = 0;
+                         if (discD >= 0) {
+                             xp3 = (m_ab - Math.sqrt(discD)) / 2;
+                             xp4 = (m_ab + Math.sqrt(discD)) / 2;
+                         }
+
+                         // 各平行線とx軸（y = 0）との交点 P5, P6 の x 座標を計算
+                         const xp5 = -y_c / m_ab;
+                         const xp6 = -y_d / m_ab;
+                         
+                         // Dを通る平行線が P3, P4 から P6 までしっかり伸びるように範囲を動的決定
+                         const dMinX = Math.min(xp3, xp4, xp6) - 0.5;
+                         const dMaxX = Math.max(xp3, xp4, xp6) + 0.5;
+
+                         const xStart = -5, xEnd = 5;
+                         const parallelLineC = `M ${tx(xStart)} ${ty(m_ab * xStart + y_c)} L ${tx(xEnd)} ${ty(m_ab * xEnd + y_c)}`;
+                         const parallelLineD = `M ${tx(dMinX)} ${ty(m_ab * dMinX + y_d)} L ${tx(dMaxX)} ${ty(m_ab * dMaxX + y_d)}`;
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 240px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${ox}" y1="15" x2="${ox}" y2="${svgH - 20}" stroke="#555" stroke-width="1.2"/>` +
+                                
+                                // ΔABO (薄い灰色)
+                                `<polygon points="${ox},${oy} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(128, 128, 128, 0.2)" stroke="#888" stroke-width="1"/>` +
+                                
+                                // 平行線
+                                `<path d="${parallelLineC}" fill="none" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<path d="${parallelLineD}" fill="none" stroke="#2980b9" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                
+                                // 放物線
+                                `<path d="${pathD}" fill="none" stroke="#2c3e50" stroke-width="1.2"/>` +
+                                
+                                // 点とラベル
+                                `<circle cx="${ox}" cy="${oy}" r="2.5" fill="#000"/><text x="${ox+4}" y="${oy+12}" class="svg-text svg-bold">O</text>` +
+                                `<circle cx="${ox}" cy="${ty(n_ab)}" r="2" fill="#888"/><text x="${ox+6}" y="${ty(n_ab)+3}" class="svg-text" fill="#666">切片</text>` +
+                                `<circle cx="${ox}" cy="${ty(y_c)}" r="3" fill="#e67e22"/><text x="${ox+6}" y="${ty(y_c)+3}" class="svg-text svg-bold" fill="#e67e22">C</text>` +
+                                `<circle cx="${ox}" cy="${ty(y_d)}" r="3" fill="#2980b9"/><text x="${ox+6}" y="${ty(y_d)+3}" class="svg-text svg-bold" fill="#2980b9">D</text>` +
+                                `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="3" fill="#d9534f"/><text x="${tx(xa)-12}" y="${ty(ya)+4}" class="svg-text svg-bold" fill="#d9534f">A</text>` +
+                                `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="3" fill="#d9534f"/><text x="${tx(xb)+6}" y="${ty(yb)+4}" class="svg-text svg-bold" fill="#d9534f">B</text>` +
+                                
+                                // 交点 P1, P2 (Cの平行線と放物線)
+                                `<circle cx="${tx(xp1)}" cy="${ty(f(xp1))}" r="2.5" fill="#e67e22"/><text x="${tx(xp1)-14}" y="${ty(f(xp1))-4}" class="svg-text svg-bold" fill="#e67e22">P₁</text>` +
+                                `<circle cx="${tx(xp2)}" cy="${ty(f(xp2))}" r="2.5" fill="#e67e22"/><text x="${tx(xp2)+6}" y="${ty(f(xp2))-4}" class="svg-text svg-bold" fill="#e67e22">P₂</text>` +
+                                
+                                // 交点 P3, P4 (Dの平行線と放物線)
+                                `<circle cx="${tx(xp3)}" cy="${ty(f(xp3))}" r="2.5" fill="#2980b9"/><text x="${tx(xp3)-16}" y="${ty(f(xp3))-4}" class="svg-text svg-bold" fill="#2980b9">P₃</text>` +
+                                `<circle cx="${tx(xp4)}" cy="${ty(f(xp4))}" r="2.5" fill="#2980b9"/><text x="${tx(xp4)+6}" y="${ty(f(xp4))-4}" class="svg-text svg-bold" fill="#2980b9">P₄</text>` +
+
+                                // 交点 P5, P6 (平行線とx軸)
+                                `<circle cx="${tx(xp5)}" cy="${oy}" r="2.5" fill="#e67e22"/><text x="${tx(xp5)-4}" y="${oy+12}" class="svg-text svg-bold" fill="#e67e22">P₅</text>` +
+                                `<circle cx="${tx(xp6)}" cy="${oy}" r="2.5" fill="#2980b9"/><text x="${tx(xp6)-4}" y="${oy+12}" class="svg-text svg-bold" fill="#2980b9">P₆</text>` +
+                                
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                const aValues = [1, 2, 0.5];
+                const a = aValues[Math.floor(Math.random() * aValues.length)];
+
+                let xa = -(Math.floor(Math.random() * 2) + 2); 
+                let xb = Math.floor(Math.random() * 2) + 2;   
+                if (Math.abs(xa) === Math.abs(xb)) {
+                    xb = xb + 1;
+                }
+                
+                const ya = a * xa * xa;
+                const yb = a * xb * xb;
+
+                const kList = [
+                    {n: 1, d: 3},
+                    {n: 2, d: 3},
+                    {n: 1, d: 2},
+                    {n: 3, d: 4}
+                ];
+                const chosenK = kList[Math.floor(Math.random() * kList.length)];
+                const kn = chosenK.n, kd = chosenK.d;
+
+                // ランダムに「放物線上」か「x軸上」かを決定
+                const patternType = Math.random() < 0.5 ? "parabola" : "xaxis";
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    
+                    if (nDen === 1) return (isNeg ? `-${nNum}` : `${nNum}`);
+                    return (isNeg ? `-\\frac{${nNum}}{${nDen}}` : `\\frac{${nNum}}{${nDen}}`);
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 10);
+                    const den = 10;
+                    return formatFracClean(num, den);
+                };
+
+                const formatCoeff = (val) => {
+                    const frac = formatFracVal(val);
+                    if (frac === "1") return "";
+                    if (frac === "-1") return "-";
+                    return frac;
+                };
+
+                // --- グラフの見切れ防止対策 ---
+                const svgW = 260, svgH = 240;
+                const ox = 130, oy = 170;
+                const scale = 7.5; 
+                const maxAbsX = Math.max(Math.abs(xa), Math.abs(xb), 6) + 2;
+                const rangeX = maxAbsX;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 260px;">`;
+                
+                const axisMinX = 15, axisMaxX = svgW - 15;
+                const axisMinY = 15, axisMaxY = svgH - 20;
+                const clampedOy = Math.max(axisMinY, Math.min(axisMaxY, oy));
+
+                svgGraph += `<line x1="${axisMinX}" y1="${clampedOy}" x2="${axisMaxX}" y2="${clampedOy}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#555" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX - 8}" y="${clampedOy + 12}" font-size="9" fill="#333">x</text>`;
+                svgGraph += `<text x="${ox + 5}" y="${axisMinY + 8}" font-size="9" fill="#333">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${clampedOy + 12}" font-size="8" fill="#333">0</text>`;
+
+                svgGraph += `<polygon points="${ox},${clampedOy} ${tx(xa)},${ty(ya)} ${tx(xb)},${ty(yb)}" fill="rgba(128, 128, 128, 0.25)" stroke="#888" stroke-width="1" />`;
+
+                let pathD = "";
+                for (let px = -rangeX; px <= rangeX; px += 0.1) {
+                    let py = a * px * px;
+                    pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#2c3e50" stroke-width="1.2" />`;
+
+                svgGraph += `<circle cx="${ox}" cy="${clampedOy}" r="2.5" fill="#000" /><text x="${ox + 4}" y="${clampedOy - 4}" font-size="9" fill="#000" font-weight="bold">O</text>`;
+                svgGraph += `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="3" fill="#d9534f" /><text x="${tx(xa) - 12}" y="${ty(ya) + 4}" font-size="9" fill="#d9534f" font-weight="bold">A</text>`;
+                svgGraph += `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="3" fill="#d9534f" /><text x="${tx(xb) + 5}" y="${ty(yb) + 4}" font-size="9" fill="#d9534f" font-weight="bold">B</text>`;
+
+                svgGraph += `</svg>`;
+
+                let aStr = formatCoeff(a);
+                let xaStr = formatFracVal(xa);
+                let yaStr = formatFracVal(ya);
+                let xbStr = formatFracVal(xb);
+                let ybStr = formatFracVal(yb);
+
+                let kStr = (kd === 1) ? `${kn}` : `\\frac{${kn}}{${kd}}`;
+
+                // 直線ABの式 (y = mx + n) を計算
+                const m_ab = (yb - ya) / (xb - xa);
+                const n_ab = ya - m_ab * xa;
+                const m_ab_str = formatFracVal(m_ab);
+                const n_ab_str = formatFracVal(n_ab);
+
+                // 切片からの距離（たてはばの k倍）を計算
+                const dist = Math.abs(n_ab) * (kn / kd);
+                const y_c = n_ab - dist;
+                const y_d = n_ab + dist;
+                
+                const y_c_str = formatFracVal(y_c);
+                const y_d_str = formatFracVal(y_d);
+
+                let problemText = "";
+                let ansStr = "";
+
+                if (patternType === "parabola") {
+                    const discC = m_ab * m_ab + 4 * y_c;
+                    const discD = m_ab * m_ab + 4 * y_d;
+                    const xp1 = discC >= 0 ? (m_ab - Math.sqrt(discC)) / 2 : null;
+                    const xp2 = discC >= 0 ? (m_ab + Math.sqrt(discC)) / 2 : null;
+                    const xp3 = discD >= 0 ? (m_ab - Math.sqrt(discD)) / 2 : null;
+                    const xp4 = discD >= 0 ? (m_ab + Math.sqrt(discD)) / 2 : null;
+                    
+                    const rawXps = [xp1, xp2, xp3, xp4];
+                    const uniqueXps = [];
+                    rawXps.forEach(x => {
+                        if (x !== null) {
+                            uniqueXps.push(formatFracVal(x));
+                        }
+                    });
+                    const ansList = Array.from(new Set(uniqueXps));
+                    ansStr = ansList.join(", ");
+
+                    problemText = `\\(y = ${aStr}x^2\\) の放物線上にある点 \\(A(${xaStr}, ${yaStr})\\)、\\(B(${xbStr}, ${ybStr})\\) がある。<br>` +
+                                  `直線 \\(AB\\) の切片からの距離の \\(${kStr}\\) 倍をたてはばとして上下にとった点を通る、直線 \\(AB\\) に平行な直線と放物線との交点 \\(P\\) の \\(x\\) 座標をすべて求めなさい。<br>` + svgGraph;
+                } else {
+                    const xp5 = -y_c / m_ab;
+                    const xp6 = -y_d / m_ab;
+                    const ans1Str = formatFracVal(xp5);
+                    const ans2Str = formatFracVal(xp6);
+                    ansStr = (ans1Str === ans2Str) ? ans1Str : `${ans1Str}, ${ans2Str}`;
+
+                    problemText = `\\(y = ${aStr}x^2\\) の放物線上にある点 \\(A(${xaStr}, ${yaStr})\\)、\\(B(${xbStr}, ${ybStr})\\) がある。<br>` +
+                                  `直線 \\(AB\\) の切片からの距離の \\(${kStr}\\) 倍をたてはばとして上下にとった点を通る、直線 \\(AB\\) に平行な直線と \\(x\\) 軸との交点 \\(P\\) の \\(x\\) 座標をすべて求めなさい。<br>` + svgGraph;
+                }
+
+                return {
+                    problem: problemText,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>直線ABの式を求める</strong>：点 \\(A\\)、\\(B\\) の座標から、直線 \\(AB\\) の式は \\(y = ${m_ab_str}x + ${n_ab_str}\\)（切片は \\(${n_ab_str}\\)）となります。<br>` +
+                                 `2. <strong>点C、Dの座標を求める</strong>：切片 \\(${n_ab_str}\\) からの距離の \\(${kStr}\\) 倍（\\(${n_ab_str} \\times ${kStr}\\)）を基準として、上下に離した位置に点 \\(C\\)（\\(y = ${y_c_str}\\)）、点 \\(D\\)（\\(y = ${y_d_str}\\)）をとります。<br>` +
+                                 `3. <strong>平行線の式</strong>：それぞれの点を通る直線 \\(AB\\) の平行線の式は、\\(y = ${m_ab_str}x + ${y_c_str}\\) および \\(y = ${m_ab_str}x + ${y_d_str}\\) となります。<br>` +
+                                 `4. <strong>座標の決定</strong>：各平行線と条件（${patternType === "parabola" ? "放物線" : "\\(x\\) 軸"}）との交点を求めて、求める点 \\(P\\) の \\(x\\) 座標は \\(\\mathbf{x = ${ansStr}}\\) となります。`
+                };
+            }
+        },
+
+        "対面等積の座標決定": {
+            level: "公立",
+            formula: "\\(\\triangle ABP = \\triangle CDP\\) ならば、それぞれに \\(\\triangle BCP\\) を加えることで \\(\\triangle ACB = \\triangle DBC\\) となる。<br>" +
+                     "たてはばが等しくなるので平行線となる。<br>" +
+                     "つまり、AD // BC<br>" +
+                     // 【公式欄用SVG（静的グラフ：カラー）】
+                     (() => {
+                         const svgW = 240, svgH = 220;
+                         const ox = 120, oy = 150, scale = 6.5;
+                         const f = (x) => 0.25 * x * x;
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         let pathD = "";
+                         for (let px = -9; px <= 9; px += 0.1) {
+                             let py = f(px);
+                             pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                         }
+                         
+                         const xa = -7, xb = -3, xc = 2, xd = 6;
+                         const ya = f(xa), yb = f(xb), yc = f(xc), yd = f(xd);
+                         
+                         const mAC = (yc - ya) / (xc - xa);
+                         const mBD = (yd - yb) / (xd - xb);
+                         const xp = (yb - ya + mAC * xa - mBD * xb) / (mAC - mBD);
+                         const yp = ya + mAC * (xp - xa);
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 240px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${ox}" y1="15" x2="${ox}" y2="${svgH - 20}" stroke="#555" stroke-width="1.2"/>` +
+                                // 放物線
+                                `<path d="${pathD}" fill="none" stroke="#2c3e50" stroke-width="1.2"/>` +
+                                // 直線ADと直線BCを破線で追加
+                                `<line x1="${tx(xa)}" y1="${ty(ya)}" x2="${tx(xd)}" y2="${ty(yd)}" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<line x1="${tx(xb)}" y1="${ty(yb)}" x2="${tx(xc)}" y2="${ty(yc)}" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                // 三角形ABPの辺（赤の実線）
+                                `<line x1="${tx(xa)}" y1="${ty(ya)}" x2="${tx(xb)}" y2="${ty(yb)}" stroke="#d9534f" stroke-width="1.2"/>` +
+                                `<line x1="${tx(xb)}" y1="${ty(yb)}" x2="${tx(xp)}" y2="${ty(yp)}" stroke="#d9534f" stroke-width="1.2"/>` +
+                                `<line x1="${tx(xp)}" y1="${ty(yp)}" x2="${tx(xa)}" y2="${ty(ya)}" stroke="#d9534f" stroke-width="1.2"/>` +
+                                // 三角形CDPの辺（青の実線）
+                                `<line x1="${tx(xc)}" y1="${ty(yc)}" x2="${tx(xd)}" y2="${ty(yd)}" stroke="#2980b9" stroke-width="1.2"/>` +
+                                `<line x1="${tx(xd)}" y1="${ty(yd)}" x2="${tx(xp)}" y2="${ty(yp)}" stroke="#2980b9" stroke-width="1.2"/>` +
+                                `<line x1="${tx(xp)}" y1="${ty(yp)}" x2="${tx(xc)}" y2="${ty(yc)}" stroke="#2980b9" stroke-width="1.2"/>` +
+                                // 点とラベル
+                                `<circle cx="${ox}" cy="${oy}" r="2.5" fill="#000"/><text x="${ox+4}" y="${oy+12}" class="svg-text svg-bold">O</text>` +
+                                `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="3" fill="#d9534f"/><text x="${tx(xa)-12}" y="${ty(ya)+4}" class="svg-text svg-bold" fill="#d9534f">A</text>` +
+                                `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="3" fill="#d9534f"/><text x="${tx(xb)-12}" y="${ty(yb)+4}" class="svg-text svg-bold" fill="#d9534f">B</text>` +
+                                `<circle cx="${tx(xc)}" cy="${ty(yc)}" r="3" fill="#2980b9"/><text x="${tx(xc)+6}" y="${ty(yc)+4}" class="svg-text svg-bold" fill="#2980b9">C</text>` +
+                                `<circle cx="${tx(xd)}" cy="${ty(yd)}" r="3" fill="#2980b9"/><text x="${tx(xd)+6}" y="${ty(yd)+4}" class="svg-text svg-bold" fill="#2980b9">D</text>` +
+                                `<circle cx="${tx(xp)}" cy="${ty(yp)}" r="2.5" fill="#27ae60"/><text x="${tx(xp)+4}" y="${ty(yp)-4}" class="svg-text svg-bold" fill="#27ae60">P</text>` +
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                const a = 0.5;
+                
+                const xaChoices = [-6, -4];
+                const xbChoices = [2, 3];
+                const xdChoices = [5, 7];
+                
+                const xa = xaChoices[Math.floor(Math.random() * xaChoices.length)];
+                const xb = xbChoices[Math.floor(Math.random() * xbChoices.length)];
+                const xd = xdChoices[Math.floor(Math.random() * xdChoices.length)];
+                
+                const ya = a * xa * xa;
+                const yb = a * xb * xb;
+                const actualYd = a * xd * xd;
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    
+                    if (nDen === 1) return (isNeg ? `-${nNum}` : `${nNum}`);
+                    return (isNeg ? `-\\frac{${nNum}}{${nDen}}` : `\\frac{${nNum}}{${nDen}}`);
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 10);
+                    const den = 10;
+                    return formatFracClean(num, den);
+                };
+
+                const formatCoeff = (val) => {
+                    const frac = formatFracVal(val);
+                    if (frac === "1") return "";
+                    if (frac === "-1") return "-";
+                    return frac;
+                };
+
+                const m_bd = (actualYd - yb) / (xd - xb);
+                const yc = ya - m_bd * xa;
+
+                const mAD = (actualYd - ya) / (xd - xa);
+                const bAD = ya - mAD * xa;
+                const mBC = (yc - yb) / (0 - xb);
+                const bBC = yc;
+                const xp = (bBC - bAD) / (mAD - mBC);
+                const yp = mAD * xp + bAD;
+
+                // グラフ生成（問題用：モノクロ版・点Cなどの見切れを防ぐため高さを400に拡張）
+                const svgW = 340, svgH = 400;
+                const ox = 170, oy = 310;
+                const scale = 4.5;
+                const maxAbsX = Math.max(Math.abs(xa), Math.abs(xd), 6) + 3;
+                const rangeX = maxAbsX;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 340px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                const axisMinX = 20, axisMaxX = svgW - 20;
+                const axisMinY = 20, axisMaxY = svgH - 25;
+                const clampedOy = Math.max(axisMinY, Math.min(axisMaxY, oy));
+
+                svgGraph += `<line x1="${axisMinX}" y1="${clampedOy}" x2="${axisMaxX}" y2="${clampedOy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX - 10}" y="${clampedOy + 12}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 5}" y="${axisMinY + 8}" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${clampedOy + 12}" font-size="8" fill="#000">0</text>`;
+
+                let pathD = "";
+                for (let px = -rangeX; px <= rangeX; px += 0.1) {
+                    let py = a * px * px;
+                    pathD += `${pathD === "" ? "M" : "L"} ${tx(px)} ${ty(py)} `;
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#000" stroke-width="1.2" />`;
+
+                // 直線ADと直線BCを破線で追加
+                svgGraph += `<line x1="${tx(xa)}" y1="${ty(ya)}" x2="${tx(xd)}" y2="${ty(actualYd)}" stroke="#555" stroke-width="1" stroke-dasharray="3,3"/>`;
+                svgGraph += `<line x1="${tx(xb)}" y1="${ty(yb)}" x2="${tx(0)}" y2="${ty(yc)}" stroke="#555" stroke-width="1" stroke-dasharray="3,3"/>`;
+
+                // 三角形ABPの辺（実線）
+                svgGraph += `<line x1="${tx(xa)}" y1="${ty(ya)}" x2="${tx(xb)}" y2="${ty(yb)}" stroke="#000" stroke-width="1.2"/>`;
+                svgGraph += `<line x1="${tx(xb)}" y1="${ty(yb)}" x2="${tx(xp)}" y2="${ty(yp)}" stroke="#000" stroke-width="1.2"/>`;
+                svgGraph += `<line x1="${tx(xp)}" y1="${ty(yp)}" x2="${tx(xa)}" y2="${ty(ya)}" stroke="#000" stroke-width="1.2"/>`;
+
+                // 三角形CDPの辺（実線）
+                svgGraph += `<line x1="${tx(0)}" y1="${ty(yc)}" x2="${tx(xd)}" y2="${ty(actualYd)}" stroke="#000" stroke-width="1.2"/>`;
+                svgGraph += `<line x1="${tx(xd)}" y1="${ty(actualYd)}" x2="${tx(xp)}" y2="${ty(yp)}" stroke="#000" stroke-width="1.2"/>`;
+                svgGraph += `<line x1="${tx(xp)}" y1="${ty(yp)}" x2="${tx(0)}" y2="${ty(yc)}" stroke="#000" stroke-width="1.2"/>`;
+
+                // 点とラベル
+                svgGraph += `<circle cx="${ox}" cy="${clampedOy}" r="2" fill="#000" /><text x="${ox + 4}" y="${clampedOy - 4}" font-size="9" fill="#000" font-weight="bold">O</text>`;
+                svgGraph += `<circle cx="${tx(xa)}" cy="${ty(ya)}" r="2.5" fill="#000" /><text x="${tx(xa) - 14}" y="${ty(ya) + 4}" class="svg-text svg-bold">A</text>`;
+                svgGraph += `<circle cx="${tx(xb)}" cy="${ty(yb)}" r="2.5" fill="#000" /><text x="${tx(xb) + 6}" y="${ty(yb) + 4}" class="svg-text svg-bold">B</text>`;
+                svgGraph += `<circle cx="${tx(xd)}" cy="${ty(actualYd)}" r="2.5" fill="#000" /><text x="${tx(xd) + 6}" y="${ty(actualYd) + 4}" class="svg-text svg-bold">D</text>`;
+                svgGraph += `<circle cx="${tx(0)}" cy="${ty(yc)}" r="2.5" fill="#000" /><text x="${tx(0) + 6}" y="${ty(yc) + 4}" class="svg-text svg-bold">C</text>`;
+                svgGraph += `<circle cx="${tx(xp)}" cy="${ty(yp)}" r="2" fill="#000" /><text x="${tx(xp) + 6}" y="${ty(yp) - 4}" class="svg-text svg-bold">P</text>`;
+
+                svgGraph += `</svg>`;
+
+                const aStr = formatCoeff(a);
+                const xaStr = formatFracVal(xa);
+                const yaStr = formatFracVal(ya);
+                const xbStr = formatFracVal(xb);
+                const ybStr = formatFracVal(yb);
+                const xdStr = formatFracVal(xd);
+                const ydStr = formatFracVal(actualYd);
+                const m_bd_str = formatFracVal(m_bd);
+                const yc_str = formatFracVal(yc);
+
+                const problemText = `\\(y = ${aStr}x^2\\) の放物線上にある点 \\(A(${xaStr}, ${yaStr})\\)、\\(B(${xbStr}, ${ybStr})\\)、\\(D(${xdStr}, ${ydStr})\\) がある（それぞれの \\(x\\) 座標の絶対値は一致しない）。<br>` +
+                                    "\\(y\\) 軸上に点 \\(C\\) をとり、線分 \\(AD\\) と \\(BC\\) の交点を \\(P\\) とする。<br>" +
+                                    "\\(\\triangle ABP = \\triangle CDP\\) のとき、点 \\(C\\) の \\(y\\) 座標を求めなさい。<br>" + svgGraph;
+
+                return {
+                    problem: problemText,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>対面等積より AC // BD</strong>：\\(\\triangle ABP = \\triangle CDP\\) より、対面等積の性質から AC // BD が成り立ちます。<br>` +
+                                 `2. <strong>直線 \\(BD\\) の傾きを求める</strong>：点 \\(B(${xbStr}, ${ybStr})\\)、\\(D(${xdStr}, ${ydStr})\\) より、直線 \\(BD\\) の傾きは \\(${m_bd_str}\\) となります。<br>` +
+                                 `3. <strong>平行線を引く</strong>：点 \\(A\\) を通り \\(BD\\) と平行な直線（直線 \\(AC\\)）を引きます。この直線の傾きも \\(${m_bd_str}\\) です。<br>` +
+                                 `4. <strong>点 \\(C\\) の座標を求める</strong>：点 \\(A(${xaStr}, ${yaStr})\\) を通り、傾きが \\(${m_bd_str}\\) の直線の \\(y\\) 切片を計算すると、点 \\(C\\) の \\(y\\) 座標は \\(\\mathbf{y = ${yc_str}}\\) となります。`
+                };
+            }
+        },
+             "部分等積を用いた図形の変形": {
+            level: "公立",
+            formula: "座標平面上に四角形OABCと\\(\\triangle COD\\)があり、O、A、Dは一直線上にある。<br>" +
+                     "\\(四角形 OABC = \\triangle COD\\) のとき、重なっていない部分や共通の部分に着目する。<br>" +
+                     "線分ABと線分CDの交点をPとする。\\(\\triangle BCP = \\triangle ADP\\) なので \\(AC \\parallel BD\\) となる。<br>" +
+                     // 【公式欄用SVG】
+                     (() => {
+                         const svgW = 260, svgH = 220;
+                         const ox = 40, oy = 180, scale = 22;
+                         
+                         const ax = 3, ay = 1.5;
+                         const dx = 6, dy = 3;
+                         const cx = 2, cy = 5;
+                         const bx = 5, by = 6.5;
+                         const px = 4, py = 4;
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 260px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${ox}" y1="15" x2="${ox}" y2="${svgH - 20}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${tx(0)}" y1="${ty(0)}" x2="${tx(7)}" y2="${ty(3.5)}" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<line x1="${tx(cx)}" y1="${ty(cy)}" x2="${tx(ax)}" y2="${ty(ay)}" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<line x1="${tx(dx)}" y1="${ty(dy)}" x2="${tx(bx)}" y2="${ty(by)}" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                // 四角形OABC（半透明の青色）
+                                `<polygon points="${tx(0)},${ty(0)} ${tx(ax)},${ty(ay)} ${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)}" fill="rgba(41, 128, 185, 0.2)" stroke="#2980b9" stroke-width="1.2"/>` +
+                                // △COD（半透明の赤色）
+                                `<polygon points="${tx(cx)},${ty(cy)} ${tx(0)},${ty(0)} ${tx(dx)},${ty(dy)}" fill="rgba(217, 83, 79, 0.2)" stroke="#d9534f" stroke-width="1.2"/>` +
+                                // △BCP（半透明のオレンジ色）
+                                `<polygon points="${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)} ${tx(px)},${ty(py)}" fill="rgba(230, 126, 34, 0.3)" stroke="#e67e22" stroke-width="1.2"/>` +
+                                // △ADP（半透明の緑色）
+                                `<polygon points="${tx(ax)},${ty(ay)} ${tx(dx)},${ty(dy)} ${tx(px)},${ty(py)}" fill="rgba(46, 204, 113, 0.3)" stroke="#2ecc71" stroke-width="1.2"/>` +
+                                `<line x1="${tx(ax)}" y1="${ty(ay)}" x2="${tx(bx)}" y2="${ty(by)}" stroke="#2980b9" stroke-width="1.2"/>` +
+                                `<line x1="${tx(cx)}" y1="${ty(cy)}" x2="${tx(dx)}" y2="${ty(dy)}" stroke="#d9534f" stroke-width="1.2"/>` +
+                                `<circle cx="${tx(0)}" cy="${ty(0)}" r="2.5" fill="#000"/><text x="${tx(0)-12}" y="${ty(0)+12}" class="svg-text svg-bold">O</text>` +
+                                `<circle cx="${tx(ax)}" cy="${ty(ay)}" r="2.5" fill="#000"/><text x="${tx(ax)+4}" y="${ty(ay)-6}" class="svg-text svg-bold">A</text>` +
+                                `<circle cx="${tx(bx)}" cy="${ty(by)}" r="2.5" fill="#000"/><text x="${tx(bx)+4}" y="${ty(by)+4}" class="svg-text svg-bold">B</text>` +
+                                `<circle cx="${tx(cx)}" cy="${ty(cy)}" r="2.5" fill="#000"/><text x="${tx(cx)-12}" y="${tx(cx)+4}" class="svg-text svg-bold">C</text>` +
+                                `<circle cx="${tx(dx)}" cy="${ty(dy)}" r="2.5" fill="#000"/><text x="${tx(dx)+6}" y="${ty(dy)-4}" class="svg-text svg-bold">D</text>` +
+                                `<circle cx="${tx(px)}" cy="${ty(py)}" r="2.5" fill="#27ae60"/><text x="${tx(px)+6}" y="${ty(py)-4}" class="svg-text svg-bold" fill="#27ae60">P</text>` +
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                const mOA = Math.floor(Math.random() * 2) + 1; // 1 または 2
+                
+                // 条件を満たす座標の自動生成
+                const cx = 1;
+                const bx = cx + Math.floor(Math.random() * 2) + 1; // 2 または 3
+                const ax = bx + Math.floor(Math.random() * 2) + 1; // bx + 1 または bx + 2
+                
+                const ay = mOA * ax;
+                const cy = ay + 1;
+                const by = cy + 1;
+
+                const pX = Math.floor(Math.random() * (ax - 1)) + 1;
+                const ansX = pX;
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    if (nDen === 1) return (isNeg ? `-${nNum}` : `${nNum}`);
+                    return (isNeg ? `-\\frac{${nNum}}{${nDen}}` : `\\frac{${nNum}}{${nDen}}`);
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 10);
+                    const den = 10;
+                    return formatFracClean(num, den);
+                };
+
+                // 平行線の式を動的に計算（符号を美しく整理）
+                const mAC_num = cy - ay;
+                const mAC_den = cx - ax;
+                const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                const g_m = Math.abs(gcd(mAC_num, mAC_den));
+                let smNum = mAC_num / g_m;
+                let smDen = mAC_den / g_m;
+
+                // 分母がマイナスの場合は分子側に持たせる
+                if (smDen < 0) {
+                    smNum = -smNum;
+                    smDen = -smDen;
+                }
+
+                let slopeText = "";
+                if (smDen === 1) {
+                    slopeText = smNum === 1 ? "" : (smNum === -1 ? "-" : `${smNum}`);
+                } else {
+                    slopeText = smNum < 0 ? `-\\frac{${Math.abs(smNum)}}{${smDen}}` : `\\frac{${smNum}}{${smDen}}`;
+                }
+
+                const b_num = by * smDen - smNum * bx;
+                const b_den = smDen;
+                const g_b = Math.abs(gcd(b_num, b_den));
+                let sbNum = b_num / g_b;
+                let sbDen = b_den / g_b;
+
+                if (sbDen < 0) {
+                    sbNum = -sbNum;
+                    sbDen = -sbDen;
+                }
+
+                let interceptText = "";
+                if (sbNum !== 0) {
+                    let absNum = Math.abs(sbNum);
+                    let fracStr = sbDen === 1 ? `${absNum}` : `\\frac{${absNum}}{${sbDen}}`;
+                    interceptText = sbNum > 0 ? ` + ${fracStr}` : ` - ${fracStr}`;
+                }
+                const parallelLineEquation = `y = ${slopeText}x${interceptText}`;
+
+                const svgW = 300, svgH = 320;
+                const ox = 60, oy = 280;
+                const scale = 20;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 300px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                const axisMinX = 20, axisMaxX = svgW - 20;
+                const axisMinY = 20, axisMaxY = svgH - 20;
+
+                svgGraph += `<line x1="${axisMinX}" y1="${oy}" x2="${axisMaxX}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX - 10}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="${axisMinY + 8}" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 12}" font-size="8" fill="#000">0</text>`;
+
+                const xMax = Math.max(ax, by) + 2;
+                svgGraph += `<line x1="${ox}" y1="${oy}" x2="${tx(xMax)}" y2="${ty(mOA * xMax)}" stroke="#000" stroke-width="1.2"/>`;
+                svgGraph += `<polygon points="${ox},${oy} ${tx(ax)},${ty(ay)} ${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)}" fill="none" stroke="#000" stroke-width="1.2"/>`;
+                
+                svgGraph += `<circle cx="${ox}" cy="${oy}" r="2" fill="#000"/><text x="${ox - 10}" y="${oy + 12}" class="svg-text svg-bold">O</text>`;
+                svgGraph += `<circle cx="${tx(ax)}" cy="${ty(ay)}" r="2.5" fill="#000"/><text x="${tx(ax) + 5}" y="${ty(ay) - 5}" class="svg-text svg-bold">A</text>`;
+                svgGraph += `<circle cx="${tx(bx)}" cy="${ty(by)}" r="2.5" fill="#000"/><text x="${tx(bx) + 5}" y="${ty(by) - 5}" class="svg-text svg-bold">B</text>`;
+                svgGraph += `<circle cx="${tx(cx)}" cy="${ty(cy)}" r="2.5" fill="#000"/><text x="${tx(cx) - 12}" y="${ty(cy) + 4}" class="svg-text svg-bold">C</text>`;
+
+                svgGraph += `</svg>`;
+
+                const ansStr = formatFracVal(ansX);
+
+                const problemText = `座標平面上に直線 \\(y = ${mOA}x\\) （直線 \\(OA\\)）がある。<br>` +
+                                    `点 \\(A(${ax}, ${ay})\\)、\\(B(${bx}, ${by})\\)、\\(C(${cx}, ${cy})\\) とする。<br>` +
+                                    `図のように、四角形 \\(OABC\\) があるとき、直線 \\(OA\\) 上に \\(四角形 OABC = \\triangle COP\\) となる点 \\(P\\) をとる。<br>` +
+                                    `このとき、点 \\(P\\) の \\(x\\) 座標を求めなさい。ただし、点 \\(P\\) の \\(x\\) 座標は正の数とする。<br>` + svgGraph;
+
+                return {
+                    problem: problemText,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>ACの傾きを求める</strong>：点 \\(A(${ax}, ${ay})\\)、\\(C(${cx}, ${cy})\\) の座標から、直線 \\(AC\\) の傾きを求めます。<br>` +
+                                 `2. <strong>Bを通るACとの平行線の式</strong>：点 \\(B(${bx}, ${by})\\) を通り \\(AC\\) と平行な直線の式は \\(${parallelLineEquation}\\) となります。<br>` +
+                                 `3. <strong>交点Pの座標を求める</strong>：その平行線と直線 \\(OA\\) （\\(y = ${mOA}x\\)）との交点として点 \\(P\\) の座標を求めます。<br>` +
+                                 `4. <strong>答え</strong>：計算を行うと、点 \\(P\\) の \\(x\\) 座標は <strong>\\(${ansStr}\\)</strong> となります。`
+                };
+            }
+        },
+        "部分等積を用いた図形の変形": {
+            level: "公立",
+            formula: "座標平面上に四角形OABCと\\(\\triangle COD\\)があり、O、A、Dは一直線上にある。<br>" +
+                     "\\(四角形 OABC = \\triangle COD\\) のとき、重なっていない部分や共通の部分に着目する。<br>" +
+                     "線分ABと線分CDの交点をPとする。\\(\\triangle BCP = \\triangle ADP\\) なので \\(AC \\parallel BD\\) となる。<br>" +
+                     // 【公式欄用SVG】
+                     (() => {
+                         const svgW = 260, svgH = 220;
+                         const ox = 40, oy = 180, scale = 22;
+                         
+                         const ax = 3, ay = 1.5;
+                         const dx = 6, dy = 3;
+                         const cx = 2, cy = 5;
+                         const bx = 5, by = 6.5;
+                         const px = 4, py = 4;
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 260px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${ox}" y1="15" x2="${ox}" y2="${svgH - 20}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${tx(0)}" y1="${ty(0)}" x2="${tx(7)}" y2="${ty(3.5)}" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<line x1="${tx(cx)}" y1="${ty(cy)}" x2="${tx(ax)}" y2="${ty(ay)}" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<line x1="${tx(dx)}" y1="${ty(dy)}" x2="${tx(bx)}" y2="${ty(by)}" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                // 四角形OABC（半透明の青色）
+                                `<polygon points="${tx(0)},${ty(0)} ${tx(ax)},${ty(ay)} ${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)}" fill="rgba(41, 128, 185, 0.2)" stroke="#2980b9" stroke-width="1.2"/>` +
+                                // △COD（半透明の赤色）
+                                `<polygon points="${tx(cx)},${ty(cy)} ${tx(0)},${ty(0)} ${tx(dx)},${ty(dy)}" fill="rgba(217, 83, 79, 0.2)" stroke="#d9534f" stroke-width="1.2"/>` +
+                                // △BCP（半透明のオレンジ色）
+                                `<polygon points="${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)} ${tx(px)},${ty(py)}" fill="rgba(230, 126, 34, 0.3)" stroke="#e67e22" stroke-width="1.2"/>` +
+                                // △ADP（半透明の緑色）
+                                `<polygon points="${tx(ax)},${ty(ay)} ${tx(dx)},${ty(dy)} ${tx(px)},${ty(py)}" fill="rgba(46, 204, 113, 0.3)" stroke="#2ecc71" stroke-width="1.2"/>` +
+                                `<line x1="${tx(ax)}" y1="${ty(ay)}" x2="${tx(bx)}" y2="${ty(by)}" stroke="#2980b9" stroke-width="1.2"/>` +
+                                `<line x1="${tx(cx)}" y1="${ty(cy)}" x2="${tx(dx)}" y2="${ty(dy)}" stroke="#d9534f" stroke-width="1.2"/>` +
+                                `<circle cx="${tx(0)}" cy="${ty(0)}" r="2.5" fill="#000"/><text x="${tx(0)-12}" y="${ty(0)+12}" class="svg-text svg-bold">O</text>` +
+                                `<circle cx="${tx(ax)}" cy="${ty(ay)}" r="2.5" fill="#000"/><text x="${tx(ax)+4}" y="${ty(ay)-6}" class="svg-text svg-bold">A</text>` +
+                                `<circle cx="${tx(bx)}" cy="${ty(by)}" r="2.5" fill="#000"/><text x="${tx(bx)+4}" y="${ty(by)+4}" class="svg-text svg-bold">B</text>` +
+                                `<circle cx="${tx(cx)}" cy="${ty(cy)}" r="2.5" fill="#000"/><text x="${tx(cx)-12}" y="${tx(cx)+4}" class="svg-text svg-bold">C</text>` +
+                                `<circle cx="${tx(dx)}" cy="${ty(dy)}" r="2.5" fill="#000"/><text x="${tx(dx)+6}" y="${ty(dy)-4}" class="svg-text svg-bold">D</text>` +
+                                `<circle cx="${tx(px)}" cy="${ty(py)}" r="2.5" fill="#27ae60"/><text x="${tx(px)+6}" y="${ty(py)-4}" class="svg-text svg-bold" fill="#27ae60">P</text>` +
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                let mOA, cx, bx, ax, ay, cy, by, smNum, smDen, sbNum, sbDen, ansNum, ansDen;
+                let valid = false;
+
+                // 条件を満たす座標・交点を自動生成（Pのx座標がAのx座標より大きくなる組み合わせを探す）
+                while (!valid) {
+                    mOA = Math.floor(Math.random() * 2) + 1; // 1 または 2
+                    cx = 1;
+                    bx = cx + Math.floor(Math.random() * 2) + 1; // 2 または 3
+                    ax = bx + Math.floor(Math.random() * 2) + 2; // 4 ~ 6
+                    
+                    ay = mOA * ax;
+                    cy = ay + Math.floor(Math.random() * 2) + 1;
+                    by = cy + Math.floor(Math.random() * 2) + 1;
+
+                    const mAC_num = cy - ay;
+                    const mAC_den = cx - ax;
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g_m = Math.abs(gcd(mAC_num, mAC_den));
+                    smNum = mAC_num / g_m;
+                    smDen = mAC_den / g_m;
+
+                    if (smDen < 0) {
+                        smNum = -smNum;
+                        smDen = -smDen;
+                    }
+
+                    const b_num = by * smDen - smNum * bx;
+                    const b_den = smDen;
+                    const g_b = Math.abs(gcd(b_num, b_den));
+                    sbNum = b_num / g_b;
+                    sbDen = b_den / g_b;
+
+                    if (sbDen < 0) {
+                        sbNum = -sbNum;
+                        sbDen = -sbDen;
+                    }
+
+                    // 交点Pのx座標を分数として計算 (mOA * x = smNum/smDen * x + sbNum/sbDen)
+                    // (mOA * smDen - smNum) * x = sbNum (分母が1の場合を考慮)
+                    const pDen = mOA * smDen - smNum;
+                    const pNum = sbNum * smDen; // 共通の分母で調整
+                    
+                    // 実際には x = sbNum / (mOA - smNum/smDen) = (sbNum * smDen) / (mOA * smDen - smNum)
+                    const denFinal = mOA * smDen - smNum;
+                    const numFinal = sbNum; // 上記の式変形による
+
+                    if (denFinal !== 0) {
+                        const valX = numFinal / denFinal;
+                        // Pのx座標がAのx座標より大きいかチェック
+                        if (valX > ax) {
+                            ansNum = numFinal;
+                            ansDen = denFinal;
+                            valid = true;
+                        }
+                    }
+                }
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    if (nDen === 1) return (isNeg ? `-${nNum}` : `${nNum}`);
+                    return (isNeg ? `-\\frac{${nNum}}{${nDen}}` : `\\frac{${nNum}}{${nDen}}`);
+                };
+
+                let slopeText = "";
+                if (smDen === 1) {
+                    slopeText = smNum === 1 ? "" : (smNum === -1 ? "-" : `${smNum}`);
+                } else {
+                    slopeText = smNum < 0 ? `-\\frac{${Math.abs(smNum)}}{${smDen}}` : `\\frac{${smNum}}{${smDen}}`;
+                }
+
+                let interceptText = "";
+                if (sbNum !== 0) {
+                    let absNum = Math.abs(sbNum);
+                    let fracStr = sbDen === 1 ? `${absNum}` : `\\frac{${absNum}}{${sbDen}}`;
+                    interceptText = sbNum > 0 ? ` + ${fracStr}` : ` - ${fracStr}`;
+                }
+                const parallelLineEquation = `y = ${slopeText}x${interceptText}`;
+
+                const svgW = 300, svgH = 320;
+                const ox = 60, oy = 280;
+                const scale = 20;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 300px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                const axisMinX = 20, axisMaxX = svgW - 20;
+                const axisMinY = 20, axisMaxY = svgH - 20;
+
+                svgGraph += `<line x1="${axisMinX}" y1="${oy}" x2="${axisMaxX}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX - 10}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="${axisMinY + 8}" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 12}" font-size="8" fill="#000">0</text>`;
+
+                const xMax = Math.max(ax, by) + 3;
+                svgGraph += `<line x1="${ox}" y1="${oy}" x2="${tx(xMax)}" y2="${ty(mOA * xMax)}" stroke="#000" stroke-width="1.2"/>`;
+                svgGraph += `<polygon points="${ox},${oy} ${tx(ax)},${ty(ay)} ${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)}" fill="none" stroke="#000" stroke-width="1.2"/>`;
+                
+                svgGraph += `<circle cx="${ox}" cy="${oy}" r="2" fill="#000"/><text x="${ox - 10}" y="${oy + 12}" class="svg-text svg-bold">O</text>`;
+                svgGraph += `<circle cx="${tx(ax)}" cy="${ty(ay)}" r="2.5" fill="#000"/><text x="${tx(ax) + 5}" y="${ty(ay) - 5}" class="svg-text svg-bold">A</text>`;
+                svgGraph += `<circle cx="${tx(bx)}" cy="${ty(by)}" r="2.5" fill="#000"/><text x="${tx(bx) + 5}" y="${ty(by) - 5}" class="svg-text svg-bold">B</text>`;
+                svgGraph += `<circle cx="${tx(cx)}" cy="${ty(cy)}" r="2.5" fill="#000"/><text x="${tx(cx) - 12}" y="${ty(cy) + 4}" class="svg-text svg-bold">C</text>`;
+
+                svgGraph += `</svg>`;
+
+                const ansStr = formatFracClean(ansNum, ansDen);
+
+                const problemText = `座標平面上に直線 \\(y = ${mOA}x\\) （直線 \\(OA\\)）がある。<br>` +
+                                    `点 \\(A(${ax}, ${ay})\\)、\\(B(${bx}, ${by})\\)、\\(C(${cx}, ${cy})\\) とする。<br>` +
+                                    `図のように、四角形 \\(OABC\\) があるとき、直線 \\(OA\\) 上に \\(四角形 OABC = \\triangle COP\\) となる点 \\(P\\) をとる。<br>` +
+                                    `このとき、点 \\(P\\) の \\(x\\) 座標を求めなさい。ただし、点 \\(P\\) の \\(x\\) 座標は点 \\(A\\) の \\(x\\) 座標より大きいとする。<br>` + svgGraph;
+
+                return {
+                    problem: problemText,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>ACの傾きを求める</strong>：点 \\(A(${ax}, ${ay})\\)、\\(C(${cx}, ${cy})\\) の座標から、直線 \\(AC\\) の傾きを求めます。<br>` +
+                                 `2. <strong>Bを通るACとの平行線の式</strong>：点 \\(B(${bx}, ${by})\\) を通り \\(AC\\) と平行な直線の式は \\(${parallelLineEquation}\\) となります。<br>` +
+                                 `3. <strong>交点Pの座標を求める</strong>：その平行線と直線 \\(OA\\) （\\(y = ${mOA}x\\)）との交点として点 \\(P\\) の座標を求めます。<br>` +
+                                 `4. <strong>答え</strong>：計算を行うと、点 \\(P\\) の \\(x\\) 座標は <strong>\\(${ansStr}\\)</strong> となります。`
+                };
+            }
+        },
+        "三角形の面積の二等分線": {
+            level: "公立",
+            formula: "<strong>【三角形の面積を二等分する直線の式】</strong><br>" +
+                     "三角形の面積を二等分する直線は、その直線が通る2点の座標から求めることができます。パターンは大きく2つに分かれます。<br><br>" +
+                     "<strong>1. 面積を二等分する直線が三角形の頂点を通る場合</strong><br>" +
+                     "&nbsp;&nbsp;⇒ <strong>反対側の辺の中点</strong>を通る直線となります。<br><br>" +
+                     "<strong>2. 頂点を通らない場合</strong><br>" +
+                     "&nbsp;&nbsp;⇒ 面積比や面積から逆算して、直線がもう1点どこを通るかを求めます。<br>" +
+                     "&nbsp;&nbsp;① 分かっている点が載っている線分とは関係のない頂点と結ぶ。<br>" +
+                     "&nbsp;&nbsp;② その線分で分けた三角形のうち、大きな図形（四角形など）をさらに分割・調整して全体の面積を二等分する点の座標を見つけます。<br>" +
+                     "<strong>【別解の考え方】</strong><br>" +
+                     "全体の三角形の面積を求め、二等分された後の目標面積を算出してから、直線が通る座標を逆算します。",
+            generateRandom: function() {
+                // 上への凸（a < 0）か下への凸（a > 0）をランダムに選択
+                const isPositive = Math.random() < 0.5;
+                const a = isPositive ? (Math.random() < 0.5 ? 0.5 : 1) : (Math.random() < 0.5 ? -0.5 : -1);
+                
+                // 点A, Bのx座標
+                const xA = -2;
+                const xB = 4;
+                
+                const yA = a * xA * xA;
+                const yB = a * xB * xB;
+
+                // (1) 直線ABの式: y = m x + b
+                const m = a * (xA + xB);
+                const b = -a * xA * xB;
+
+                // 係数1を綺麗に省略するフォーマッター
+                const formatLinearEquation = (slope, intercept) => {
+                    let sStr = "";
+                    if (slope === 1) sStr = "x";
+                    else if (slope === -1) sStr = "-x";
+                    else if (slope === 0) sStr = "";
+                    else sStr = `${slope}x`;
+
+                    let iStr = "";
+                    if (intercept > 0) iStr = ` + ${intercept}`;
+                    else if (intercept < 0) iStr = ` - ${Math.abs(intercept)}`;
+
+                    if (sStr === "") return intercept === 0 ? "0" : `${intercept}`;
+                    return `y = ${sStr}${iStr}`;
+                };
+
+                const lineABEquation = formatLinearEquation(m, b);
+
+                // 面積の計算
+                const widthAB = xB - xA;
+                const heightAB = Math.abs(b);
+                const areaVal = 0.5 * heightAB * widthAB;
+
+                // (3) 面積を二等分する直線が通る頂点をランダムに選択 (A, B, O のいずれか)
+                const vertices = ['A', 'B', 'O'];
+                const selectedVertex = vertices[Math.floor(Math.random() * vertices.length)];
+
+                let line3Equation = "";
+                let vertexName = "";
+                let explanation3 = "";
+
+                if (selectedVertex === 'A') {
+                    vertexName = "A";
+                    const midX = xB / 2;
+                    const midY = yB / 2;
+                    const m3 = (midY - yA) / (midX - xA);
+                    const b3 = yA - m3 * xA;
+                    line3Equation = formatLinearEquation(m3, b3);
+                    explanation3 = `頂点 \\(A\\) から反対側の辺 \\(OB\\) の中点 \\(M(${midX}, ${midY})\\) を通る直線となります。`;
+                } else if (selectedVertex === 'B') {
+                    vertexName = "B";
+                    const midX = xA / 2;
+                    const midY = yA / 2;
+                    const m3 = (midY - yB) / (midX - xB);
+                    const b3 = yB - m3 * xB;
+                    line3Equation = formatLinearEquation(m3, b3);
+                    explanation3 = `頂点 \\(B\\) から反対側の辺 \\(OA\\) の中点 \\(M(${midX}, ${midY})\\) を通る直線となります。`;
+                } else {
+                    vertexName = "O";
+                    const midX = (xA + xB) / 2;
+                    const midY = (yA + yB) / 2;
+                    const m3 = midY / midX;
+                    line3Equation = formatLinearEquation(m3, 0);
+                    explanation3 = `原点 \\(O\\) から反対側の辺 \\(AB\\) の中点 \\(M(${midX}, ${midY})\\) を通る直線となります（切片は \\(0\\)）。`;
+                }
+
+                // (4) 点Cを通る面積二等分線の計算
+                const slope4 = m / 2;
+                const int4 = b;
+                const line4Equation = formatLinearEquation(slope4, int4);
+
+                // SVGグラフの生成
+                const svgW = 320, svgH = 320;
+                const ox = 160, oy = 160;
+                const scale = 8;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 320px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                // 軸
+                svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="25" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 12}" font-size="8" fill="#000">0</text>`;
+
+                // 放物線の描画
+                let pathD = "";
+                for (let px = -5; px <= 5; px += 0.2) {
+                    let py = a * px * px;
+                    let cmd = (px === -5) ? "M" : "L";
+                    pathD += `${cmd} ${tx(px)} ${ty(py)} `;
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#2980b9" stroke-width="1.5"/>`;
+
+                // 三角形ABOの塗りつぶし
+                svgGraph += `<polygon points="${ox},${oy} ${tx(xA)},${ty(yA)} ${tx(xB)},${ty(yB)}" fill="rgba(41, 128, 185, 0.15)" stroke="#e74c3c" stroke-width="1.2"/>`;
+
+                // 直線AB
+                svgGraph += `<line x1="${tx(xA - 2)}" y1="${ty(m * (xA - 2) + b)}" x2="${tx(xB + 2)}" y2="${ty(m * (xB + 2) + b)}" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>`;
+
+                // 点の描画
+                svgGraph += `<circle cx="${tx(xA)}" cy="${ty(yA)}" r="3" fill="#000"/><text x="${tx(xA) - 12}" y="${ty(yA) - 5}" class="svg-text svg-bold">A</text>`;
+                svgGraph += `<circle cx="${tx(xB)}" cy="${ty(yB)}" r="3" fill="#000"/><text x="${tx(xB) + 5}" y="${ty(yB) - 5}" class="svg-text svg-bold">B</text>`;
+                svgGraph += `<circle cx="${ox}" cy="${oy}" r="3" fill="#000"/><text x="${ox - 12}" y="${oy + 12}" class="svg-text svg-bold">O</text>`;
+                
+                // y切片C
+                svgGraph += `<circle cx="${ox}" cy="${ty(b)}" r="2.5" fill="#e67e22"/><text x="${ox + 6}" y="${ty(b) + 3}" class="svg-text svg-bold" fill="#e67e22">C</text>`;
+
+                svgGraph += `</svg>`;
+
+                // aの表示用文字列
+                let aStr = "";
+                if (a === 1) aStr = "";
+                else if (a === -1) aStr = "-";
+                else if (a === 0.5) aStr = "\\frac{1}{2}";
+                else if (a === -0.5) aStr = "-\\frac{1}{2}";
+                else aStr = `${a}`;
+
+                const problemText = `座標平面上にファンクション \\(y = ${aStr}x^2\\) のグラフがあり、グラフ上に2点 \\(A(${xA}, ${yA})\\)、\\(B(${xB}, ${yB})\\) がある。次の問いに答えなさい。<br>` +
+                                    `(1) 直線 \\(AB\\) の式を求めなさい。<br>` +
+                                    `(2) \\(\\triangle ABO\\) の面積を求めなさい。<br>` +
+                                    `(3) 頂点 \\(${vertexName}\\) を通って \\(\\triangle ABO\\) の面積を二等分する直線の式を求めなさい。<br>` +
+                                    `(4) 直線 \\(AB\\) と \\(y\\) 軸の交点を \\(C\\) とする。点 \\(C\\) を通って \\(\\triangle ABO\\) の面積を二等分する直線の式を求めなさい。<br>` + svgGraph;
+
+                return {
+                    problem: problemText,
+                    explanation: `【解説】<br>` +
+                                 `(1) <strong>直線ABの式</strong>：放物線と交わる直線の公式 \\(m = a(x_1 + x_2)\\)、\\(b = -ax_1x_2\\) を用いて傾きと切片の値を表すと、求める式は <strong>\\(${lineABEquation}\\)</strong> となります。<br><br>` +
+                                 `(2) <strong>\\(\\triangle ABO\\) の面積</strong>：\\(y\\) 軸を底辺とみるときの縦幅 \\(|${b}|\\) と、\\(x\\) 方向の横幅 \\(${xB} - (${xA}) = ${widthAB}\\) の値をそれぞれ表すことで、面積は \\(\\frac{1}{2} \\times ${heightAB} \\times ${widthAB} = \\) <strong>\\(${areaVal}\\)</strong> となります。<br><br>` +
+                                 `(3) <strong>頂点${vertexName}を通る二等分線</strong>：${explanation3} したがって、求める式は <strong>\\(${line3Equation}\\)</strong> となります。<br><br>` +
+                                 `(4) <strong>点Cを通る二等分線</strong>：<br>` +
+                                 `・\\(C\\) は線分 \\(AB\\) 上にあるので \\(OC\\) を結びます。<br>` +
+                                 `・\\(C\\) を通り \\(\\triangle ABO\\) の面積を二等分する直線と \\(\\triangle ABO\\) の辺との交点を \\(D\\) とします。<br>` +
+                                 `・面積二等分より \\(\\triangle ACD : \\triangle ABO = 1 : 2\\) なので、等角三角形の公式より \\(BC \\times BD : BA \\times BO = 1 : 2\\) が成り立ちます。<br>` +
+                                 `・\\(AC : BC\\) の比から \\(BD : BO\\) が分かり、そこから \\(OD : DB\\) の比が求まります。<br>` +
+                                 `・\\(OD : DB\\) から点 \\(D\\) の座標を求め、2点 \\(C, D\\) を通る直線の式を計算すると、求める式は <strong>\\(${line4Equation}\\)</strong> となります。`
+                };
+            }
+        },
+               "グラフ上の平行四辺形・ナナメの正方形": {
+            level: "公立",
+            formula: "<strong>【グラフ上の平行四辺形・ナナメの正方形】</strong><br>" +
+                     "・グラフ上に平行四辺形やナナメの正方形がある時、上下や左右に合同な直角三角形（反対向きのものを含む）を描くことで、座標を求めることができます。<br>" +
+                     "・平行四辺形や正方形の面積を2等分するときは、<strong>対角線の交点＝中点＝点対称の中心を通る直線</strong>を引きます。<br>" +
+                     `<svg viewBox="0 0 200 140" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; margin: 8px auto; width: 100%; max-width: 180px;">` +
+                     `  <line x1="20" y1="120" x2="180" y2="120" stroke="#333" stroke-width="1" />` +
+                     `  <line x1="40" y1="20" x2="40" y2="130" stroke="#333" stroke-width="1" />` +
+                     `  <!-- 補助の直角三角形（下側の青、上側の青、左側の赤、ABを斜辺として右下に直角がある右側の赤） -->` +
+                     `  <polygon points="40,120 120,120 120,80" fill="rgba(52, 152, 219, 0.15)" stroke="#3498db" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <polygon points="60,40 140,40 60,80" fill="rgba(52, 152, 219, 0.15)" stroke="#3498db" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <polygon points="40,120 40,80 60,80" fill="rgba(231, 76, 60, 0.15)" stroke="#e74c3c" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <polygon points="120,80 140,40 140,80" fill="rgba(231, 76, 60, 0.15)" stroke="#e74c3c" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <!-- 平行四辺形OABC -->` +
+                     `  <polygon points="40,120 120,80 140,40 60,80" fill="rgba(46, 204, 113, 0.2)" stroke="#27ae60" stroke-width="1.5"/>` +
+                     `  <text x="30" y="130" font-size="9" font-weight="bold">O</text>` +
+                     `  <text x="125" y="75" font-size="9" font-weight="bold">A</text>` +
+                     `  <text x="145" y="38" font-size="9" font-weight="bold">B</text>` +
+                     `  <text x="45" y="78" font-size="9" font-weight="bold">C</text>` +
+                     `</svg>` +
+                     "<strong>【解法の手順】</strong><br>" +
+                     "1. <strong>座標の決定</strong>：上下・左右の直角三角形の横幅・縦幅が等しいことを利用する。<br>" +
+                     "2. <strong>面積二等分線</strong>：対角線の交点（中点＝点対称の中心）を求めて直線を通す。",
+            generateRandom: function() {
+                // 有理数（分数）を正確に扱うためのヘルパー関数群
+                const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+                const createFrac = (n, d = 1) => {
+                    if (d < 0) { n = -n; d = -d; }
+                    const g = gcd(Math.abs(n), d);
+                    return { n: n / g, d: d / g };
+                };
+                const addFrac = (f1, f2) => createFrac(f1.n * f2.d + f2.n * f1.d, f1.d * f2.d);
+                const subFrac = (f1, f2) => createFrac(f1.n * f2.d - f2.n * f1.d, f1.d * f2.d);
+                const mulFrac = (f1, f2) => createFrac(f1.n * f2.n, f1.d * f2.d);
+                const divFrac = (f1, f2) => createFrac(f1.n * f2.d, f1.d * f2.n);
+                
+                const toLaTeX = (f) => {
+                    if (f.d === 1) return `${f.n}`;
+                    if (f.n < 0) return `-\\frac{${Math.abs(f.n)}}{${f.d}}`;
+                    return `\\frac{${f.n}}{${f.d}}`;
+                };
+                const toNumber = (f) => f.n / f.d;
+
+                // パターン選択: 0 = 平行四辺形型, 1 = ナナメの正方形型
+                const isSquare = Math.random() < 0.5;
+
+                let xA, yA, xC, yC, xB, yB;
+                let shapeName = "";
+
+                if (!isSquare) {
+                    shapeName = "平行四辺形";
+                    const axValues = [2, 3, 4];
+                    const ayValues = [1, 2];
+                    const ax = axValues[Math.floor(Math.random() * axValues.length)];
+                    const ay = ayValues[Math.floor(Math.random() * ayValues.length)];
+                    xA = createFrac(ax);
+                    yA = createFrac(ay);
+
+                    const cxValues = [1, 2];
+                    const cyValues = [3, 4, 5];
+                    const cx = cxValues[Math.floor(Math.random() * cxValues.length)];
+                    const cy = cyValues[Math.floor(Math.random() * cyValues.length)];
+                    xC = createFrac(cx);
+                    yC = createFrac(cy);
+
+                    xB = addFrac(xA, xC);
+                    yB = addFrac(yA, yC);
+                } else {
+                    shapeName = "正方形";
+                    const baseVals = [[2, 1], [3, 1], [3, 2]];
+                    const pair = baseVals[Math.floor(Math.random() * baseVals.length)];
+                    const p = pair[0];
+                    const q = pair[1];
+
+                    xA = createFrac(p);
+                    yA = createFrac(q);
+                    xC = createFrac(-q);
+                    yC = createFrac(p);
+
+                    xB = addFrac(xA, xC);
+                    yB = addFrac(yA, yC);
+                }
+
+                const midX = divFrac(xB, createFrac(2));
+                const midY = divFrac(yB, createFrac(2));
+
+                // 点Pを x軸上または y軸上にランダムに配置
+                let pXVal, pYVal;
+                const isOnXAxis = Math.random() < 0.5;
+                if (isOnXAxis) {
+                    pXVal = Math.floor(Math.random() * 4) + 1;
+                    pYVal = 0;
+                } else {
+                    pXVal = 0;
+                    pYVal = Math.floor(Math.random() * 4) + 1;
+                }
+
+                const pXFrac = createFrac(pXVal);
+                const pYFrac = createFrac(pYVal);
+                const mLine = divFrac(subFrac(midY, pYFrac), subFrac(midX, pXFrac));
+                const bLine = subFrac(midY, mulFrac(mLine, midX));
+
+                const formatLinearEquation = (slopeF, intF) => {
+                    let sStr = "";
+                    if (slopeF.n === 1 && slopeF.d === 1) sStr = "x";
+                    else if (slopeF.n === -1 && slopeF.d === 1) sStr = "-x";
+                    else if (slopeF.n === 0) sStr = "";
+                    else sStr = `${toLaTeX(slopeF)}x`;
+
+                    let iStr = "";
+                    if (intF.n > 0) iStr = ` + ${toLaTeX(intF)}`;
+                    else if (intF.n < 0) iStr = ` - ${toLaTeX(createFrac(-intF.n, intF.d))}`;
+
+                    if (sStr === "") return intF.n === 0 ? "0" : `${toLaTeX(intF)}`;
+                    return `y = ${sStr}${iStr}`;
+                };
+
+                const lineEquation = formatLinearEquation(mLine, bLine);
+
+                // SVGグラフの生成
+                const svgW = 320, svgH = 320;
+                const ox = 80, oy = 260;
+                const scale = 25;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 320px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="25" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 12}" font-size="8" fill="#000">0</text>`;
+
+                const axNum = toNumber(xA), ayNum = toNumber(yA);
+                const cxNum = toNumber(xC), cyNum = toNumber(yC);
+                const bxNum = toNumber(xB), byNum = toNumber(yB);
+
+                // 四角形 OABC の本体
+                svgGraph += `<polygon points="${tx(0)},${ty(0)} ${tx(axNum)},${ty(ayNum)} ${tx(bxNum)},${ty(byNum)} ${tx(cxNum)},${ty(cyNum)}" fill="rgba(46, 204, 113, 0.2)" stroke="#27ae60" stroke-width="1.5"/>`;
+
+                // 対角線OB
+                svgGraph += `<line x1="${tx(0)}" y1="${ty(0)}" x2="${tx(bxNum)}" y2="${ty(byNum)}" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>`;
+
+                // 点の描画
+                svgGraph += `<circle cx="${tx(0)}" cy="${ty(0)}" r="3" fill="#000"/><text x="${ox - 12}" y="${oy + 12}" class="svg-text svg-bold">O</text>`;
+                svgGraph += `<circle cx="${tx(axNum)}" cy="${ty(ayNum)}" r="3" fill="#000"/><text x="${tx(axNum) + 5}" y="${ty(ayNum) - 5}" class="svg-text svg-bold">A(${toLaTeX(xA)}, ${toLaTeX(yA)})</text>`;
+                svgGraph += `<circle cx="${tx(bxNum)}" cy="${ty(byNum)}" r="3" fill="#000"/><text x="${tx(bxNum) + 5}" y="${ty(byNum) - 5}" class="svg-text svg-bold">B</text>`;
+                svgGraph += `<circle cx="${tx(cxNum)}" cy="${ty(cyNum)}" r="3" fill="#000"/><text x="${tx(cxNum) - 15}" y="${ty(cyNum) - 5}" class="svg-text svg-bold">C(${toLaTeX(xC)}, ${toLaTeX(yC)})</text>`;
+                
+                // 点P
+                svgGraph += `<circle cx="${tx(pXVal)}" cy="${ty(pYVal)}" r="3" fill="#e67e22"/><text x="${tx(pXVal) + 6}" y="${ty(pYVal) + 3}" class="svg-text svg-bold" fill="#e67e22">P(${pXVal}, ${pYVal})</text>`;
+
+                svgGraph += `</svg>`;
+
+                const problemText = `座標平面上に点 \\(A(${toLaTeX(xA)}, ${toLaTeX(yA)})\\)、\\(C(${toLaTeX(xC)}, ${toLaTeX(yC)})\\) と四角形 \\(OABC\\) がある。 \\(OABC\\) が${shapeName}であるとき、次の問いに答えなさい。<br>` +
+                                    `(1) 点 \\(B\\) の座標を求めなさい。<br>` +
+                                    `(2) \\(x\\) 軸上（または \\(y\\) 軸上）の点 \\(P(${pXVal}, ${pYVal})\\) を通って${shapeName} \\(OABC\\) の面積を 2 等分する直線の式を求めなさい。<br>` + svgGraph;
+
+                return {
+                    problem: problemText,
+                    explanation: `【解説】<br>` +
+                                 `(1) <strong>点Bの座標</strong>：<br>` +
+                                 `・点 \\(A\\) から点 \\(B\\) までの \\(x\\) 座標・\\(y\\) 座標の増減は、原点 \\(O\\) から点 \\(C\\) までの増減と等しいため、点 \\(B\\) の座標は \\((${toLaTeX(xB)}, ${toLaTeX(yB)})\\) となります。<br><br>` +
+                                 `(2) <strong>面積を 2 等分する直線の式</strong>：<br>` +
+                                 `・${shapeName}の面積を 2 等分する直線は、<strong>対角線の交点＝中点＝点対称の中心</strong>を通ります。<br>` +
+                                 `・対角線 \\(OB\\) の中点 \\(M\\) の座標は \\((${toLaTeX(midX)}, ${toLaTeX(midY)})\\) と求められます。<br>` +
+                                 `・したがって、点 \\(P(${pXVal}, ${pYVal})\\) と中点 \\(M\\) の 2 点を通る直線となるため、求める式は <strong>\\(${lineEquation}\\)</strong> となります。`
+                };
+            }
+        },
+        "部分等積を用いた図形の変形": {
+            level: "公立",
+            formula: "座標平面上に四角形OABCと\\(\\triangle COD\\)があり、O、A、Dは一直線上にある。<br>" +
+                     "\\(四角形 OABC = \\triangle COD\\) のとき、重なっていない部分や共通の部分に着目する。<br>" +
+                     "線分ABと線分CDの交点をPとする。\\(\\triangle BCP = \\triangle ADP\\) なので \\(AC \\parallel BD\\) となる。<br>" +
+                     // 【公式欄用SVG】
+                     (() => {
+                         const svgW = 260, svgH = 220;
+                         const ox = 40, oy = 180, scale = 22;
+                         
+                         const ax = 3, ay = 1.5;
+                         const dx = 6, dy = 3;
+                         const cx = 2, cy = 5;
+                         const bx = 5, by = 6.5;
+                         const px = 4, py = 4;
+                         
+                         const tx = (x) => ox + x * scale;
+                         const ty = (y) => oy - y * scale;
+                         
+                         return `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 260px;">` +
+                                `<style>` +
+                                `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                                `  .svg-bold { font-weight: bold; }` +
+                                `</style>` +
+                                `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${ox}" y1="15" x2="${ox}" y2="${svgH - 20}" stroke="#555" stroke-width="1.2"/>` +
+                                `<line x1="${tx(0)}" y1="${ty(0)}" x2="${tx(7)}" y2="${ty(3.5)}" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<line x1="${tx(cx)}" y1="${ty(cy)}" x2="${tx(ax)}" y2="${ty(ay)}" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                `<line x1="${tx(dx)}" y1="${ty(dy)}" x2="${tx(bx)}" y2="${ty(by)}" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>` +
+                                // 四角形OABC（半透明の青色）
+                                `<polygon points="${tx(0)},${ty(0)} ${tx(ax)},${ty(ay)} ${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)}" fill="rgba(41, 128, 185, 0.2)" stroke="#2980b9" stroke-width="1.2"/>` +
+                                // △COD（半透明の赤色）
+                                `<polygon points="${tx(cx)},${ty(cy)} ${tx(0)},${ty(0)} ${tx(dx)},${ty(dy)}" fill="rgba(217, 83, 79, 0.2)" stroke="#d9534f" stroke-width="1.2"/>` +
+                                // △BCP（半透明のオレンジ色）
+                                `<polygon points="${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)} ${tx(px)},${ty(py)}" fill="rgba(230, 126, 34, 0.3)" stroke="#e67e22" stroke-width="1.2"/>` +
+                                // △ADP（半透明の緑色）
+                                `<polygon points="${tx(ax)},${ty(ay)} ${tx(dx)},${ty(dy)} ${tx(px)},${ty(py)}" fill="rgba(46, 204, 113, 0.3)" stroke="#2ecc71" stroke-width="1.2"/>` +
+                                `<line x1="${tx(ax)}" y1="${ty(ay)}" x2="${tx(bx)}" y2="${ty(by)}" stroke="#2980b9" stroke-width="1.2"/>` +
+                                `<line x1="${tx(cx)}" y1="${ty(cy)}" x2="${tx(dx)}" y2="${ty(dy)}" stroke="#d9534f" stroke-width="1.2"/>` +
+                                `<circle cx="${tx(0)}" cy="${ty(0)}" r="2.5" fill="#000"/><text x="${tx(0)-12}" y="${ty(0)+12}" class="svg-text svg-bold">O</text>` +
+                                `<circle cx="${tx(ax)}" cy="${ty(ay)}" r="2.5" fill="#000"/><text x="${tx(ax)+4}" y="${ty(ay)-6}" class="svg-text svg-bold">A</text>` +
+                                `<circle cx="${tx(bx)}" cy="${ty(by)}" r="2.5" fill="#000"/><text x="${tx(bx)+4}" y="${ty(by)+4}" class="svg-text svg-bold">B</text>` +
+                                `<circle cx="${tx(cx)}" cy="${ty(cy)}" r="2.5" fill="#000"/><text x="${tx(cx)-12}" y="${tx(cx)+4}" class="svg-text svg-bold">C</text>` +
+                                `<circle cx="${tx(dx)}" cy="${ty(dy)}" r="2.5" fill="#000"/><text x="${tx(dx)+6}" y="${ty(dy)-4}" class="svg-text svg-bold">D</text>` +
+                                `<circle cx="${tx(px)}" cy="${ty(py)}" r="2.5" fill="#27ae60"/><text x="${tx(px)+6}" y="${ty(py)-4}" class="svg-text svg-bold" fill="#27ae60">P</text>` +
+                                `</svg>`;
+                     })(),
+            generateRandom: function() {
+                const mOA = Math.floor(Math.random() * 2) + 1; // 1 または 2
+                
+                // 条件を満たす座標の自動生成
+                const cx = 1;
+                const bx = cx + Math.floor(Math.random() * 2) + 1; // 2 または 3
+                const ax = bx + Math.floor(Math.random() * 2) + 1; // bx + 1 または bx + 2
+                
+                const ay = mOA * ax;
+                const cy = ay + 1;
+                const by = cy + 1;
+
+                const pX = Math.floor(Math.random() * (ax - 1)) + 1;
+                const ansX = pX;
+                const ansY = mOA * ansX;
+
+                const formatFracClean = (num, den) => {
+                    const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                    const g = Math.abs(gcd(num, den));
+                    let nNum = num / g, nDen = den / g;
+                    if (nDen === 0) return "0";
+                    let isNeg = false;
+                    if (nNum < 0) { isNeg = !isNeg; nNum = Math.abs(nNum); }
+                    if (nDen < 0) { isNeg = !isNeg; nDen = Math.abs(nDen); }
+                    if (nDen === 1) return (isNeg ? `-${nNum}` : `${nNum}`);
+                    return (isNeg ? `-\\frac{${nNum}}{${nDen}}` : `\\frac{${nNum}}{${nDen}}`);
+                };
+
+                const formatFracVal = (val) => {
+                    const num = Math.round(val * 10);
+                    const den = 10;
+                    return formatFracClean(num, den);
+                };
+
+                // 平行線の式を動的に計算
+                const mAC_num = cy - ay;
+                const mAC_den = cx - ax;
+                const gcd = (p, q) => q === 0 ? p : gcd(q, p % q);
+                const g_m = Math.abs(gcd(mAC_num, mAC_den));
+                const smNum = mAC_num / g_m;
+                const smDen = mAC_den / g_m;
+
+                let slopeText = "";
+                if (smDen === 1) {
+                    slopeText = smNum === 1 ? "" : (smNum === -1 ? "-" : `${smNum}`);
+                } else {
+                    slopeText = smNum < 0 ? `-\\frac{${Math.abs(smNum)}}{${smDen}}` : `\\frac{${smNum}}{${smDen}}`;
+                }
+
+                const b_num = by * smDen - smNum * bx;
+                const b_den = smDen;
+                const g_b = Math.abs(gcd(b_num, b_den));
+                const sbNum = b_num / g_b;
+                const sbDen = b_den / g_b;
+
+                let interceptText = "";
+                if (sbNum !== 0) {
+                    let absNum = Math.abs(sbNum);
+                    let fracStr = sbDen === 1 ? `${absNum}` : `\\frac{${absNum}}{${sbDen}}`;
+                    interceptText = sbNum > 0 ? ` + ${fracStr}` : ` - ${fracStr}`;
+                }
+                const parallelLineEquation = `y = ${slopeText}x${interceptText}`;
+
+                const svgW = 300, svgH = 320;
+                const ox = 60, oy = 280;
+                const scale = 20;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 300px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                const axisMinX = 20, axisMaxX = svgW - 20;
+                const axisMinY = 20, axisMaxY = svgH - 20;
+
+                svgGraph += `<line x1="${axisMinX}" y1="${oy}" x2="${axisMaxX}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="${axisMinY}" x2="${ox}" y2="${axisMaxY}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${axisMaxX - 10}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="${axisMinY + 8}" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 10}" y="${oy + 12}" font-size="8" fill="#000">0</text>`;
+
+                const xMax = Math.max(ax, by) + 2;
+                // 直線OAを描画
+                svgGraph += `<line x1="${ox}" y1="${oy}" x2="${tx(xMax)}" y2="${ty(mOA * xMax)}" stroke="#000" stroke-width="1.2"/>`;
+                
+                // 四角形OABCの描画（色なし、枠線のみ）
+                svgGraph += `<polygon points="${ox},${oy} ${tx(ax)},${ty(ay)} ${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)}" fill="none" stroke="#000" stroke-width="1.2"/>`;
+                
+                // 点とラベルの追加（O, A, B, C のみ）
+                svgGraph += `<circle cx="${ox}" cy="${oy}" r="2" fill="#000"/><text x="${ox - 10}" y="${oy + 12}" class="svg-text svg-bold">O</text>`;
+                svgGraph += `<circle cx="${tx(ax)}" cy="${ty(ay)}" r="2.5" fill="#000"/><text x="${tx(ax) + 5}" y="${ty(ay) - 5}" class="svg-text svg-bold">A</text>`;
+                svgGraph += `<circle cx="${tx(bx)}" cy="${ty(by)}" r="2.5" fill="#000"/><text x="${tx(bx) + 5}" y="${ty(by) - 5}" class="svg-text svg-bold">B</text>`;
+                svgGraph += `<circle cx="${tx(cx)}" cy="${ty(cy)}" r="2.5" fill="#000"/><text x="${tx(cx) - 12}" y="${ty(cy) + 4}" class="svg-text svg-bold">C</text>`;
+
+                svgGraph += `</svg>`;
+
+                const ansStr = formatFracVal(ansX);
+
+                const problemText = `座標平面上に直線 \\(y = ${mOA}x\\) （直線 \\(OA\\)）がある。<br>` +
+                                    `点 \\(A(${ax}, ${ay})\\)、\\(B(${bx}, ${by})\\)、\\(C(${cx}, ${cy})\\) とする。<br>` +
+                                    `図のように、四角形 \\(OABC\\) があるとき、直線 \\(OA\\) 上に \\(四角形 OABC = \\triangle COP\\) となる点 \\(P\\) をとる。<br>` +
+                                    `このとき、点 \\(P\\) の \\(x\\) 座標を求めなさい。ただし、点 \\(P\\) の \\(x\\) 座標は正の数とする。<br>` + svgGraph;
+
+                return {
+                    problem: problemText,
+                    explanation: `【解説】<br>` +
+                                 `1. <strong>ACの傾きを求める</strong>：点 \\(A(${ax}, ${ay})\\)、\\(C(${cx}, ${cy})\\) の座標から、直線 \\(AC\\) の傾きを求めます。<br>` +
+                                 `2. <strong>Bを通るACとの平行線の式</strong>：点 \\(B(${bx}, ${by})\\) を通り \\(AC\\) と平行な直線の式は \\(${parallelLineEquation}\\) となります。<br>` +
+                                 `3. <strong>交点Pの座標を求める</strong>：その平行線と直線 \\(OA\\) （\\(y = ${mOA}x\\)）との交点として点 \\(P\\) の座標を求めます。<br>` +
+                                 `4. <strong>答え</strong>：計算を行うと、点 \\(P\\) の \\(x\\) 座標は <strong>\\(${ansStr}\\)</strong> となります。`
+                };
+            }
+        },
+        "折れ線の最短距離(軸上の動点)": {
+            level: "公立",
+            formula: "<strong>【折れ線の最短距離】</strong><br>" +
+                     "・折れ線の最短距離を求める時は，どちらかの点を動点のある軸を対称の軸として対称移動させる。<br>" +
+                     `<svg viewBox="0 0 200 170" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; margin: 8px auto; width: 100%; max-width: 180px;">` +
+                     `  <!-- x軸・y軸・原点O -->` +
+                     `  <line x1="20" y1="110" x2="180" y2="110" stroke="#333" stroke-width="1.2" />` +
+                     `  <text x="175" y="122" font-size="9" fill="#000">x</text>` +
+                     `  <line x1="60" y1="20" x2="60" y2="160" stroke="#333" stroke-width="1.2" />` +
+                     `  <text x="48" y="28" font-size="9" fill="#000">y</text>` +
+                     `  <text x="48" y="122" font-size="9" fill="#000">O</text>` +
+                     `  <!-- 対称移動の補助線 (AとA') -->` +
+                     `  <line x1="80" y1="50" x2="80" y2="150" stroke="#95a5a6" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <!-- A'とBを結ぶ緑色の線分 (最短距離の直線) -->` +
+                     `  <line x1="80" y1="150" x2="140" y2="70" stroke="#2ecc71" stroke-width="1.5"/>` +
+                     `  <!-- 折れ線 AP + PB のイメージ（実線） -->` +
+                     `  <line x1="80" y1="50" x2="117.5" y2="110" stroke="#3498db" stroke-width="1.5"/>` +
+                     `  <line x1="117.5" y1="110" x2="140" y2="70" stroke="#3498db" stroke-width="1.5"/>` +
+                     `  <!-- 点A, B, A', P -->` +
+                     `  <circle cx="80" cy="50" r="3" fill="#e74c3c"/>` +
+                     `  <text x="85" y="48" font-size="8" font-weight="bold" fill="#e74c3c">A</text>` +
+                     `  <circle cx="140" cy="70" r="3" fill="#3498db"/>` +
+                     `  <text x="145" y="68" font-size="8" font-weight="bold" fill="#3498db">B</text>` +
+                     `  <circle cx="80" cy="150" r="3" fill="#95a5a6" stroke="#e74c3c" stroke-width="1"/>` +
+                     `  <text x="85" y="158" font-size="8" fill="#7f8c8d">A'</text>` +
+                     `  <circle cx="117.5" cy="110" r="3" fill="#2ecc71"/>` +
+                     `  <text x="122" y="122" font-size="8" font-weight="bold" fill="#2ecc71">P</text>` +
+                     `</svg>` +
+                     "<strong>【解法の手順】</strong><br>" +
+                     "1. <strong>対称移動</strong>：動点がある軸（\\(x\\) 軸や \\(y\\) 軸）を折り目として、片方の点（例: A）を反対側に折り返し、対称点（A'）をとる。<br>" +
+                     "2. <strong>直線の利用</strong>：対称点 A' ともう一つの点 B を直線で結ぶ。<br>" +
+                     "3. <strong>最短距離・座標の計算</strong>：直線 A'B と軸との交点が P となり、最短距離や交点座標を求める。",
+            generateRandom: function() {
+                // 有理数（分数）を正確に扱うためのヘルパー関数
+                const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+                const createFrac = (n, d = 1) => {
+                    if (d < 0) { n = -n; d = -d; }
+                    const g = gcd(Math.abs(n), d);
+                    return { n: n / g, d: d / g };
+                };
+                const toLaTeX = (f) => {
+                    if (f.d === 1) return `${f.n}`;
+                    if (f.n < 0) return `-\\frac{${Math.abs(f.n)}}{${f.d}}`;
+                    return `\\frac{${f.n}}{${f.d}}`;
+                };
+
+                // ルートを簡単にする関数（例: 45 -> 3\sqrt{5}）
+                const simplifySqrt = (val) => {
+                    let outside = 1;
+                    let inside = val;
+                    for (let i = 2; i * i <= inside; i++) {
+                        while (inside % (i * i) === 0) {
+                            outside *= i;
+                            inside /= (i * i);
+                        }
+                    }
+                    if (inside === 1) return `${outside}`;
+                    if (outside === 1) return `\\sqrt{${inside}}`;
+                    return `${outside}\\sqrt{${inside}}`;
+                };
+
+                const formatLinearEquation = (slopeF, intF) => {
+                    let sStr = "";
+                    if (slopeF.n === 1 && slopeF.d === 1) sStr = "x";
+                    else if (slopeF.n === -1 && slopeF.d === 1) sStr = "-x";
+                    else if (slopeF.n === 0) sStr = "";
+                    else sStr = `${toLaTeX(slopeF)}x`;
+
+                    let iStr = "";
+                    if (intF.n > 0) iStr = ` + ${toLaTeX(intF)}`;
+                    else if (intF.n < 0) iStr = ` - ${toLaTeX(createFrac(-intF.n, intF.d))}`;
+
+                    if (sStr === "") return intF.n === 0 ? "0" : `${toLaTeX(intF)}`;
+                    return `y = ${sStr}${iStr}`;
+                };
+
+                // 動く軸の種類をランダムに選択: "xaxis" (x軸), "yaxis" (y軸)
+                const axisType = Math.random() < 0.5 ? "xaxis" : "yaxis";
+                const axisName = axisType === "xaxis" ? "x軸" : "y軸";
+
+                let xA, yA, xB, yB;
+                let validScenarios = [];
+
+                if (axisType === "xaxis") {
+                    validScenarios = [
+                        { xA: 1, yA: 2, xB: 4, yB: 3, dx: 3, dy: 5, sumSq: 34 },
+                        { xA: 2, yA: 1, xB: 5, yB: 4, dx: 3, dy: 5, sumSq: 34 },
+                        { xA: 1, yA: 3, xB: 4, yB: 3, dx: 3, dy: 6, sumSq: 45 },
+                        { xA: 2, yA: 2, xB: 5, yB: 6, dx: 3, dy: 8, sumSq: 73 }
+                    ];
+                } else {
+                    validScenarios = [
+                        { xA: 2, yA: 1, xB: 4, yB: 4, dx: 6, dy: 3, sumSq: 45 },
+                        { xA: 3, yA: 2, xB: 5, yB: 5, dx: 8, dy: 3, sumSq: 73 },
+                        { xA: 1, yA: 1, xB: 3, yB: 4, dx: 4, dy: 3, sumSq: 25 },
+                        { xA: 2, yA: 2, xB: 4, yB: 5, dx: 6, dy: 3, sumSq: 45 }
+                    ];
+                }
+
+                const s = validScenarios[Math.floor(Math.random() * validScenarios.length)];
+                xA = s.xA; yA = s.yA; xB = s.xB; yB = s.yB;
+                const distStr = simplifySqrt(s.sumSq);
+
+                // SVGグラフの生成
+                const svgW = 320, svgH = 320;
+                const ox = 60, oy = 260;
+                const scale = 25;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 320px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="25" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 12}" y="${oy + 12}" font-size="8" fill="#000">0</text>`;
+
+                svgGraph += `<circle cx="${tx(xA)}" cy="${ty(yA)}" r="3.5" fill="#e74c3c"/>`;
+                svgGraph += `<text x="${tx(xA) + 6}" y="${ty(yA) - 6}" class="svg-text svg-bold" fill="#e74c3c">A(${xA}, ${yA})</text>`;
+
+                svgGraph += `<circle cx="${tx(xB)}" cy="${ty(yB)}" r="3.5" fill="#3498db"/>`;
+                svgGraph += `<text x="${tx(xB) + 6}" y="${ty(yB) - 6}" class="svg-text svg-bold" fill="#3498db">B(${xB}, ${yB})</text>`;
+
+                svgGraph += `</svg>`;
+
+                let problemText = `座標平面上に点 \\(A(${xA}, ${yA})\\)、\\(B(${xB}, ${yB})\\) がある。点 \\(P\\) が ${axisName}上を動くとき、次の問いに答えなさい。<br>` +
+                                  `(1) \\(AP + PB\\) の最短距離を求めなさい。<br>` +
+                                  `(2) \\(AP + PB\\) が最小になるときの点 \\(P\\) の座標を求めなさい。<br>` + svgGraph;
+
+                let explanationText = `【解説】<br>`;
+
+                if (axisType === "xaxis") {
+                    const xAp = xA, yAp = -yA;
+                    // 直線 A'B の式: 2点 (xA, -yA) と (xB, yB) を通る直線
+                    const slopeNum = yB - yAp;
+                    const slopeDen = xB - xAp;
+                    const m = createFrac(slopeNum, slopeDen);
+                    const b = createFrac(yB * m.d - m.n * xB, m.d); // Bを通る条件から切片を計算
+                    const lineEq = formatLinearEquation(m, b);
+                    // y = 0 のときの x を計算 (mx + b = 0 => x = -b / m)
+                    const pxFrac = createFrac(-b.n * m.d, b.d * m.n);
+
+                    explanationText += `1. <strong>対称移動の利用</strong>：<br>` +
+                                       `・点 \\(A(${xA}, ${yA})\\) を \\(x\\) 軸について対称移動した点 \\(A'(${xAp}, ${yAp})\\) をとります。<br>` +
+                                       `2. <strong>(1) 最短距離の求め方</strong>：<br>` +
+                                       `・最短距離は2点 \\(A'(${xAp}, ${yAp})\\)、\\(B(${xB}, ${yB})\\) を結ぶ直線 \\(A'B\\) の長さになります。<br>` +
+                                       `・三平方の定理より、\\(\\sqrt{(${s.dx})^2 + (${s.dy})^2} = \\sqrt{${s.sumSq}} = ${distStr}\\) と求められます。<br>` +
+                                       `・答え：<strong>\\(${distStr}\\)</strong><br>` +
+                                       `3. <strong>(2) 点Pの座標の求め方</strong>：<br>` +
+                                       `・2点 \\(A'\\)、\\(B\\) を通る直線の式は <strong>\\(${lineEq}\\)</strong> です。<br>` +
+                                       `・この直線と \\(x\\) 軸（\\(y = 0\\)）との交点を求めると、点 \\(P\\) の座標は <strong>\\((${toLaTeX(pxFrac)}, 0)\\)</strong> となります。`;
+                } else {
+                    const xBp = -xB, yBp = yB;
+                    // 直線 AB' の式: 2点 (xA, yA) と (-xB, yB) を通る直線
+                    const slopeNum = yBp - yA;
+                    const slopeDen = xBp - xA;
+                    const m = createFrac(slopeNum, slopeDen);
+                    const b = createFrac(yA * m.d - m.n * xA, m.d);
+                    const lineEq = formatLinearEquation(m, b);
+                    const pyFrac = b; // x = 0 のときの y は y切片 b そのもの
+
+                    explanationText += `1. <strong>対称移動の利用</strong>：<br>` +
+                                       `・点 \\(B(${xB}, ${yB})\\) を \\(y\\) 軸について対称移動した点 \\(B'(${xBp}, ${yBp})\\) をとります。<br>` +
+                                       `2. <strong>(1) 最短距離の求め方</strong>：<br>` +
+                                       `・最短距離は2点 \\(A(${xA}, ${yA})\\)、\\(B'(${xBp}, ${yBp})\\) を結ぶ直線 \\(AB'\\) の長さになります。<br>` +
+                                       `・三平方の定理より、\\(\\sqrt{(${s.dx})^2 + (${s.dy})^2} = \\sqrt{${s.sumSq}} = ${distStr}\\) と求められます。<br>` +
+                                       `・答え：<strong>\\(${distStr}\\)</strong><br>` +
+                                       `3. <strong>(2) 点Pの座標の求め方</strong>：<br>` +
+                                       `・2点 \\(A\\)、\\(B'\\) を通る直線の式は <strong>\\(${lineEq}\\)</strong> です。<br>` +
+                                       `・この直線の \\(y\\) 切片が点 \\(P\\) の \\(y\\) 座標になるため、点 \\(P\\) の座標は <strong>\\((0, ${toLaTeX(pyFrac)})\\)</strong> となります。`;
+                }
+
+                return {
+                    problem: problemText,
+                    explanation: explanationText
+                };
+            }
+        },
+           "折れ線の最短距離(軸ではない動点)": {
+            level: "公立",
+            formula: "<strong>【折れ線の最短距離（軸ではない直線上の動点）】</strong><br>" +
+                     "・動点が \\(x\\) 軸や \\(y\\) 軸上ではなく、直線 \\(y = x\\) などの上を動く場合も、片方の点をその直線について対称移動させて考える。<br>" +
+                     "・軸上ではない点の対称移動は原点と垂線を結んだ直角三角形を対称移動させよう。<br>" +
+                     `<svg viewBox="0 0 200 200" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; margin: 8px auto; width: 100%; max-width: 180px;">` +
+                     `  <!-- 座標設定: O(60, 150), 1目盛=18px -->` +
+                     `  <!-- B(1,5), (0,5), (0,0) を頂点にもつ直角三角形（薄い青） -->` +
+                     `  <polygon points="78,60 60,60 60,150" fill="rgba(52, 152, 219, 0.15)" stroke="#3498db" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <!-- B'(5,1), (5,0), (0,0) を頂点にもつ直角三角形（薄い赤） -->` +
+                     `  <polygon points="150,132 150,150 60,150" fill="rgba(231, 76, 60, 0.15)" stroke="#e74c3c" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <!-- x軸・y軸・原点O -->` +
+                     `  <line x1="15" y1="150" x2="185" y2="150" stroke="#333" stroke-width="1.2" />` +
+                     `  <text x="180" y="162" font-size="9" fill="#000">x</text>` +
+                     `  <line x1="60" y1="15" x2="60" y2="185" stroke="#333" stroke-width="1.2" />` +
+                     `  <text x="48" y="22" font-size="9" fill="#000">y</text>` +
+                     `  <text x="48" y="162" font-size="9" fill="#000">O</text>` +
+                     `  <!-- 直線y=x -->` +
+                     `  <line x1="24" y1="186" x2="186" y2="24" stroke="#999" stroke-width="1" stroke-dasharray="2,2" />` +
+                     `  <text x="170" y="24" font-size="8" fill="#666">y=x</text>` +
+                     `  <!-- 補助線：B(1,5)とB'(5,1)を結ぶ線分（対称軸y=xに垂直） -->` +
+                     `  <line x1="78" y1="60" x2="150" y2="132" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <!-- 補助線：直線 AB'（破線） -->` +
+                     `  <line x1="42" y1="96" x2="150" y2="132" stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3,3"/>` +
+                     `  <!-- 折れ線 AP + PB（実線）: P(2, 2) => (96, 114) -->` +
+                     `  <line x1="42" y1="96" x2="96" y2="114" stroke="#2ecc71" stroke-width="1.5"/>` +
+                     `  <line x1="96" y1="114" x2="78" y2="60" stroke="#2ecc71" stroke-width="1.5"/>` +
+                     `  <!-- 点 A(-1,3) => (42, 96) -->` +
+                     `  <circle cx="42" cy="96" r="3" fill="#e74c3c"/>` +
+                     `  <text x="22" y="94" font-size="8" font-weight="bold" fill="#e74c3c">A(-1,3)</text>` +
+                     `  <!-- 点 B(1,5) => (78, 60) -->` +
+                     `  <circle cx="78" cy="60" r="3" fill="#3498db"/>` +
+                     `  <text x="78" y="52" font-size="8" font-weight="bold" fill="#3498db">B(1,5)</text>` +
+                     `  <!-- 点 B'(5,1) => (150, 132) -->` +
+                     `  <circle cx="150" cy="132" r="3" fill="#95a5a6" stroke="#e74c3c" stroke-width="1"/>` +
+                     `  <text x="154" y="142" font-size="8" fill="#7f8c8d">B'(5,1)</text>` +
+                     `  <!-- 交点 P(2,2) => (96, 114) -->` +
+                     `  <circle cx="96" cy="114" r="3" fill="#2ecc71"/>` +
+                     `  <text x="100" y="122" font-size="8" font-weight="bold" fill="#2ecc71">P</text>` +
+                     `</svg>` +
+                     "<strong>【解法の手順】</strong><br>" +
+                     "1. <strong>対称移動</strong>：動点がある直線（\\(y = x\\) など）を軸にして、片方の点（例: B）を反対側に対称移動させる（点 \\(B'\\) をとる）。<br>" +
+                     "2. <strong>直線の利用</strong>：対称点 \\(B'\\) ともう一つの点 \\(A\\) を直線で結ぶ。<br>" +
+                     "3. <strong>最短距離・座標の計算</strong>：直線 \\(AB'\\) と直線 \\(y = x\\) との交点が \\(P\\) となり、最短距離や交点座標を求める。",
+            generateRandom: function() {
+                // 有理数（分数）を正確に扱うためのヘルパー関数
+                const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+                const createFrac = (n, d = 1) => {
+                    if (d < 0) { n = -n; d = -d; }
+                    const g = gcd(Math.abs(n), d);
+                    return { n: n / g, d: d / g };
+                };
+                const toLaTeX = (f) => {
+                    if (f.d === 1) return `${f.n}`;
+                    if (f.n < 0) return `-\\frac{${Math.abs(f.n)}}{${f.d}}`;
+                    return `\\frac{${f.n}}{${f.d}}`;
+                };
+
+                const simplifySqrt = (val) => {
+                    let outside = 1;
+                    let inside = val;
+                    for (let i = 2; i * i <= inside; i++) {
+                        while (inside % (i * i) === 0) {
+                            outside *= i;
+                            inside /= (i * i);
+                        }
+                    }
+                    if (inside === 1) return `${outside}`;
+                    if (outside === 1) return `\\sqrt{${inside}}`;
+                    return `${outside}\\sqrt{${inside}}`;
+                };
+
+                const formatLinearEquation = (slopeF, intF) => {
+                    let sStr = "";
+                    if (slopeF.n === 1 && slopeF.d === 1) sStr = "x";
+                    else if (slopeF.n === -1 && slopeF.d === 1) sStr = "-x";
+                    else if (slopeF.n === 0) sStr = "";
+                    else sStr = `${toLaTeX(slopeF)}x`;
+
+                    let iStr = "";
+                    if (intF.n > 0) iStr = ` + ${toLaTeX(intF)}`;
+                    else if (intF.n < 0) iStr = ` - ${toLaTeX(createFrac(-intF.n, intF.d))}`;
+
+                    if (sStr === "") return intF.n === 0 ? "0" : `${toLaTeX(intF)}`;
+                    return `y = ${sStr}${iStr}`;
+                };
+
+                // シナリオのバリエーション
+                const scenarios = [
+                    { xA: -1, yA: 3, xB: 1, yB: 5, xBp: 5, yBp: 1, dx: 6, dy: 2, sumSq: 40, px: createFrac(2, 1), py: createFrac(2, 1) },
+                    { xA: -2, yA: 2, xB: 2, yB: 6, xBp: 6, yBp: 2, dx: 8, dy: 0, sumSq: 64, px: createFrac(4, 1), py: createFrac(4, 1) },
+                    { xA: -1, yA: 4, xB: 2, yB: 5, xBp: 5, yBp: 2, dx: 6, dy: 2, sumSq: 40, px: createFrac(7, 2), py: createFrac(7, 2) }
+                ];
+                const s = scenarios[Math.floor(Math.random() * scenarios.length)];
+                const xA = s.xA, yA = s.yA, xB = s.xB, yB = s.yB;
+                const xBp = s.xBp, yBp = s.yBp;
+                const distStr = simplifySqrt(s.sumSq);
+
+                // 直線 AB' の式を計算: 2点 (xA, yA) と (xBp, yBp)
+                const slopeNum = yBp - yA;
+                const slopeDen = xBp - xA;
+                const m = createFrac(slopeNum, slopeDen);
+                const b = createFrac(yA * m.d - m.n * xA, m.d);
+                const lineEq = formatLinearEquation(m, b);
+
+                // SVGグラフの生成
+                const svgW = 320, svgH = 320;
+                const ox = 120, oy = 200;
+                const scale = 25;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 320px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="25" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 12}" y="${oy + 12}" font-size="8" fill="#000">0</text>`;
+
+                // 直線 y = x
+                svgGraph += `<line x1="${tx(-4)}" y1="${ty(-4)}" x2="${tx(6)}" y2="${ty(6)}" stroke="#999" stroke-width="1" stroke-dasharray="3,3" />`;
+
+                svgGraph += `<circle cx="${tx(xA)}" cy="${ty(yA)}" r="3.5" fill="#e74c3c"/>`;
+                svgGraph += `<text x="${tx(xA) + 6}" y="${ty(yA) - 6}" class="svg-text svg-bold" fill="#e74c3c">A(${xA}, ${yA})</text>`;
+
+                svgGraph += `<circle cx="${tx(xB)}" cy="${ty(yB)}" r="3.5" fill="#3498db"/>`;
+                svgGraph += `<text x="${tx(xB) + 6}" y="${ty(yB) - 6}" class="svg-text svg-bold" fill="#3498db">B(${xB}, ${yB})</text>`;
+
+                svgGraph += `</svg>`;
+
+                let problemText = `座標平面上に点 \\(A(${xA}, ${yA})\\)、\\(B(${xB}, ${yB})\\) がある。点 \\(P\\) が直線 \\(y = x\\) 上を動くとき、次の問いに答えなさい。<br>` +
+                                  `(1) \\(AP + PB\\) の最短距離を求めなさい。<br>` +
+                                  `(2) \\(AP + PB\\) が最小になるときの点 \\(P\\) の座標を求めなさい。<br>` + svgGraph;
+
+                let explanationText = `【解説】<br>` +
+                                      `1. <strong>対称移動の利用</strong>：<br>` +
+                                      `・点 \\(B(${xB}, ${yB})\\) を直線 \\(y = x\\) について対称移動した点 \\(B'(${xBp}, ${yBp})\\) をとります。<br>` +
+                                      `2. <strong>(1) 最短距離の求め方</strong>：<br>` +
+                                      `・最短距離は2点 \\(A(${xA}, ${yA})\\)、\\(B'(${xBp}, ${yBp})\\) を結ぶ直線 \\(AB'\\) の長さになります。<br>` +
+                                      `・三平方の定理より、\\(\\sqrt{(${s.dx})^2 + (${s.dy})^2} = \\sqrt{${s.sumSq}} = ${distStr}\\) と求められます。<br>` +
+                                      `・答え：<strong>\\(${distStr}\\)</strong><br>` +
+                                      `3. <strong>(2) 点Pの座標の求め方</strong>：<br>` +
+                                      `・2点 \\(A\\)、\\(B'\\) を通る直線の式は <strong>\\(${lineEq}\\)</strong> です。<br>` +
+                                      `・この直線と直線 \\(y = x\\) との交点を連立して求めると、点 \\(P\\) の座標は <strong>\\((${toLaTeX(s.px)}, ${toLaTeX(s.py)})\\)</strong> となります。`;
+
+                return {
+                    problem: problemText,
+                    explanation: explanationText
+                };
+            }
+        },
+         "グラフ上の回転体(軸上)": {
+            level: "公立",
+            formula: "<strong>【グラフ上の回転体】</strong><br>" +
+                     "・グラフ上の回転体は軸上の長さを高さとする。<br>" +
+                     `<svg viewBox="0 0 200 200" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; margin: 8px auto; width: 100%; max-width: 180px;">` +
+                     `  <!-- 3D風回転体の立体表現（上下の円錐の組み合わせ） -->` +
+                     `  <!-- 上側の円錐（CからBを通る回転体） -->` +
+                     `  <path d="M 100,82.5 L 55,48.75 A 45,15 0 0,1 145,48.75 Z" fill="rgba(52, 152, 219, 0.2)" stroke="#3498db" stroke-width="1"/>` +
+                     `  <!-- 下側の円錐（OからC、半径が点Bを通るように補正） -->` +
+                     `  <path d="M 100,150 L 55,48.75 A 45,15 0 0,0 145,48.75 Z" fill="rgba(46, 204, 113, 0.2)" stroke="#2ecc71" stroke-width="1"/>` +
+                     `  <!-- 点Bを通る切り口の楕円 -->` +
+                     `  <ellipse cx="100" cy="48.75" rx="45" ry="15" fill="none" stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="2,2"/>` +
+                     `  <!-- x軸・y軸・原点O -->` +
+                     `  <line x1="20" y1="150" x2="180" y2="150" stroke="#333" stroke-width="1.2" />` +
+                     `  <text x="175" y="162" font-size="9" fill="#000">x</text>` +
+                     `  <line x1="100" y1="15" x2="100" y2="180" stroke="#333" stroke-width="1.2" />` +
+                     `  <text x="88" y="25" font-size="9" fill="#000">y</text>` +
+                     `  <text x="88" y="162" font-size="8" fill="#000">O(0,0)</text>` +
+                     `  <!-- 直線AB: A(-2,4)=>(70,105), B(3,9)=>(145,48.75), C(0,6)=>(100,82.5) -->` +
+                     `  <line x1="70" y1="105" x2="145" y2="48.75" stroke="#9b59b6" stroke-width="1.5"/>` +
+                     `  <!-- 点A, B, C -->` +
+                     `  <circle cx="70" cy="105" r="3" fill="#e74c3c"/>` +
+                     `  <text x="35" y="107" font-size="8" font-weight="bold" fill="#e74c3c">A(-2,4)</text>` +
+                     `  <circle cx="145" cy="48.75" r="3" fill="#3498db"/>` +
+                     `  <text x="150" y="46" font-size="8" font-weight="bold" fill="#3498db">B(3,9)</text>` +
+                     `  <circle cx="100" cy="82.5" r="3" fill="#2ecc71"/>` +
+                     `  <text x="105" y="80" font-size="8" font-weight="bold" fill="#2ecc71">C(0,6)</text>` +
+                     `</svg>` +
+                     "<strong>【解法の手順】</strong><br>" +
+                     "1. <strong>交点Cの求め方</strong>：放物線上の2点 \\(A\\)、\\(B\\) を通る直線の式を求め、\\(y\\) 軸との交点 \\(C\\)（\\(y\\) 切片）を求める。<br>" +
+                     "2. <strong>回転体の体積</strong>：線分 \\(OC\\) の長さを高さとして捉え、点 \\(B\\) の \\(x\\) 座標を半径とする円錐の組み合わせとして体積を計算する。",
+            generateRandom: function() {
+                // 放物線の比例定数 a、点A・Bの座標、交点Cのy座標、体積のバリエーション
+                const scenarios = [
+                    { 
+                        a: "1", aNum: 1, xA: -2, yA: 4, xB: 3, yB: 9, 
+                        cY: 6, 
+                        volText: "18\\pi", 
+                        calcSteps: "\\frac{1}{3} \\times \\pi \\times 3^2 \\times 6 = 18\\pi"
+                    },
+                    { 
+                        a: "1", aNum: 1, xA: -3, yA: 9, xB: 2, yB: 4, 
+                        cY: 6, 
+                        volText: "8\\pi", 
+                        calcSteps: "\\frac{1}{3} \\times \\pi \\times 2^2 \\times 6 = 8\\pi"
+                    },
+                    { 
+                        a: "\\frac{1}{2}", aNum: 0.5, xA: -2, yA: 2, xB: 4, yB: 8, 
+                        cY: 4, 
+                        volText: "\\frac{64}{3}\\pi", 
+                        calcSteps: "\\frac{1}{3} \\times \\pi \\times 4^2 \\times 4 = \\frac{64}{3}\\pi"
+                    },
+                    { 
+                        a: "\\frac{1}{2}", aNum: 0.5, xA: -4, yA: 8, xB: 2, yB: 2, 
+                        cY: 4, 
+                        volText: "\\frac{16}{3}\\pi", 
+                        calcSteps: "\\frac{1}{3} \\times \\pi \\times 2^2 \\times 4 = \\frac{16}{3}\\pi"
+                    },
+                    { 
+                        a: "2", aNum: 2, xA: -1, yA: 2, xB: 2, yB: 8, 
+                        cY: 4, 
+                        volText: "\\frac{32}{3}\\pi", 
+                        calcSteps: "\\frac{1}{3} \\times \\pi \\times 2^2 \\times 4 = \\frac{32}{3}\\pi"
+                    }
+                ];
+                const s = scenarios[Math.floor(Math.random() * scenarios.length)];
+
+                // SVGグラフの描画パラメータ
+                const svgW = 320, svgH = 320;
+                const ox = 160, oy = 250;
+                const scale = 18;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 320px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                // 軸の描画
+                svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" font-size="9" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="25" font-size="9" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 16}" y="${oy + 12}" font-size="8" fill="#000">O(0,0)</text>`;
+
+                // 正確な放物線 y = a*x^2 のプロット
+                let pathD = "";
+                for (let px = -6; px <= 6; px += 0.1) {
+                    let py = s.aNum * px * px;
+                    if (py <= 12) {
+                        pathD += (pathD === "" ? "M " : "L ") + `${tx(px)},${ty(py)} `;
+                    }
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#e67e22" stroke-width="1.5"/>`;
+
+                // 直線AB
+                svgGraph += `<line x1="${tx(s.xA)}" y1="${ty(s.yA)}" x2="${tx(s.xB)}" y2="${ty(s.yB)}" stroke="#9b59b6" stroke-width="1.5"/>`;
+
+                // 点A, B
+                svgGraph += `<circle cx="${tx(s.xA)}" cy="${ty(s.yA)}" r="3.5" fill="#e74c3c"/>`;
+                svgGraph += `<text x="${tx(s.xA) - 30}" y="${ty(s.yA) + 4}" class="svg-text svg-bold" fill="#e74c3c">A(${s.xA}, ${s.yA})</text>`;
+
+                svgGraph += `<circle cx="${tx(s.xB)}" cy="${ty(s.yB)}" r="3.5" fill="#3498db"/>`;
+                svgGraph += `<text x="${tx(s.xB) + 6}" y="${ty(s.yB) - 4}" class="svg-text svg-bold" fill="#3498db">B(${s.xB}, ${s.yB})</text>`;
+
+                svgGraph += `</svg>`;
+
+                // 式の文字列作成（a=1の時は y = x^2）
+                let eqStr = s.a === "1" ? "y = x^2" : `y = ${s.a}x^2`;
+
+                let problemText = `放物線 \\(${eqStr}\\) 上に2点 \\(A(${s.xA}, ${s.yA})\\)、\\(B(${s.xB}, ${s.yB})\\) がある。直線 \\(AB\\) と \\(y\\) 軸との交点を \\(C\\) とするとき、三角形 \\(OBC\\) を \\(y\\) 軸を軸に1回転させてできる立体の体積を求めなさい。<br>` + svgGraph;
+
+                let explanationText = `【解説】<br>` +
+                                      `1. <strong>直線ABの式と交点Cの座標</strong>：<br>` +
+                                      `・2点 \\(A(${s.xA}, ${s.yA})\\)、\\(B(${s.xB}, ${s.yB})\\) を通る直線の式を求めると、\\(y\\) 軸との交点 \\(C\\) の座標は \\((0, ${s.cY})\\) となります。<br>` +
+                                      `2. <strong>回転体の体積の計算</strong>：<br>` +
+                                      `・三角形 \\(OBC\\) を \\(y\\) 軸を中心に回転させると、回転軸上の線分 \\(OC = ${s.cY}\\) を高さとし、点 \\(B\\) の \\(x\\) 座標の絶対値 \\(${Math.abs(s.xB)}\\) を底面の半径とする円錐ができます。<br>` +
+                                      `・体積 \\(V\\) を求める計算式は以下のようになります：<br>` +
+                                      `\\[ V = ${s.calcSteps} \\]<br>` +
+                                      `・したがって、体積は <strong>\\(${s.volText}\\)</strong> となります。`;
+
+                return {
+                    problem: problemText,
+                    explanation: explanationText
+                };
+            }
+        },
+        "グラフ上の回転体(ナナメ)": {
+            level: "公立",
+            formula: "<strong>【グラフ上の回転体（ナナメの軸）】</strong><br>" +
+                     "・グラフ上のナナメの回転体は、回転の軸（直線 \\(AB\\)）と半径が垂直であることを利用しよう。<br>" +
+                     "・半径 \\(r\\) は、<strong>原点 \\(O\\) から直線 \\(AB\\) に下ろした垂線の長さ（線分 \\(OH\\)）</strong>となります。<br>" +
+                     "・回転体は、\\(H\\) を底面の中心、\\(OH\\) を半径とし、\\(A, B\\) を頂点とする<strong>2つの円錐を合わせた形</strong>になります。<br>" +
+                     `<svg viewBox="0 0 200 180" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; margin: 8px auto; width: 100%; max-width: 180px;">` +
+                     `  <!-- 回転体の立体イメージ（円錐の側面） -->` +
+                     `  <polygon points="60,80 68,36 180,20" fill="rgba(155, 89, 182, 0.1)" stroke="none"/>` +
+                     `  <polygon points="60,80 100,100 180,20" fill="rgba(46, 204, 113, 0.15)" stroke="none"/>` +
+                     `  <!-- 回転軌道（楕円） -->` +
+                     `  <ellipse cx="84" cy="68" rx="12" ry="34" fill="none" stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="2,2" transform="rotate(-26.5, 84, 68)"/>` +
+                     `  <!-- 回転による反対側の点 O' -->` +
+                     `  <circle cx="68" cy="36" r="2.5" fill="#aaa"/>` +
+                     `  <text x="56" y="32" font-size="8" fill="#aaa">O'</text>` +
+                     `  <line x1="84" y1="68" x2="68" y2="36" stroke="#aaa" stroke-width="1" stroke-dasharray="2,2"/>` +
+                     `  <!-- 直線AB（回転軸） -->` +
+                     `  <line x1="40" y1="90" x2="200" y2="10" stroke="#9b59b6" stroke-width="1.5"/>` +
+                     `  <!-- 三角形OABの辺 -->` +
+                     `  <line x1="60" y1="80" x2="100" y2="100" stroke="#2ecc71" stroke-width="1.2"/>` +
+                     `  <line x1="180" y1="20" x2="100" y2="100" stroke="#2ecc71" stroke-width="1.2"/>` +
+                     `  <!-- 垂直な半径OH -->` +
+                     `  <line x1="100" y1="100" x2="84" y2="68" stroke="#e74c3c" stroke-width="1.5"/>` +
+                     `  <circle cx="84" cy="68" r="3" fill="#e74c3c"/>` +
+                     `  <text x="90" y="65" font-size="8" fill="#e74c3c" font-weight="bold">H</text>` +
+                     `  <!-- 点O, A, B -->` +
+                     `  <circle cx="100" cy="100" r="3" fill="#333"/>` +
+                     `  <text x="105" y="112" font-size="9" fill="#000" font-weight="bold">O</text>` +
+                     `  <circle cx="60" cy="80" r="3" fill="#e74c3c"/>` +
+                     `  <text x="45" y="82" font-size="8" fill="#e74c3c" font-weight="bold">A</text>` +
+                     `  <circle cx="180" cy="20" r="3" fill="#3498db"/>` +
+                     `  <text x="160" y="15" font-size="8" fill="#3498db" font-weight="bold">B</text>` +
+                     `</svg>`,
+            generateRandom: function() {
+                const scenarios = [
+                    // --- 整数・基本のシナリオ ---
+                    {
+                        eqDisplay: "y = x^2",
+                        xA: -1, yA: 1, xB: 2, yB: 4, aNum: 1,
+                        lineEq: "y = x + 2", cY: 2, dx: 3, dy: 3,
+                        abLenTeX: "3\\sqrt{2}", areaTeX: "3", radiusTeX: "\\sqrt{2}", volTeX: "2\\sqrt{2}\\pi",
+                        abSlope: "1", perpSlope: "-1", ohEq: "y = -x", hCoord: "(-1, 1)"
+                    },
+                    {
+                        eqDisplay: "y = x^2",
+                        xA: -2, yA: 4, xB: 1, yB: 1, aNum: 1,
+                        lineEq: "y = -x + 2", cY: 2, dx: 3, dy: -3,
+                        abLenTeX: "3\\sqrt{2}", areaTeX: "3", radiusTeX: "\\sqrt{2}", volTeX: "2\\sqrt{2}\\pi",
+                        abSlope: "-1", perpSlope: "1", ohEq: "y = x", hCoord: "(1, 1)"
+                    },
+                    {
+                        eqDisplay: "y = x^2",
+                        xA: -2, yA: 4, xB: 3, yB: 9, aNum: 1,
+                        lineEq: "y = x + 6", cY: 6, dx: 5, dy: 5,
+                        abLenTeX: "5\\sqrt{2}", areaTeX: "15", radiusTeX: "3\\sqrt{2}", volTeX: "30\\sqrt{2}\\pi",
+                        abSlope: "1", perpSlope: "-1", ohEq: "y = -x", hCoord: "(-3, 3)"
+                    },
+                    {
+                        eqDisplay: "y = 2x^2",
+                        xA: -1, yA: 2, xB: 2, yB: 8, aNum: 2,
+                        lineEq: "y = 2x + 4", cY: 4, dx: 3, dy: 6,
+                        abLenTeX: "3\\sqrt{5}", areaTeX: "6", radiusTeX: "\\frac{4\\sqrt{5}}{5}", volTeX: "\\frac{16\\sqrt{5}}{5}\\pi",
+                        abSlope: "2", perpSlope: "-\\frac{1}{2}", ohEq: "y = -\\frac{1}{2}x", hCoord: "\\left(-\\frac{8}{5}, \\frac{4}{5}\\right)"
+                    },
+
+                    // --- 分数・小数のシナリオ（正） ---
+                    {
+                        eqDisplay: "y = \\frac{1}{2}x^2",
+                        xA: -2, yA: 2, xB: 4, yB: 8, aNum: 0.5,
+                        lineEq: "y = x + 4", cY: 4, dx: 6, dy: 6,
+                        abLenTeX: "6\\sqrt{2}", areaTeX: "12", radiusTeX: "2\\sqrt{2}", volTeX: "16\\sqrt{2}\\pi",
+                        abSlope: "1", perpSlope: "-1", ohEq: "y = -x", hCoord: "(-2, 2)"
+                    },
+                    {
+                        eqDisplay: "y = \\frac{1}{4}x^2",
+                        xA: -2, yA: 1, xB: 4, yB: 4, aNum: 0.25,
+                        lineEq: "y = \\frac{1}{2}x + 2", cY: 2, dx: 6, dy: 3,
+                        abLenTeX: "3\\sqrt{5}", areaTeX: "6", radiusTeX: "\\frac{4\\sqrt{5}}{5}", volTeX: "\\frac{16\\sqrt{5}}{5}\\pi",
+                        abSlope: "\\frac{1}{2}", perpSlope: "-2", ohEq: "y = -2x", hCoord: "\\left(-\\frac{8}{5}, \\frac{16}{5}\\right)"
+                    },
+                    {
+                        eqDisplay: "y = \\frac{1}{3}x^2",
+                        xA: -3, yA: 3, xB: 6, yB: 12, aNum: 1/3,
+                        lineEq: "y = x + 6", cY: 6, dx: 9, dy: 9,
+                        abLenTeX: "9\\sqrt{2}", areaTeX: "27", radiusTeX: "3\\sqrt{2}", volTeX: "54\\sqrt{2}\\pi",
+                        abSlope: "1", perpSlope: "-1", ohEq: "y = -x", hCoord: "(-3, 3)"
+                    },
+                    {
+                        eqDisplay: "y = \\frac{2}{3}x^2",
+                        xA: -3, yA: 6, xB: 3, yB: 6, aNum: 2/3,
+                        lineEq: "y = 6", cY: 6, dx: 6, dy: 0,
+                        abLenTeX: "6", areaTeX: "9", radiusTeX: "3", volTeX: "18\\pi",
+                        abSlope: "0", perpSlope: "\\text{undefined}", ohEq: "x = 0", hCoord: "(0, 6)"
+                    },
+                    {
+                        eqDisplay: "y = \\frac{3}{4}x^2",
+                        xA: -2, yA: 3, xB: 4, yB: 12, aNum: 0.75,
+                        lineEq: "y = \\frac{3}{2}x + 6", cY: 6, dx: 6, dy: 9,
+                        abLenTeX: "3\\sqrt{13}", areaTeX: "18", radiusTeX: "\\frac{12\\sqrt{13}}{13}", volTeX: "\\frac{144\\sqrt{13}}{39}\\pi",
+                        abSlope: "\\frac{3}{2}", perpSlope: "-\\frac{2}{3}", ohEq: "y = -\\frac{2}{3}x", hCoord: "\\left(-\\frac{36}{13}, \\frac{24}{13}\\right)"
+                    },
+
+                    // --- 負の数（上に凸：a < 0）のシナリオ（新しく −1/4, −1/3, −2/3, −3/4 を追加） ---
+                    {
+                        eqDisplay: "y = -x^2",
+                        xA: -2, yA: -4, xB: 1, yB: -1, aNum: -1,
+                        lineEq: "y = x - 2", cY: -2, dx: 3, dy: 3,
+                        abLenTeX: "3\\sqrt{2}", areaTeX: "3", radiusTeX: "\\sqrt{2}", volTeX: "2\\sqrt{2}\\pi",
+                        abSlope: "1", perpSlope: "-1", ohEq: "y = -x", hCoord: "(1, -1)"
+                    },
+                    {
+                        eqDisplay: "y = -\\frac{1}{2}x^2",
+                        xA: -4, yA: -8, xB: 2, yB: -2, aNum: -0.5,
+                        lineEq: "y = x - 4", cY: -4, dx: 6, dy: 6,
+                        abLenTeX: "6\\sqrt{2}", areaTeX: "12", radiusTeX: "2\\sqrt{2}", volTeX: "16\\sqrt{2}\\pi",
+                        abSlope: "1", perpSlope: "-1", ohEq: "y = -x", hCoord: "(2, -2)"
+                    },
+                    {
+                        eqDisplay: "y = -\\frac{1}{4}x^2",
+                        xA: -4, yA: -4, xB: 2, yB: -1, aNum: -0.25,
+                        lineEq: "y = \\frac{1}{2}x - 2", cY: -2, dx: 6, dy: 3,
+                        abLenTeX: "3\\sqrt{5}", areaTeX: "6", radiusTeX: "\\frac{4\\sqrt{5}}{5}", volTeX: "\\frac{16\\sqrt{5}}{5}\\pi",
+                        abSlope: "\\frac{1}{2}", perpSlope: "-2", ohEq: "y = -2x", hCoord: "\\left(\\frac{8}{5}, -\\frac{16}{5}\\right)"
+                    },
+                    {
+                        eqDisplay: "y = -\\frac{1}{3}x^2",
+                        xA: -3, yA: -3, xB: 6, yB: -12, aNum: -1/3,
+                        lineEq: "y = -x - 6", cY: -6, dx: 9, dy: -9,
+                        abLenTeX: "9\\sqrt{2}", areaTeX: "27", radiusTeX: "3\\sqrt{2}", volTeX: "54\\sqrt{2}\\pi",
+                        abSlope: "-1", perpSlope: "1", ohEq: "y = x", hCoord: "(3, -3)"
+                    },
+                    {
+                        eqDisplay: "y = -\\frac{2}{3}x^2",
+                        xA: -3, yA: -6, xB: 3, yB: -6, aNum: -2/3,
+                        lineEq: "y = -6", cY: -6, dx: 6, dy: 0,
+                        abLenTeX: "6", areaTeX: "9", radiusTeX: "3", volTeX: "18\\pi",
+                        abSlope: "0", perpSlope: "\\text{undefined}", ohEq: "x = 0", hCoord: "(0, -6)"
+                    },
+                    {
+                        eqDisplay: "y = -\\frac{3}{4}x^2",
+                        xA: -4, yA: -12, xB: 2, yB: -3, aNum: -0.75,
+                        lineEq: "y = -\\frac{3}{2}x - 6", cY: -6, dx: 6, dy: 9,
+                        abLenTeX: "3\\sqrt{13}", areaTeX: "18", radiusTeX: "\\frac{12\\sqrt{13}}{13}", volTeX: "\\frac{144\\sqrt{13}}{39}\\pi",
+                        abSlope: "-\\frac{3}{2}", perpSlope: "\\frac{2}{3}", ohEq: "y = \\frac{2}{3}x", hCoord: "\\left(\\frac{36}{13}, -\\frac{24}{13}\\right)"
+                    }
+                ];
+                const s = scenarios[Math.floor(Math.random() * scenarios.length)];
+
+                const svgW = 320, svgH = 320;
+                const ox = 160, oy = 160;
+                const scale = 20;
+
+                const tx = (x) => ox + x * scale;
+                const ty = (y) => oy - y * scale;
+
+                let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 320px;">` +
+                               `<style>` +
+                               `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                               `  .svg-bold { font-weight: bold; }` +
+                               `</style>`;
+                
+                // 座標軸
+                svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+                svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" font-size="10" fill="#000">x</text>`;
+                svgGraph += `<text x="${ox + 6}" y="25" font-size="10" fill="#000">y</text>`;
+                svgGraph += `<text x="${ox - 18}" y="${oy + 15}" font-size="9" fill="#000">O(0,0)</text>`;
+
+                // 放物線
+                let pathD = "";
+                let xMin = -7, xMax = 7;
+                for (let px = xMin; px <= xMax; px += 0.1) {
+                    let py = s.aNum * px * px;
+                    if (Math.abs(py) <= 7) {
+                        pathD += (pathD === "" ? "M " : "L ") + `${tx(px)},${ty(py)} `;
+                    }
+                }
+                svgGraph += `<path d="${pathD}" fill="none" stroke="#e67e22" stroke-width="1.6"/>`;
+
+                // 三角形OABの塗りつぶし
+                svgGraph += `<polygon points="${tx(0)},${ty(0)} ${tx(s.xA)},${ty(s.yA)} ${tx(s.xB)},${ty(s.yB)}" fill="rgba(46, 204, 113, 0.2)" stroke="#2ecc71" stroke-width="1.2"/>`;
+
+                // 点A, B
+                svgGraph += `<circle cx="${tx(s.xA)}" cy="${ty(s.yA)}" r="3.5" fill="#e74c3c"/>`;
+                svgGraph += `<text x="${tx(s.xA) - 28}" y="${ty(s.yA) + 4}" class="svg-text svg-bold" fill="#e74c3c">A(${s.xA}, ${s.yA})</text>`;
+
+                svgGraph += `<circle cx="${tx(s.xB)}" cy="${ty(s.yB)}" r="3.5" fill="#3498db"/>`;
+                svgGraph += `<text x="${tx(s.xB) + 6}" y="${ty(s.yB) - 6}" class="svg-text svg-bold" fill="#3498db">B(${s.xB}, ${s.yB})</text>`;
+
+                svgGraph += `</svg>`;
+
+                let problemText = `放物線 \\(${s.eqDisplay}\\) 上に2点 \\(A(${s.xA}, ${s.yA})\\)、\\(B(${s.xB}, ${s.yB})\\) がある。原点 \\(O\\) と点 \\(A\\)、\\(B\\) を結んでできる三角形 \\(OAB\\) について、次の問いに答えなさい。<br>` +
+                                  `(1) 直線 \\(AB\\) の式を求めなさい。<br>` +
+                                  `(2) 線分 \\(AB\\) の長さを求めなさい。<br>` +
+                                  `(3) 三角形 \\(OAB\\) の面積を求めなさい。<br>` +
+                                  `(4) 三角形 \\(OAB\\) を直線 \\(AB\\) を軸に1回転させてできる立体の体積を求めなさい。<br>` + svgGraph;
+
+                let explanationText = `【解説】<br>` +
+                                      `1. <strong>(1) 直線ABの式</strong>：<br>` +
+                                      `・2点 \\(A(${s.xA}, ${s.yA})\\)、\\(B(${s.xB}, ${s.yB})\\) を通る直線の式を求めると、<strong>\\(${s.lineEq}\\)</strong> となります。<br><br>` +
+                                      `2. <strong>(2) ABの長さ</strong>：<br>` +
+                                      `・\\(x\\) の増加量は \\(${s.dx}\\)、\\(y\\) の増加量は \\(${s.dy}\\) です。<br>` +
+                                      `・三平方の定理より、\\(AB = \\mathbf{${s.abLenTeX}}\\) となります。<br><br>` +
+                                      `3. <strong>(3) 三角形OABの面積</strong>：<br>` +
+                                      `・直線 \\(AB\\) の \\(y\\) 切片を利用して求めると、面積は <strong>\\(${s.areaTeX}\\)</strong> となります。<br><br>` +
+                                      `4. <strong>(4) 回転体の体積（半径 \\(r\\) の求め方）</strong>：<br>` +
+                                      `・回転の半径 \\(r\\) は、原点 \\(O\\) から直線 \\(AB\\) に下ろした垂線の長さ（線分 \\(OH\\)）となります。<br>` +
+                                      `  - <strong>【アプローチ1：面積からの逆算】</strong> 面積公式 \\(\\frac{1}{2} \\times AB \\times r = \\text{面積}\\) より、\\(r = ${s.radiusTeX}\\) と求められます。<br>` +
+                                      `  - <strong>【アプローチ2：相似・比の利用】</strong> 直角三角形の相似比を利用して \\(r\\) を求めます。<br>` +
+                                      `  - <strong>【アプローチ3：垂線Hの座標から求める方法】</strong><br>` +
+                                      `    - 原点 \\(O\\) から \\(AB\\) に下ろした垂線の足を \\(H\\) とします。<br>` +
+                                      `    - 直線 \\(AB\\) の傾きは <strong>\\(${s.abSlope}\\)</strong> なので、これと垂直な直線 \\(OH\\) の傾きは <strong>\\(${s.perpSlope}\\)</strong> になります。原点 \\(O\\) を通るため、直線 \\(OH\\) の式は <strong>\\(${s.ohEq}\\)</strong> となります。<br>` +
+                                      `    - 直線 \\(AB\\) の式と直線 \\(OH\\) の式の連立方程式を解くと、交点 \\(H\\) の座標は <strong>\\(${s.hCoord}\\)</strong> と求まります。<br>` +
+                                      `    - 求めた \\(H\\) の座標から三平方の定理（距離の公式）を利用して \\(OH = ${s.radiusTeX}\\) を求めます。<br>` +
+                                      `・求めた半径 \\(r = ${s.radiusTeX}\\) を用いて体積 \\(V\\) を計算すると、体積は <strong>\\(${s.volTeX}\\)</strong> となります。`;
+
+                return {
+                    problem: problemText,
+                    explanation: explanationText
+                };
+            }
+        },
+"軸をまたぐ回転体": {
+    level: "難関私立",
+    formula: "<strong>【軸をまたぐ回転体（y軸回転）】</strong><br>" +
+             "・軸をまたぐ図形の回転体は、<strong>片側（y軸の反対側）を対称移動して一方に寄せてから回転</strong>させましょう。<br>" +
+             "・見取り図を書くと図がごちゃごちゃして複雑になるため、見取り図は書かずに平面上で整理するのがおすすめです。<br>" +
+             "・体積は組み合わせで求めます。各領域の座標（交点・切片）を正確に求め、計算します。<br>" +
+             "・求める体積の式：\\(V = V_{\\triangle OBC} + V_{\\triangle OA'C} - V_{\\triangle OCD}\\)<br>" +
+             `<svg viewBox="0 0 240 220" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; margin: 8px auto; width: 100%; max-width: 220px;">` +
+             `  <!-- 座標軸 -->` +
+             `  <line x1="20" y1="180" x2="220" y2="180" stroke="#333" stroke-width="1.2" />` +
+             `  <line x1="100" y1="20" x2="100" y2="200" stroke="#333" stroke-width="1.2" />` +
+             `  <text x="210" y="195" font-size="9">x</text>` +
+             `  <text x="105" y="28" font-size="9">y</text>` +
+             `  <text x="88" y="193" font-size="8">O</text>` +
+             `  <!-- 三角形 OAB -->` +
+             `  <polygon points="60,140 100,180 180,20" fill="rgba(52, 152, 219, 0.15)" stroke="#3498db" stroke-width="1.5"/>` +
+             `  <!-- 三角形 A'CO を薄く赤く塗る -->` +
+             `  <polygon points="140,140 100,100 100,180" fill="rgba(231, 76, 60, 0.2)" stroke="#e74c3c" stroke-width="1" stroke-dasharray="2,2"/>` +
+             `  <!-- 三角形 COD を薄く緑色で塗る -->` +
+             `  <polygon points="100,100 100,180 126.7,126.7" fill="rgba(46, 204, 113, 0.25)" stroke="#2ecc71" stroke-width="1"/>` +
+             `  <!-- 点A, B, C(y軸上の交点), A', D -->` +
+             `  <circle cx="60" cy="140" r="3" fill="#e74c3c"/>` +
+             `  <text x="22" y="143" font-size="8" fill="#e74c3c" font-weight="bold">A(-2,2)</text>` +
+             `  <circle cx="180" cy="20" r="3" fill="#3498db"/>` +
+             `  <text x="185" y="22" font-size="8" fill="#3498db" font-weight="bold">B(4,8)</text>` +
+             `  <circle cx="100" cy="100" r="3" fill="#2ecc71"/>` +
+             `  <text x="82" y="100" font-size="8" fill="#2ecc71" font-weight="bold">C(0,4)</text>` +
+             `  <circle cx="140" cy="140" r="2.5" fill="#e74c3c"/>` +
+             `  <text x="145" y="142" font-size="8" fill="#e74c3c">A'</text>` +
+             `  <circle cx="126.7" cy="126.7" r="2.5" fill="#27ae60"/>` +
+             `  <text x="132" y="125" font-size="8" fill="#27ae60" font-weight="bold">D(4/3, 8/3)</text>` +
+             `</svg>`,
+    generateRandom: function() {
+        const scenarios = [
+            {
+                xA: -2, yA: 2, xB: 4, yB: 8,
+                lineEq: "y = x + 4", cY: 4,
+                vol1TeX: "\\frac{128}{3}\\pi",
+                vol2TeX: "\\frac{16}{3}\\pi",
+                vol3TeX: "\\frac{64}{27}\\pi",
+                volSubCalcTeX: "\\frac{128}{3}\\pi + \\frac{16}{3}\\pi - \\frac{64}{27}\\pi",
+                volTeX: "\\frac{1232}{27}\\pi",
+                bigConeR: 4, bigConeH: 8,
+                smallConeR: 2, smallConeH: 4,
+                dCoordTeX: "\\left(\\frac{4}{3}, \\frac{8}{3}\\right)",
+                cutoffCalc: "\\frac{1}{3} \\pi \\times \\left(\\frac{4}{3}\\right)^2 \\times 4 = \\frac{64}{27}\\pi"
+            },
+            {
+                xA: -1, yA: 1, xB: 2, yB: 4,
+                lineEq: "y = x + 2", cY: 2,
+                vol1TeX: "\\frac{16}{3}\\pi",
+                vol2TeX: "\\frac{2}{3}\\pi",
+                vol3TeX: "\\frac{8}{27}\\pi",
+                volSubCalcTeX: "\\frac{16}{3}\\pi + \\frac{2}{3}\\pi - \\frac{8}{27}\\pi",
+                volTeX: "\\frac{154}{27}\\pi",
+                bigConeR: 2, bigConeH: 4,
+                smallConeR: 1, smallConeH: 2,
+                dCoordTeX: "\\left(\\frac{2}{3}, \\frac{4}{3}\\right)",
+                cutoffCalc: "\\frac{1}{3} \\pi \\times \\left(\\frac{2}{3}\\right)^2 \\times 2 = \\frac{8}{27}\\pi"
+            },
+            {
+                xA: -4, yA: 8, xB: 2, yB: 2,
+                lineEq: "y = -x + 4", cY: 4,
+                vol1TeX: "\\frac{128}{3}\\pi",
+                vol2TeX: "\\frac{16}{3}\\pi",
+                vol3TeX: "\\frac{64}{27}\\pi",
+                volSubCalcTeX: "\\frac{128}{3}\\pi + \\frac{16}{3}\\pi - \\frac{64}{27}\\pi",
+                volTeX: "\\frac{1232}{27}\\pi",
+                bigConeR: 4, bigConeH: 8,
+                smallConeR: 2, smallConeH: 4,
+                dCoordTeX: "\\left(\\frac{4}{3}, \\frac{8}{3}\\right)",
+                cutoffCalc: "\\frac{1}{3} \\pi \\times \\left(\\frac{4}{3}\\right)^2 \\times 4 = \\frac{64}{27}\\pi"
+            },
+            {
+                xA: -3, yA: 3, xB: 6, yB: 12,
+                lineEq: "y = x + 6", cY: 6,
+                vol1TeX: "144\\pi",
+                vol2TeX: "18\\pi",
+                vol3TeX: "8\\pi",
+                volSubCalcTeX: "144\\pi + 18\\pi - 8\\pi",
+                volTeX: "154\\pi",
+                bigConeR: 6, bigConeH: 12,
+                smallConeR: 3, smallConeH: 6,
+                dCoordTeX: "(2, 4)",
+                cutoffCalc: "\\frac{1}{3} \\pi \\times 2^2 \\times 6 = 8\\pi"
+            },
+            {
+                xA: -2, yA: 1, xB: 4, yB: 4,
+                lineEq: "y = \\frac{1}{2}x + 2", cY: 2,
+                vol1TeX: "\\frac{64}{3}\\pi",
+                vol2TeX: "\\frac{8}{3}\\pi",
+                vol3TeX: "\\frac{32}{27}\\pi",
+                volSubCalcTeX: "\\frac{64}{3}\\pi + \\frac{8}{3}\\pi - \\frac{32}{27}\\pi",
+                volTeX: "\\frac{616}{27}\\pi",
+                bigConeR: 4, bigConeH: 4,
+                smallConeR: 2, smallConeH: 2,
+                dCoordTeX: "\\left(\\frac{4}{3}, \\frac{4}{3}\\right)",
+                cutoffCalc: "\\frac{1}{3} \\pi \\times \\left(\\frac{4}{3}\\right)^2 \\times 2 = \\frac{32}{27}\\pi"
+            }
+        ];
+        const s = scenarios[Math.floor(Math.random() * scenarios.length)];
+
+        const svgW = 340, svgH = 340;
+        const ox = 170, oy = 260;
+        const scale = 22;
+
+        const tx = (x) => ox + x * scale;
+        const ty = (y) => oy - y * scale;
+
+        let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 340px;">` +
+                       `<style>` +
+                       `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                       `  .svg-bold { font-weight: bold; }` +
+                       `</style>`;
+        
+        // 座標軸
+        svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+        svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+        svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" font-size="10" fill="#000">x</text>`;
+        svgGraph += `<text x="${ox + 6}" y="25" font-size="10" fill="#000">y</text>`;
+        svgGraph += `<text x="${ox - 18}" y="${oy + 15}" font-size="9" fill="#000">O(0,0)</text>`;
+
+        // 三角形OAB
+        svgGraph += `<polygon points="${tx(0)},${ty(0)} ${tx(s.xA)},${ty(s.yA)} ${tx(s.xB)},${ty(s.yB)}" fill="rgba(52, 152, 219, 0.2)" stroke="#3498db" stroke-width="1.2"/>`;
+
+        // 点A, B
+        svgGraph += `<circle cx="${tx(s.xA)}" cy="${ty(s.yA)}" r="3.5" fill="#e74c3c"/>`;
+        svgGraph += `<text x="${tx(s.xA) - 30}" y="${ty(s.yA) + 4}" class="svg-text svg-bold" fill="#e74c3c">A(${s.xA}, ${s.yA})</text>`;
+
+        svgGraph += `<circle cx="${tx(s.xB)}" cy="${ty(s.yB)}" r="3.5" fill="#3498db"/>`;
+        svgGraph += `<text x="${tx(s.xB) + 8}" y="${ty(s.yB) - 6}" class="svg-text svg-bold" fill="#3498db">B(${s.xB}, ${s.yB})</text>`;
+
+        // y切片 C (座標値なし、点名Cのみ)
+        svgGraph += `<circle cx="${tx(0)}" cy="${ty(s.cY)}" r="3" fill="#2ecc71"/>`;
+        svgGraph += `<text x="${tx(0) + 6}" y="${ty(s.cY) + 4}" class="svg-text svg-bold" fill="#2ecc71">C</text>`;
+
+        svgGraph += `</svg>`;
+
+        let problemText = `直線と座標軸で囲まれた図形について考える。2点 \\(A(${s.xA}, ${s.yA})\\), \\(B(${s.xB}, ${s.yB})\\) を通る直線と \\(y\\) 軸との交点を \\(C\\) とする。三角形 \\(OAB\\) を \\(y\\) 軸を軸として1回転させてできる立体の体積を求めなさい。<br>` + svgGraph;
+
+        let explanationText = `【解説】<br>` +
+                              `1. <strong>y軸交点Cの導出</strong>：<br>` +
+                              `・直線 \\(AB\\) の式を求めると \\(${s.lineEq}\\) となり、\\(y\\) 軸との交点 \\(C\\) の座標は \\(C(0, ${s.cY})\\) （高さ \\(OC = ${s.cY}\\)）と求められます。<br><br>` +
+                              `2. <strong>軸をまたぐ図形の回転手法と点Dの導出</strong>：<br>` +
+                              `・\\(y\\) 軸の左側にある \\(\\triangle OAC\\) を \\(y\\) 軸に関して線対称に折り返し、\\(y\\) 軸の右側に寄せます（折り返した点を \\(A'(${Math.abs(s.xA)}, ${s.yA})\\) とします）。<br>` +
+                              `・直線 \\(A'B\\) と直線 \\(OC\\)（\\(y\\) 軸）の交点を \\(D\\) とすると、連立方程式を解いて点 \\(D\\) の座標は \\(${s.dCoordTeX}\\) と求められます。<br>` +
+                              `・これにより、求める体積は<strong>「\\(\\triangle OBC\\) の回転体」と「\\(\\triangle OA'C\\) の回転体の和」から「重なっている部分（\\(\\triangle OCD\\)）の回転体を引いたもの」</strong>になります。<br>` +
+                              `・式で表すと、\\(V = V_{\\triangle OBC} + V_{\\triangle OA'C} - V_{\\triangle OCD}\\) となります。<br><br>` +
+                              `3. <strong>それぞれの回転体の体積の計算</strong>：<br>` +
+                              `・\\(\\triangle OBC\\) の回転体：<br>` +
+                              `  \\(V_{\\triangle OBC} = \\frac{1}{3} \\pi \\times ${s.bigConeR}^2 \\times ${s.bigConeH} = ${s.vol1TeX}\\)<br>` +
+                              `・\\(\\triangle OA'C\\) の回転体：<br>` +
+                              `  \\(V_{\\triangle OA'C} = \\frac{1}{3} \\pi \\times ${s.smallConeR}^2 \\times ${s.smallConeH} = ${s.vol2TeX}\\)<br>` +
+                              `・\\(\\triangle OCD\\) の回転体（重なり部分）：<br>` +
+                              `  半径を点 \\(D\\) の \\(x\\) 座標、高さを \\(OC\\)（\\(${s.cY}\\)）として、<br>` +
+                              `  \\(V_{\\triangle OCD} = ${s.cutoffCalc}\\)<br><br>` +
+                              `4. <strong>全体の体積の計算</strong>：<br>` +
+                              `・\\(V = V_{\\triangle OBC} + V_{\\triangle OA'C} - V_{\\triangle OCD}\\)<br>` +
+                              `  \\(V = ${s.volSubCalcTeX} = \\mathbf{${s.volTeX}}\\)<br><br>` +
+                              `※ 見取り図を描くと直線が複雑に交差して混乱しやすいため、このように「y軸の一方に図形をまとめて和・差で求める」テクニックを押さえておきましょう！`;
+
+        return {
+            problem: problemText,
+            explanation: explanationText
+        };
+    }
+},
+"線分の点を中心に平面回転": {
+    category: "関数",
+    level: "難関私立",
+    formula: "<strong>【線分の点を中心に平面回転】</strong><br>" +
+             "・原点 \\(O\\) を中心とし、線分 \\(AB\\) を回転させるとき、通過する領域は<strong>中心から「最短距離」と「最長距離」をそれぞれ半径とする同心円で挟まれたドーナツ型</strong>になります。<br>" +
+             "・<strong>最短距離 \\(OH\\)</strong>：原点 \\(O\\) から線分（または直線）に下ろした垂線の長さ。<br>" +
+             "・<strong>最長距離</strong>：原点 \\(O\\) から最も遠い端点までの距離。<br>" +
+             "・<strong>通過面積</strong>：\\(S = (\\text{最長距離の二乗} - \\text{最短距離の二乗}) \\times \\pi\\)<br>" +
+             `<svg viewBox="0 0 240 240" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; margin: 8px auto; width: 100%; max-width: 240px;">` +
+             `  <!-- 座標軸 -->` +
+             `  <line x1="20" y1="120" x2="220" y2="120" stroke="#333" stroke-width="1.2" />` +
+             `  <line x1="120" y1="20" x2="120" y2="220" stroke="#333" stroke-width="1.2" />` +
+             `  <text x="210" y="135" font-size="9">x</text>` +
+             `  <text x="125" y="28" font-size="9">y</text>` +
+             `  <text x="108" y="133" font-size="8">O</text>` +
+             `  <!-- ドーナツ型領域 -->` +
+             `  <path d="M 120 50 A 70 70 0 1 0 120 190 A 70 70 0 1 0 120 50 Z M 120 78 A 42 42 0 1 0 120 162 A 42 42 0 1 0 120 78 Z" fill="rgba(54, 162, 235, 0.25)" fill-rule="evenodd" />` +
+             `  <!-- 外側の円 (半径 OB) -->` +
+             `  <circle cx="120" cy="120" r="70" fill="none" stroke="#36a2eb" stroke-width="1.2" stroke-dasharray="3,3" />` +
+             `  <!-- 内側の円 (半径 OH) -->` +
+             `  <circle cx="120" cy="120" r="42" fill="none" stroke="#2ecc71" stroke-width="1.2" stroke-dasharray="3,3" />` +
+             `  <!-- 線分 AB -->` +
+             `  <line x1="106" y1="78" x2="176" y2="78" stroke="#333" stroke-width="2" />` +
+             `  <!-- 垂線 OH -->` +
+             `  <line x1="120" y1="120" x2="120" y2="78" stroke="#2ecc71" stroke-width="1.5" stroke-dasharray="2,2" />` +
+             `  <!-- 線分 OB -->` +
+             `  <line x1="120" y1="120" x2="176" y2="78" stroke="#36a2eb" stroke-width="1.5" stroke-dasharray="2,2" />` +
+             `  <!-- 垂直マーク -->` +
+             `  <path d="M 120 84 L 126 84 L 126 78" fill="none" stroke="#333" stroke-width="1" />` +
+             `  <!-- 各点プロット -->` +
+             `  <circle cx="106" cy="78" r="3" fill="#e74c3c" />` +
+             `  <text x="75" y="74" font-size="8" fill="#e74c3c" font-weight="bold">A(-1,3)</text>` +
+             `  <circle cx="176" cy="78" r="3" fill="#36a2eb" />` +
+             `  <text x="180" y="74" font-size="8" fill="#36a2eb" font-weight="bold">B(4,3)</text>` +
+             `  <circle cx="120" cy="78" r="3" fill="#2ecc71" />` +
+             `  <text x="123" y="72" font-size="8" fill="#2ecc71" font-weight="bold">H(0,3)</text>` +
+             `</svg>`,
+    generateRandom: function() {
+        // 平方根を最も簡単な形にするヘルパー関数
+        function simplifySqrt(n) {
+            if (n <= 0) return { tex: "0", coef: 0, inner: 0 };
+            let coef = 1, inner = n;
+            for (let i = 2; i * i <= inner; i++) {
+                while (inner % (i * i) === 0) {
+                    coef *= i;
+                    inner /= (i * i);
+                }
+            }
+            if (inner === 1) return { tex: `${coef}`, coef, inner: 1 };
+            if (coef === 1) return { tex: `\\sqrt{${inner}}`, coef: 1, inner };
+            return { tex: `${coef}\\sqrt{${inner}}`, coef, inner };
+        }
+
+        const isNegativeSlope = Math.random() < 0.5;
+        let a, b, xA, yA, xB, yB;
+
+        if (isNegativeSlope) {
+            const slopes = [1, 2, 3, 4];
+            a = slopes[Math.floor(Math.random() * slopes.length)];
+            const intercepts = [6, 8, 10, 12, 16, 20, 24];
+            b = intercepts[Math.floor(Math.random() * intercepts.length)];
+            xA = 0; yA = b; xB = b / a; yB = 0;
+        } else {
+            const slopes = [1, 2, 3, 4];
+            a = slopes[Math.floor(Math.random() * slopes.length)];
+            const negatives = [-6, -8, -10, -12, -16, -20];
+            b = negatives[Math.floor(Math.random() * negatives.length)];
+            xA = 0; yA = b; xB = -b / a; yB = 0;
+        }
+
+        const oa2 = yA * yA;
+        const ob2 = xB * xB;
+        
+        let maxR2, maxPointText;
+        if (oa2 >= ob2) {
+            maxR2 = oa2;
+            maxPointText = `A(0, ${yA})`;
+        } else {
+            maxR2 = ob2;
+            maxPointText = `B(${xB}, 0)`;
+        }
+
+        const abValSq = oa2 + ob2;
+        const abSimp = simplifySqrt(abValSq);
+
+        const prodOAOB = Math.abs(yA) * Math.abs(xB);
+        const numOh2 = oa2 * ob2;
+        const denOh2 = abValSq;
+
+        const gcd = (x, y) => (y === 0) ? x : gcd(y, x % y);
+
+        // OHの長さを計算（最も簡単な形に整形）
+        let ohLengthStr = "";
+        const numCoeff = prodOAOB;
+        const denCoeff = abSimp.coef * abSimp.inner;
+        const gOh = gcd(numCoeff, denCoeff);
+        const simpNumC = numCoeff / gOh;
+        const simpDenC = denCoeff / gOh;
+
+        if (abSimp.inner === 1) {
+            const gNorm = gcd(prodOAOB, abValSq);
+            ohLengthStr = (abValSq / gNorm === 1) ? `${prodOAOB / gNorm}` : `\\frac{${prodOAOB / gNorm}}{${abValSq / gNorm}}`;
+        } else {
+            let numPart = simpNumC === 1 ? "" : `${simpNumC}`;
+            let denPart = simpDenC === 1 ? "" : `${simpDenC}`;
+            if (denPart === "") {
+                ohLengthStr = `${numPart}\\sqrt{${abSimp.inner}}`.trim();
+                if (numPart === "") ohLengthStr = `\\sqrt{${abSimp.inner}}`;
+            } else {
+                ohLengthStr = `\\frac{${numPart}\\sqrt{${abSimp.inner}}}{${denPart}}`;
+            }
+        }
+
+        const gOh2 = gcd(numOh2, denOh2);
+        const simpOh2Num = numOh2 / gOh2;
+        const simpOh2Den = denOh2 / gOh2;
+        let oh2FracStr = simpOh2Den === 1 ? `${simpOh2Num}` : `\\frac{${simpOh2Num}}{${simpOh2Den}}`;
+
+        let lineEqStr = isNegativeSlope ? `y = ${a === 1 ? '-' : '-' + a}x + ${b}` : `y = ${a === 1 ? '' : a}x ${b}`;
+
+        // 面積計算
+        const topVal = maxR2 * denOh2 - numOh2;
+        const gArea = gcd(Math.abs(topVal), denOh2);
+        const simpTop = topVal / gArea;
+        const simpDen = denOh2 / gArea;
+        const areaTeX = simpDen === 1 ? `${simpTop}\\pi` : `\\frac{${simpTop}}{${simpDen}}\\pi`;
+
+        // 動的スケーリング計算（見切れ防止）
+        const minX = Math.min(0, xB) - 3;
+        const maxX = Math.max(0, xB) + 3;
+        const minY = Math.min(0, yA) - 3;
+        const maxY = Math.max(0, yA) + 3;
+
+        const svgW = 300, svgH = 300;
+        const padding = 45;
+        const drawW = svgW - padding * 2;
+        const drawH = svgH - padding * 2;
+
+        const scaleX = drawW / (maxX - minX);
+        const scaleY = drawH / (maxY - minY);
+        const scale = Math.min(scaleX, scaleY);
+
+        const ox = padding - minX * scale;
+        const oy = svgH - padding + minY * scale;
+
+        const tx = (x) => ox + x * scale;
+        const ty = (y) => oy - y * scale;
+
+        let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 300px;">` +
+                       `<style>` +
+                       `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                       `  .svg-bold { font-weight: bold; }` +
+                       `</style>`;
+        
+        // 座標軸
+        svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+        svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+        svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" class="svg-text">x</text>`;
+        svgGraph += `<text x="${ox + 6}" y="25" class="svg-text">y</text>`;
+        svgGraph += `<text x="${ox - 15}" y="${oy + 14}" class="svg-text">O</text>`;
+
+        // 直線 AB
+        svgGraph += `<line x1="${tx(xA)}" y1="${ty(yA)}" x2="${tx(xB)}" y2="${ty(yB)}" stroke="#3498db" stroke-width="2" />`;
+
+        // 点A, B
+        svgGraph += `<circle cx="${tx(xA)}" cy="${ty(yA)}" r="3.5" fill="#e74c3c"/>`;
+        svgGraph += `<text x="${tx(xA) + 6}" y="${ty(yA) + 4}" class="svg-text svg-bold" fill="#e74c3c">A(0, ${yA})</text>`;
+
+        svgGraph += `<circle cx="${tx(xB)}" cy="${ty(yB)}" r="3.5" fill="#36a2eb"/>`;
+        svgGraph += `<text x="${tx(xB) - 15}" y="${ty(yB) + 15}" class="svg-text svg-bold" fill="#36a2eb">B(${xB}, 0)</text>`;
+
+        svgGraph += `</svg>`;
+
+        let problemText = `直線 \\(${lineEqStr}\\) が \\(y\\) 軸、\\(x\\) 軸と交わる点をそれぞれ \\(A\\)、\\(B\\) とする。線分 \\(AB\\) を原点 \\(O\\) を中心として平面上で回転させたときに、線分 \\(AB\\) が通過してできる部分の面積を求めなさい。<br>` + svgGraph;
+
+        let explanationText = `【解説】<br>` +
+                              `1. <strong>交点A, Bの座標</strong>：<br>` +
+                              `・\\(y\\) 軸との交点：\\(x = 0\\) を代入して \\(A(0, ${yA})\\) （\\(OA = ${Math.abs(yA)}\\)）<br>` +
+                              `・\\(x\\) 軸との交点：\\(y = 0\\) を代入して \\(B(${xB}, 0)\\) （\\(OB = ${Math.abs(xB)}\\)）<br><br>` +
+                              `2. <strong>回転体の構造（ドーナツ型）の把握</strong>：<br>` +
+                              `・線分 \\(AB\\) を原点 \\(O\\) のまわりに1回転させると、原点からの<strong>「最長距離」を半径とする円</strong>の内側に、<strong>「最短距離」を半径とする円</strong>の穴があいた**ドーナツ型の図形**（円環）が形成されます。<br><br>` +
+                              `3. <strong>最長距離（外半径）の計算</strong>：<br>` +
+                              `・原点 \\(O(0,0)\\) から最も遠い線分 \\(AB\\) 上の点は端点 \\(${maxPointText}\\) です。<br>` +
+                              `・外半径の2乗：\\(R^2 = ${maxR2}\\)<br><br>` +
+                              `4. <strong>相似を用いた最短距離（内半径 \\(OH\\)）の求め方</strong>：<br>` +
+                              `・直角三角形 \\(OAB\\) において、三平方の定理より斜辺 \\(AB = \\sqrt{OA^2 + OB^2} = \\sqrt{${oa2} + ${ob2}} = \\mathbf{${abSimp.tex}}\\) です。<br>` +
+                              `・原点 \\(O\\) から直線 \\(AB\\) に下ろした垂線の足を \\(H\\) とすると、直角三角形の相似（または面積 \\(\\frac{1}{2} \\times OA \\times OB = \\frac{1}{2} \\times AB \\times OH\\) ）より、<br>` +
+                              `  \\(OH = \\frac{OA \\times OB}{AB} = \\frac{${Math.abs(yA)} \\times ${Math.abs(xB)}}{${abSimp.tex}}\\) が成り立ちます。<br>` +
+                              `・したがって、\\(OH = \\mathbf{${ohLengthStr}}\\) と求められます。<br>` +
+                              `・内半径の2乗：\\(r^2 = OH^2 = ${oh2FracStr}\\)<br><br>` +
+                              `5. <strong>通過面積の計算</strong>：<br>` +
+                              `・通過面積 \\(S = (R^2 - r^2) \\times \\pi\\)<br>` +
+                              `・\\(S = \\left(${maxR2} - ${oh2FracStr}\\right) \\pi = \\mathbf{${areaTeX}}\\<br><br>` +
+                              `※ ポイント：直線を回転させた領域の面積は「最も遠い端点までの円の面積」から「原点からの垂線の長さ \\(OH\\) の円の面積」を引くことで求められます！`;
+
+        return {
+            problem: problemText,
+            explanation: explanationText
+        };
+    }
+},
+"直線の傾きと特別角": {
+    category: "関数",
+    level: "難関私立",
+    formula: "<strong>【直線の傾きと特別角】</strong><br>" +
+             "・\\(x\\) 軸と直線のつくる角度が<strong>特別角（30°、45°、60°）</strong>になる時、直線の傾き（変化の割合）は直角三角形の比から一瞬で求められます。<br>" +
+             "・<strong>30°のとき</strong>：比 \\(1 : 2 : \\sqrt{3}\\) より、傾きは \\(\\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}\\)<br>" +
+             "・<strong>45°のとき</strong>：比 \\(1 : 1 : \\sqrt{2}\\) より、傾きは \\(1\\)<br>" +
+             "・<strong>60°のとき</strong>：比 \\(1 : 2 : \\sqrt{3}\\) より、傾きは \\(\\sqrt{3}\\)<br>" +
+             "・逆に、直線の傾きから \\(x\\) 軸とのなす角（特別角）を逆算するテクニックも難関校では必須です。",
+    generateRandom: function() {
+        const scenarios = [
+            {
+                parabolaEq: "y = \\sqrt{3}x^2",
+                parabolaCoef: 1.732,
+                angleOA: 60,
+                slopeOA: "\\sqrt{3}",
+                slopeOANum: 1.732,
+                xBTeX: "-\\frac{4}{3}",
+                xBVal: -4/3,
+                aCoord: "(1, \\sqrt{3})",
+                bCoord: "\\left(-\\frac{4}{3}, \\frac{16\\sqrt{3}}{9}\\right)",
+                lineABEq: "y = -\\frac{\\sqrt{3}}{3}x + \\frac{4\\sqrt{3}}{9}",
+                angleOAB: "90°",
+                abLengthCalc: "\\sqrt{\\left(1 - \\left(-\\frac{4}{3}\\right)\\right)^2 + \\left(\\sqrt{3} - \\frac{16\\sqrt{3}}{9}\\right)^2} = \\sqrt{\\left(\\frac{7}{3}\\right)^2 + \\left(-\\frac{7\\sqrt{3}}{9}\\right)^2} = \\sqrt{\\frac{49}{9} + \\frac{147}{81}} = \\sqrt{\\frac{588}{81}} = \\frac{14\\sqrt{3}}{9}",
+                abLength: "\\frac{14\\sqrt{3}}{9}"
+            },
+            {
+                parabolaEq: "y = \\frac{\\sqrt{3}}{3}x^2",
+                parabolaCoef: 0.577,
+                angleOA: 30,
+                slopeOA: "\\frac{\\sqrt{3}}{3}",
+                slopeOANum: 0.577,
+                xBTeX: "-3",
+                xBVal: -3,
+                aCoord: "\\left(1, \\frac{\\sqrt{3}}{3}\\right)",
+                bCoord: "(-3, \\sqrt{3})",
+                lineABEq: "y = \\frac{\\sqrt{3}}{6}x + \\frac{\\sqrt{3}}{2}",
+                angleOAB: "90°",
+                abLengthCalc: "\\sqrt{\\left(1 - (-3)\\right)^2 + \\left(\\frac{\\sqrt{3}}{3} - \\sqrt{3}\\right)^2} = \\sqrt{4^2 + \\left(-\\frac{2\\sqrt{3}}{3}\\right)^2} = \\sqrt{16 + \\frac{12}{9}} = \\sqrt{\\frac{156}{9}} = \\frac{2\\sqrt{39}}{3}",
+                abLength: "\\frac{2\\sqrt{39}}{3}"
+            },
+            {
+                parabolaEq: "y = x^2",
+                parabolaCoef: 1,
+                angleOA: 45,
+                slopeOA: "1",
+                slopeOANum: 1,
+                xBTeX: "-2",
+                xBVal: -2,
+                aCoord: "(1, 1)",
+                bCoord: "(-2, 4)",
+                lineABEq: "y = -x + 2",
+                angleOAB: "90°",
+                abLengthCalc: "\\sqrt{\\left(1 - (-2)\\right)^2 + (1 - 4)^2} = \\sqrt{3^2 + (-3)^2} = \\sqrt{9 + 9} = 3\\sqrt{2}",
+                abLength: "3\\sqrt{2}"
+            }
+        ];
+
+        const s = scenarios[Math.floor(Math.random() * scenarios.length)];
+
+        // --- 動的スケーリング計算（グラフの見切れ防止） ---
+        const svgW = 300, svgH = 300;
+        const padding = 40;
+        const drawW = svgW - padding * 2;
+        const drawH = svgH - padding * 2;
+
+        const minX = Math.min(s.xBVal, -2) - 1;
+        const maxX = 2;
+        const minY = -1;
+        const maxY = Math.max(Math.abs(s.xBVal * s.xBVal * s.parabolaCoef), 5) + 2;
+
+        const scaleX = drawW / (maxX - minX);
+        const scaleY = drawH / (maxY - minY);
+        const scale = Math.min(scaleX, scaleY);
+
+        const ox = padding - minX * scale;
+        const oy = svgH - padding + minY * scale;
+
+        const tx = (x) => ox + x * scale;
+        const ty = (y) => oy - y * scale;
+
+        let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 300px;">` +
+                       `<style>` +
+                       `  .svg-text { font-family: sans-serif; font-size: 10px; fill: #000; }` +
+                       `  .svg-bold { font-weight: bold; }` +
+                       `</style>`;
+        
+        // 座標軸
+        svgGraph += `<line x1="20" y1="${oy}" x2="${svgW - 20}" y2="${oy}" stroke="#333" stroke-width="1.2" />`;
+        svgGraph += `<line x1="${ox}" y1="20" x2="${ox}" y2="${svgH - 20}" stroke="#333" stroke-width="1.2" />`;
+        svgGraph += `<text x="${svgW - 15}" y="${oy + 14}" class="svg-text">x</text>`;
+        svgGraph += `<text x="${ox + 6}" y="25" class="svg-text">y</text>`;
+        svgGraph += `<text x="${ox - 15}" y="${oy + 14}" class="svg-text">O</text>`;
+
+        // 放物線の描画
+        let parabolaPath = "";
+        const numPoints = 40;
+        for (let i = 0; i <= numPoints; i++) {
+            let px = minX + (maxX - minX) * (i / numPoints);
+            let py = s.parabolaCoef * px * px;
+            let sx = tx(px);
+            let sy = ty(py);
+            if (i === 0) parabolaPath += `M ${sx} ${sy} `;
+            else parabolaPath += `L ${sx} ${sy} `;
+        }
+        svgGraph += `<path d="${parabolaPath}" fill="none" stroke="#2ecc71" stroke-width="1.5" />`;
+
+        // 直線 OA (実線)
+        svgGraph += `<line x1="${tx(minX)}" y1="${ty(minX * s.slopeOANum)}" x2="${tx(maxX)}" y2="${ty(maxX * s.slopeOANum)}" stroke="#3498db" stroke-width="1.5" />`;
+
+        // 角度の表示（原点の右下）
+        svgGraph += `<text x="${ox + 12}" y="${oy + 14}" class="svg-text svg-bold" fill="#3498db">${s.angleOA}°</text>`;
+
+        // 直線 AB の追加
+        let xA = 1;
+        let yA = s.slopeOANum * xA;
+        let xB = s.xBVal;
+        let yB = s.parabolaCoef * xB * xB;
+        let slopeAB = (yB - yA) / (xB - xA);
+        let interceptAB = yA - slopeAB * xA;
+        let abLineY1 = slopeAB * minX + interceptAB;
+        let abLineY2 = slopeAB * maxX + interceptAB;
+        svgGraph += `<line x1="${tx(minX)}" y1="${ty(abLineY1)}" x2="${tx(maxX)}" y2="${ty(abLineY2)}" stroke="#e74c3c" stroke-width="1.5" />`;
+
+        // 点A, Bのプロット
+        svgGraph += `<circle cx="${tx(1)}" cy="${ty(yA)}" r="3.5" fill="#e74c3c"/>`;
+        svgGraph += `<text x="${tx(1) + 6}" y="${ty(yA) - 4}" class="svg-text svg-bold" fill="#e74c3c">A</text>`;
+
+        svgGraph += `<circle cx="${tx(s.xBVal)}" cy="${ty(yB)}" r="3.5" fill="#e74c3c"/>`;
+        svgGraph += `<text x="${tx(s.xBVal) - 15}" y="${ty(yB) + 15}" class="svg-text svg-bold" fill="#e74c3c">B</text>`;
+
+        svgGraph += `</svg>`;
+
+        let problemText = `放物線 \\(${s.parabolaEq}\\) は直線と2点 \\(A\\)、\\(B\\) で交わっている。\\(B\\) の \\(x\\) 座標は \\(${s.xBTeX}\\) であり、原点 \\(O\\) と \\(A\\) を結ぶ直線 \\(OA\\) と \\(x\\) 軸が作る角度は \\(${s.angleOA}°\\) であった。<br>` +
+                          `(1) 点 \\(A\\) の座標を求めなさい。<br>` +
+                          `(2) \\(\\angle OAB\\) の大きさを求めなさい。<br>` +
+                          `(3) 線分 \\(AB\\) の長さを求めなさい。<br>` + svgGraph;
+
+        let explanationText = `【解説】<br>` +
+                              `1. <strong>(1) 点Aの座標の求め方</strong>：<br>` +
+                              `・直線 \\(OA\\) は原点を通る直線であり、\\(x\\) 軸とのなす角が \\(${s.angleOA}°\\) なので、特別角の比より、その傾きは \\(${s.slopeOA}\\) です。<br>` +
+                              `・したがって、直線 \\(OA\\) の式は \\(y = ${s.slopeOA}x\\) と求められます。<br>` +
+                              `・これを放物線 \\(y = ${s.parabolaEq}\\) と連立させると、交点 \\(A\\) の \\(x\\) 座標（ \\(x > 0\\) ）は \\(\\mathbf{1}\\) と求まります。<br>` +
+                              `・\\(y\\) 座標に代入して、点 \\(A\\) の座標は \\(\\mathbf{${s.aCoord}}\\) となります。<br><br>` +
+                              `2. <strong>(2) \\(\\angle OAB\\) の大きさと点Bの \\(x\\) 座標</strong>：<br>` +
+                              `・点 \\(B\\) の \\(x\\) 座標は \\(${s.xBTeX}\\) であり、これは放物線と直線の交点の \\(x\\) 座標（方程式の解）を求めることで得られます。<br>` +
+                              `・放物線の式に \\(x = ${s.xBTeX}\\) を代入して、点 \\(B\\) の座標は \\(\\mathbf{${s.bCoord}}\\) と求められます。<br>` +
+                              `・直線 \\(OA\\) と直線 \\(AB\\) の傾きの関係（垂直条件 \\(a_1 \\times a_2 = -1\\) など）を確認すると、2直線は垂直に交わっていることが分かります。<br>` +
+                              `・したがって、\\(\\angle OAB\\) の大きさは \\(\\mathbf{${s.angleOAB}}\\) となります。<br><br>` +
+                              `3. <strong>(3) 線分ABの長さの求め方</strong>：<br>` +
+                              `・点 \\(A\\) と点 \\(B\\) の座標の差を用いて、三平方の定理より距離を計算します。<br>` +
+                              `・\\(AB = ${s.abLengthCalc}\\)<br>` +
+                              `・したがって、線分 \\(AB\\) の長さは \\(\\mathbf{${s.abLength}}\\) となります。<br><br>` +
+                              `※ ポイント：特別角（30°、45°、60°）から傾きを瞬時に導き出すテクニックと、直線の垂直関係を見抜く力をセットで押さえておきましょう！`;
+
+        return {
+            problem: problemText,
+            explanation: explanationText
+        };
+    }
+},
+"図形の最終手段": {
+    category: "関数",
+    level: "公立",
+    formula: "<strong>【図形の最終手段（座標・関数化テクニック）】</strong><br>" +
+             "・平面図形において、直角や基準となる点を<strong>原点 \\((0, 0)\\)</strong>としてとらえてグラフ化します。<br>" +
+             "・長さの情報からそれぞれの頂点の座標を正確に設定し、直線の式を求めて<strong>連立方程式で交点座標を算出</strong>したり、座標から<strong>三平方の定理で長さ</strong>を求めたりします。<br>" +
+             "・非常に強力でどんな図形問題でも確実に解ける万能な方法ですが、<strong>計算が複雑になりとんでもない数字や分数が出てくることがあるため、幾何的な解法が見つからないときの最終手段</strong>として取っておきましょう。",
+    generateRandom: function() {
+        // 共通のSVG描画ヘルパー
+        const buildSquareSvg = (s, ex, ey, fx, fy, gx, gy, extStart, blueStart, redStart, labelOffsets, svgH = 240) => {
+            const cx = 0, cy = 0;
+            const bx = -s, by = 0;
+            const ax = -s, ay = s;
+            const dx = 0, dy = s;
+
+            const allX = [cx, bx, ax, dx, ex, fx, gx];
+            const allY = [cy, by, ay, dy, ey, fy, gy];
+            const minX = Math.min(...allX), maxX = Math.max(...allX);
+            const minY = Math.min(...allY), maxY = Math.max(...allY);
+
+            const svgW = 320;
+            const scale = Math.min((svgW - 80) / (maxX - minX || 1), (svgH - 80) / (maxY - minY || 1));
+            const ox = svgW / 2 - ((minX + maxX) / 2) * scale;
+            const oy = svgH / 2 + ((minY + maxY) / 2) * scale;
+            const tx = (x) => ox + x * scale;
+            const ty = (y) => oy - y * scale;
+
+            let svgGraph = `<svg viewBox="0 0 ${svgW} ${svgH}" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; display: block; margin: 10px auto; width: 100%; max-width: 320px;">` +
+                           `<style>.svg-text { font-family: sans-serif; font-size: 10px; } .svg-bold { font-weight: bold; }</style>`;
+            svgGraph += `<polygon points="${tx(ax)},${ty(ay)} ${tx(bx)},${ty(by)} ${tx(cx)},${ty(cy)} ${tx(dx)},${ty(dy)}" fill="#eef2f7" stroke="#333" stroke-width="1.5" />`;
+            svgGraph += `<line x1="${tx(extStart.x)}" y1="${ty(extStart.y)}" x2="${tx(ex)}" y2="${ty(ey)}" stroke="#333" stroke-width="1.5" />`;
+            svgGraph += `<line x1="${tx(blueStart.x)}" y1="${ty(blueStart.y)}" x2="${tx(ex)}" y2="${ty(ey)}" stroke="#3498db" stroke-width="1.5" />`;
+            svgGraph += `<line x1="${tx(redStart.x)}" y1="${ty(redStart.y)}" x2="${tx(fx)}" y2="${ty(fy)}" stroke="#e74c3c" stroke-width="1.5" />`;
+            svgGraph += `<line x1="${tx(cx)}" y1="${ty(cy)}" x2="${tx(gx)}" y2="${ty(gy)}" stroke="#27ae60" stroke-width="2" />`;
+
+            const pts = [
+                { name: "C", x: cx, y: cy, dx: labelOffsets.C.dx, dy: labelOffsets.C.dy, color: "#333" },
+                { name: "B", x: bx, y: by, dx: -16, dy: 14, color: "#333" },
+                { name: "A", x: ax, y: ay, dx: -16, dy: -6, color: "#333" },
+                { name: "D", x: dx, y: dy, dx: 6, dy: -6, color: "#333" },
+                { name: "E", x: ex, y: ey, dx: labelOffsets.E.dx, dy: labelOffsets.E.dy, color: "#333" },
+                { name: "F", x: fx, y: fy, dx: labelOffsets.F.dx, dy: labelOffsets.F.dy, color: "#333" },
+                { name: "G", x: gx, y: gy, dx: labelOffsets.G.dx, dy: labelOffsets.G.dy, color: "#e74c3c" }
+            ];
+            pts.forEach(pt => {
+                svgGraph += `<circle cx="${tx(pt.x)}" cy="${ty(pt.y)}" r="3.5" fill="${pt.color}"/>`;
+                svgGraph += `<text x="${tx(pt.x) + pt.dx}" y="${ty(pt.y) + pt.dy}" class="svg-text svg-bold" fill="${pt.color}">${pt.name}</text>`;
+            });
+            svgGraph += `</svg>`;
+            return svgGraph;
+        };
+
+        // --- 4方向（右・上・左・下）の全シナリオプール ---
+        const scenarios = [
+            // 1. 右方向への延長
+            function() {
+                const s = 2, n = 3;
+                const ex = 4, ey = 0, fx = 1, fy = 0;
+                const gx = 2 / 5, gy = 6 / 5;
+                const gxText = "\\frac{2}{5}", gyText = "\\frac{6}{5}";
+                const lineAE = "y = -\\frac{1}{3}x + \\frac{4}{3}";
+                const lineDF = "y = -2x + 2";
+                const calcStep = "CG = \\sqrt{\\left(\\frac{2}{5}\\right)^2 + \\left(\\frac{6}{5}\\right)^2} = \\sqrt{\\frac{4}{25} + \\frac{36}{25}} = \\sqrt{\\frac{40}{25}} = \\frac{2\\sqrt{10}}{5}";
+
+                const svgGraph = buildSquareSvg(
+                    s, ex, ey, fx, fy, gx, gy,
+                    { x: -s, y: 0 }, { x: -s, y: s }, { x: 0, y: s },
+                    { C: { dx: 6, dy: 14 }, E: { dx: 6, dy: 14 }, F: { dx: -4, dy: 14 }, G: { dx: 6, dy: -4 } }
+                );
+
+                const problemText = `正方形 \\(ABCD\\) がある。（左上が \\(A\\)、左下が \\(B\\)、右下が \\(C\\)、右上が \\(D\\) で、1辺の長さは \\(${s}\\)）<br>` +
+                                    `\\(BC\\) の延長線上に \\(C\\) の方向（右側）へ \\(BE = ${n}BC\\) となる点 \\(E\\) をとる。<br>` +
+                                    `\\(BE\\) の中点を \\(F\\) とし、\\(AE\\) と \\(DF\\) の交点を \\(G\\) とするとき、線分 \\(CG\\) の長さを求めなさい。<br>` + svgGraph;
+
+                const explanationText = `【解説（図形の最終手段：座標・関数化）】<br>` +
+                                        `1. <strong>座標の設定</strong><br>` +
+                                        `・右下の頂点 \\(C\\) を原点 \\((0, 0)\\) とします。各頂点は \\(C(0,0)\\), \\(B(-${s},0)\\), \\(A(-${s},${s})\\), \\(D(0,${s})\\)。点 \\(E(${ex},0)\\)、\\(F(${fx},0)\\) となります。<br><br>` +
+                                        `2. <strong>直線の式と交点 G の算出</strong><br>` +
+                                        `・直線 \\(AE\\) の式：\\(${lineAE}\\)<br>` +
+                                        `・直線 \\(DF\\) の式：\\(${lineDF}\\)<br>` +
+                                        `・連立して解くと、交点 \\(G\\) の座標は \\(\\left(${gxText}, ${gyText}\\right)\\) となります。<br><br>` +
+                                        `3. <strong>三平方の定理で CG の長さを求める</strong><br>` +
+                                        `  \\(${calcStep}\\)`;
+
+                return { problem: problemText, explanation: explanationText };
+            },
+
+            // 2. 上方向への延長
+            function() {
+                const s = 2;
+                const ex = 0, ey = 6, fx = 0, fy = 4;
+                const gx = -1, gy = 3;
+                const gxText = "-1", gyText = "3";
+                const lineBE = "y = 3x + 6";
+                const lineAF = "y = x + 4";
+                const calcStep = "CG = \\sqrt{(-1)^2 + 3^2} = \\sqrt{10}";
+
+                const svgGraph = buildSquareSvg(
+                    s, ex, ey, fx, fy, gx, gy,
+                    { x: 0, y: s }, { x: -s, y: 0 }, { x: -s, y: s },
+                    { C: { dx: 6, dy: 14 }, E: { dx: 6, dy: 4 }, F: { dx: 6, dy: 4 }, G: { dx: -16, dy: 4 } }
+                );
+
+                const problemText = `正方形 \\(ABCD\\) がある。（左上が \\(A\\)、左下が \\(B\\)、右下が \\(C\\)、右上が \\(D\\) で、1辺の長さは \\(${s}\\)）<br>` +
+                                    `\\(CD\\) の延長線上に \\(D\\) の方向（上側）へ \\(DE = 2CD\\) となる点 \\(E\\) をとる。<br>` +
+                                    `\\(DE\\) の中点を \\(F\\) とし、\\(BE\\) と \\(AF\\) の交点を \\(G\\) とするとき、線分 \\(CG\\) の長さを求めなさい。<br>` + svgGraph;
+
+                const explanationText = `【解説（図形の最終手段：座標・関数化）】<br>` +
+                                        `1. <strong>座標の設定</strong><br>` +
+                                        `・右下の頂点 \\(C\\) を原点 \\((0, 0)\\) とします。各頂点は \\(C(0,0)\\), \\(B(-2,0)\\), \\(A(-2,2)\\), \\(D(0,2)\\)。点 \\(E(0,6)\\)、中点 \\(F(0,4)\\)。<br><br>` +
+                                        `2. <strong>直線の式と交点 G の算出</strong><br>` +
+                                        `・直線 \\(BE\\) の式：\\(${lineBE}\\)<br>` +
+                                        `・直線 \\(AF\\) の式：\\(${lineAF}\\)<br>` +
+                                        `・連立して解くと、交点 \\(G\\) の座標は \\((${gxText}, ${gyText})\\) となります。<br><br>` +
+                                        `3. <strong>三平方の定理で CG の長さを求める</strong><br>` +
+                                        `  \\(${calcStep}\\)`;
+
+                return { problem: problemText, explanation: explanationText };
+            },
+
+            // 3. 左方向への延長
+            function() {
+                const s = 2;
+                const ex = -6, ey = 0, fx = -4, fy = 0;
+                const gx = -3, gy = 1;
+                const gxText = "-3", gyText = "1";
+                const lineDE = "y = \\frac{1}{3}x + 2";
+                const lineAF = "y = x + 4";
+                const calcStep = "CG = \\sqrt{(-3)^2 + 1^2} = \\sqrt{10}";
+
+                const svgGraph = buildSquareSvg(
+                    s, ex, ey, fx, fy, gx, gy,
+                    { x: -s, y: 0 }, { x: 0, y: s }, { x: -s, y: s },
+                    { C: { dx: 6, dy: 14 }, E: { dx: -16, dy: 14 }, F: { dx: -4, dy: 14 }, G: { dx: 6, dy: -4 } }
+                );
+
+                const problemText = `正方形 \\(ABCD\\) がある。（左上が \\(A\\)、左下が \\(B\\)、右下が \\(C\\)、右上が \\(D\\) で、1辺の長さは \\(${s}\\)）<br>` +
+                                    `\\(BC\\) の延長線上に \\(B\\) の方向（左側）へ \\(BE = 2BC\\) となる点 \\(E\\) をとる。<br>` +
+                                    `\\(BE\\) の中点を \\(F\\) とし、\\(DE\\) と \\(AF\\) の交点を \\(G\\) とするとき、線分 \\(CG\\) の長さを求めなさい。<br>` + svgGraph;
+
+                const explanationText = `【解説（図形の最終手段：座標・関数化）】<br>` +
+                                        `1. <strong>座標の設定</strong><br>` +
+                                        `・右下の頂点 \\(C\\) を原点 \\((0, 0)\\) とします。各頂点は \\(C(0,0)\\), \\(B(-2,0)\\), \\(A(-2,2)\\), \\(D(0,2)\\)。点 \\(E(-6,0)\\)、中点 \\(F(-4,0)\\)。<br><br>` +
+                                        `2. <strong>直線の式と交点 G の算出</strong><br>` +
+                                        `・直線 \\(DE\\) の式：\\(${lineDE}\\)<br>` +
+                                        `・直線 \\(AF\\) の式：\\(${lineAF}\\)<br>` +
+                                        `・連立して解くと、交点 \\(G\\) の座標は \\((${gxText}, ${gyText})\\) となります。<br><br>` +
+                                        `3. <strong>三平方の定理で CG の長さを求める</strong><br>` +
+                                        `  \\(${calcStep}\\)`;
+
+                return { problem: problemText, explanation: explanationText };
+            },
+
+            // 4. 下方向への延長
+            function() {
+                const s = 2;
+                const ex = 0, ey = -4, fx = 0, fy = -2;
+                const gx = -1, gy = -1;
+                const gxText = "-1", gyText = "-1";
+                const lineAE = "y = -3x - 4";
+                const lineBF = "y = -x - 2";
+                const calcStep = "CG = \\sqrt{(-1)^2 + (-1)^2} = \\sqrt{2}";
+
+                const svgGraph = buildSquareSvg(
+                    s, ex, ey, fx, fy, gx, gy,
+                    { x: 0, y: 0 }, { x: -s, y: s }, { x: -s, y: 0 },
+                    { C: { dx: 6, dy: -6 }, E: { dx: 6, dy: 14 }, F: { dx: 6, dy: 14 }, G: { dx: 6, dy: -4 } },
+                    260
+                );
+
+                const problemText = `正方形 \\(ABCD\\) がある。（左上が \\(A\\)、左下が \\(B\\)、右下が \\(C\\)、右上が \\(D\\) で、1辺の長さは \\(${s}\\)）<br>` +
+                                    `\\(CD\\) の延長線上に \\(C\\) の方向（下側）へ \\(CE = 2CD\\) となる点 \\(E\\) をとる。<br>` +
+                                    `\\(CE\\) の中点を \\(F\\) とし、\\(AE\\) と \\(BF\\) の交点を \\(G\\) とするとき、線分 \\(CG\\) の長さを求めなさい。<br>` + svgGraph;
+
+                const explanationText = `【解説（図形の最終手段：座標・関数化）】<br>` +
+                                        `1. <strong>座標の設定</strong><br>` +
+                                        `・右下の頂点 \\(C\\) を原点 \\((0, 0)\\) とします。各頂点は \\(C(0,0)\\), \\(B(-2,0)\\), \\(A(-2,2)\\), \\(D(0,2)\\)。点 \\(E(0,-4)\\)、中点 \\(F(0,-2)\\)。<br><br>` +
+                                        `2. <strong>直線の式と交点 G の算出</strong><br>` +
+                                        `・直線 \\(AE\\) の式：\\(${lineAE}\\)<br>` +
+                                        `・直線 \\(BF\\) の式：\\(${lineBF}\\)<br>` +
+                                        `・連立して解くと、交点 \\(G\\) の座標は \\((${gxText}, ${gyText})\\) となります。<br><br>` +
+                                        `3. <strong>三平方の定理で CG の長さを求める</strong><br>` +
+                                        `  \\(${calcStep}\\)`;
+
+                return { problem: problemText, explanation: explanationText };
+            }
+        ];
+
+        // ランダムにいずれかの方向のシナリオを選択して実行
+        const selectedScenario = scenarios[Math.floor(Math.random() * scenarios.length)];
+        return selectedScenario();
+    }
+},
+};
