@@ -165,3 +165,50 @@ window.createFunctionGraphSVG = function(funcType, a, x1, x2, m, n) {
 
     return svg + `</svg>`;
 };
+
+/**
+ * 平面図形を 1° 単位で回転し、ラベル位置と viewBox を算出する共通ヘルパー
+ * @param {Object} options
+ * @param {number} [options.cx=125] - 回転中心X
+ * @param {number} [options.cy=78] - 回転中心Y
+ * @param {number} [options.deg] - 回転角度(0〜359)。未指定ならランダム
+ * @param {number} [options.pad=22] - viewBox の余白
+ */
+window.createFigureRotator = function(options = {}) {
+    const cx = options.cx ?? 125;
+    const cy = options.cy ?? 78;
+    const pad = options.pad ?? 22;
+    const deg = options.deg ?? Math.floor(Math.random() * 360);
+    const rad = (deg * Math.PI) / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+
+    const rotatePoint = (x, y) => {
+        const dx = x - cx;
+        const dy = y - cy;
+        return {
+            x: +(cx + dx * cos - dy * sin).toFixed(2),
+            y: +(cy + dx * sin + dy * cos).toFixed(2)
+        };
+    };
+
+    const rotatePoints = (pts) => pts.map(pt => (pt ? rotatePoint(pt.x, pt.y) : null));
+
+    const getViewBox = (pts, minW = 140, minH = 120) => {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const pt of pts) {
+            if (!pt) continue;
+            if (pt.x < minX) minX = pt.x;
+            if (pt.x > maxX) maxX = pt.x;
+            if (pt.y < minY) minY = pt.y;
+            if (pt.y > maxY) maxY = pt.y;
+        }
+        const x0 = Math.floor(minX - pad);
+        const y0 = Math.floor(minY - pad);
+        const w = Math.max(minW, Math.ceil(maxX - minX + pad * 2));
+        const h = Math.max(minH, Math.ceil(maxY - minY + pad * 2));
+        return `${x0} ${y0} ${w} ${h}`;
+    };
+
+    return { deg, rotatePoint, rotatePoints, getViewBox };
+};
