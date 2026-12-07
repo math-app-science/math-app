@@ -1,0 +1,2280 @@
+// Circle.js
+
+(function () {
+    window.MathProblems = window.MathProblems || {};
+
+    window.MathProblems["円"] = {
+        "円周角の定理": {
+            category: "円",
+            level: "公立",
+            formula: `
+                <div style="line-height: 1.65;">
+                    <strong>円周角の定理：</strong><br>
+                    ①1つの弧に対する円周角の大きさは、その弧に対する<strong>中心角の半分</strong>（中心角は円周角の <strong>2 倍</strong>）である。<br>
+                    ②同じ弧に対する円周角はすべて等しい。証明の時の使い方は例えば「弧ABに対する円周角は等しいので」<br>
+                    ③半円の弧（直径）に対する円周角は <strong>90°</strong> になる。中心角の1周分は360°、円周角の1周分はその半分の180°<br>
+                    どの場合でも最も重要なのは<strong>円周角や中心角を見つけたら対応する弧に矢印と円周角を書き込むこと！矢印を書き込むことで角度を弧の長さに置き換えることができる！</strong>
+                </div>
+                <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 8px;">
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                        <div style="font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">中心角 ＝ 2 × 円周角</div>
+                        <svg viewBox="0 0 240 175" width="240" height="175" style="width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto;">
+                            <circle cx="120" cy="78" r="50" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                            <path d="M 76.7,103 A 50,50 0 0,0 163.3,103" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+                            <path d="M 71.5,109.9 A 58,58 0 0,0 168.5,109.9" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+                            <polyline points="75.3,112.4 71.5,109.9 71.3,114.4" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="168.7,114.4 168.5,109.9 164.7,112.4" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="120" y="146" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+
+                            <line x1="120" y1="78" x2="76.7" y2="103" stroke="#2563eb" stroke-width="1.5"/>
+                            <line x1="120" y1="78" x2="163.3" y2="103" stroke="#2563eb" stroke-width="1.5"/>
+                            <line x1="120" y1="28" x2="76.7" y2="103" stroke="#0f766e" stroke-width="1.5"/>
+                            <line x1="120" y1="28" x2="163.3" y2="103" stroke="#0f766e" stroke-width="1.5"/>
+                            <circle cx="120" cy="78" r="2.3" fill="#2563eb"/>
+                            <text x="120" y="89" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">O</text>
+                            <text x="120" y="17" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f766e">P</text>
+                            <text x="66" y="106" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                            <text x="174" y="106" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                            <text x="120" y="49" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f766e">a°</text>
+                            <text x="120" y="103" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">2a°</text>
+                            <text x="120" y="164" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">弧ABに矢印と円周角 a° を書き込む</text>
+                        </svg>
+                    </div>
+
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                        <div style="font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">直径に対する円周角は 90°</div>
+                        <svg viewBox="0 0 240 175" width="240" height="175" style="width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto;">
+                            <circle cx="120" cy="78" r="50" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                            <path d="M 70,78 A 50,50 0 0,0 170,78" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                            <path d="M 62.6,86.1 A 58,58 0 0,0 177.4,86.1" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+                            <polyline points="66.1,88.9 62.6,86.1 61.6,90.5" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="178.4,90.5 177.4,86.1 173.9,88.9" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="120" y="146" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">90°</text>
+
+                            <line x1="70" y1="78" x2="170" y2="78" stroke="#2563eb" stroke-width="1.8"/>
+                            <line x1="70" y1="78" x2="98.87" y2="32.68" stroke="#0f172a" stroke-width="1.6"/>
+                            <line x1="170" y1="78" x2="98.87" y2="32.68" stroke="#0f172a" stroke-width="1.6"/>
+                            <polyline points="95.11,38.58 101.01,42.34 104.77,36.44" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-linejoin="round"/>
+                            <circle cx="120" cy="78" r="2.3" fill="#2563eb"/>
+                            <text x="120" y="89" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">O</text>
+                            <text x="58" y="75" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                            <text x="182" y="75" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                            <text x="95" y="21" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                            <text x="105" y="51" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">90°</text>
+                            <text x="120" y="164" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">AB が直径なら ∠ACB ＝ 90°</text>
+                        </svg>
+                    </div>
+                </div>
+            `,
+            selfCheck: [
+                "弧に矢印を書いた？",
+                "円周角や中心角を見つけたら、対応する弧に矢印と円周角を書き込めたか？見直しでは「どの弧に対する角か」を矢印でつないで確かめよう。",
+                "弧 AB に対する中心角と円周角を求めるとき、2 倍と 1/2 倍を逆にしていないか？見直しでは「中心角は円周角より大きい」ことを図で確認しよう。",
+                "直径に対する円周角（90°）や矢印の和・差を使ったあと、計算を間違えていないか？見直しでは弧の和・差が元の角と一致するか検算しよう。"
+            ],
+            generateRandom: function () {
+                const { rotatePoints, getViewBox } = window.createFigureRotator({ cx: 125, cy: 82, pad: 28 });
+
+                const ptOnCircle = (cx, cy, r, deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    return {
+                        x: +(cx + r * Math.cos(rad)).toFixed(2),
+                        y: +(cy + r * Math.sin(rad)).toFixed(2)
+                    };
+                };
+
+                const outward = (cx, cy, pt, dist) => {
+                    const vx = pt.x - cx;
+                    const vy = pt.y - cy;
+                    const len = Math.hypot(vx, vy) || 1;
+                    return {
+                        x: +(pt.x + (vx / len) * dist).toFixed(2),
+                        y: +(pt.y + (vy / len) * dist).toFixed(2)
+                    };
+                };
+
+                const getCircleBounds = (centerPt, r) => [
+                    { x: +(centerPt.x - r).toFixed(2), y: centerPt.y },
+                    { x: +(centerPt.x + r).toFixed(2), y: centerPt.y },
+                    { x: centerPt.x, y: +(centerPt.y - r).toFixed(2) },
+                    { x: centerPt.x, y: +(centerPt.y + r).toFixed(2) }
+                ];
+
+                const getArcSweepFlag = (pO, pA, pB, pP) => {
+                    const crossAB = (pA.x - pO.x) * (pB.y - pO.y) - (pA.y - pO.y) * (pB.x - pO.x);
+                    const crossAP = (pA.x - pO.x) * (pP.y - pO.y) - (pA.y - pO.y) * (pP.x - pO.x);
+                    const sameSign = (crossAB > 0 && crossAP > 0) || (crossAB < 0 && crossAP < 0);
+                    const cwIsAB = crossAB > 0;
+                    if (!sameSign) {
+                        return cwIsAB ? 1 : 0;
+                    }
+                    const dotAB = (pA.x - pO.x) * (pB.x - pO.x) + (pA.y - pO.y) * (pB.y - pO.y);
+                    const dotAP = (pA.x - pO.x) * (pP.x - pO.x) + (pA.y - pO.y) * (pP.y - pO.y);
+                    const angAB = Math.atan2(Math.abs(crossAB), dotAB);
+                    const angAP = Math.atan2(Math.abs(crossAP), dotAP);
+                    return angAP < angAB ? (cwIsAB ? 0 : 1) : (cwIsAB ? 1 : 0);
+                };
+
+                const buildOuterArcArrow = (pO, pA, pB, pP, r, labelText, color = "#dc2626", radialOffset = 7) => {
+                    const sweepFlag = getArcSweepFlag(pO, pA, pB, pP);
+                    const angA = Math.atan2(pA.y - pO.y, pA.x - pO.x);
+                    const angB = Math.atan2(pB.y - pO.y, pB.x - pO.x);
+                    const twoPi = Math.PI * 2;
+
+                    let delta = sweepFlag === 1
+                        ? ((angB - angA) % twoPi + twoPi) % twoPi
+                        : ((angA - angB) % twoPi + twoPi) % twoPi;
+                    if (delta === 0) delta = twoPi;
+
+                    const trim = Math.min(0.08, delta * 0.12);
+                    const startAng = sweepFlag === 1 ? angA + trim : angA - trim;
+                    const endAng = sweepFlag === 1 ? angB - trim : angB + trim;
+                    const midAng = sweepFlag === 1 ? angA + delta / 2 : angA - delta / 2;
+
+                    const rArrow = r + radialOffset;
+                    const rText = rArrow + 11.5;
+
+                    const sPt = {
+                        x: +(pO.x + rArrow * Math.cos(startAng)).toFixed(2),
+                        y: +(pO.y + rArrow * Math.sin(startAng)).toFixed(2)
+                    };
+                    const ePt = {
+                        x: +(pO.x + rArrow * Math.cos(endAng)).toFixed(2),
+                        y: +(pO.y + rArrow * Math.sin(endAng)).toFixed(2)
+                    };
+                    const tPt = {
+                        x: +(pO.x + rText * Math.cos(midAng)).toFixed(2),
+                        y: +(pO.y + rText * Math.sin(midAng)).toFixed(2)
+                    };
+
+                    const tanStart = sweepFlag === 1
+                        ? { x: -Math.sin(startAng), y: Math.cos(startAng) }
+                        : { x: Math.sin(startAng), y: -Math.cos(startAng) };
+                    const tanEnd = sweepFlag === 1
+                        ? { x: -Math.sin(endAng), y: Math.cos(endAng) }
+                        : { x: Math.sin(endAng), y: -Math.cos(endAng) };
+
+                    const wingLen = 4.2;
+                    const wingSpread = 0.52;
+
+                    const makeHead = (tipPt, backX, backY) => {
+                        const c = Math.cos(wingSpread);
+                        const s = Math.sin(wingSpread);
+                        const w1x = +(tipPt.x + (backX * c - backY * s) * wingLen).toFixed(2);
+                        const w1y = +(tipPt.y + (backX * s + backY * c) * wingLen).toFixed(2);
+                        const w2x = +(tipPt.x + (backX * c + backY * s) * wingLen).toFixed(2);
+                        const w2y = +(tipPt.y + (-backX * s + backY * c) * wingLen).toFixed(2);
+                        return `<path d="M ${w1x},${w1y} L ${tipPt.x},${tipPt.y} L ${w2x},${w2y}" fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+                    };
+
+                    const headStart = makeHead(sPt, tanStart.x, tanStart.y);
+                    const headEnd = makeHead(ePt, -tanEnd.x, -tanEnd.y);
+
+                    return {
+                        svg: `
+                            <path d="M ${sPt.x},${sPt.y} A ${rArrow},${rArrow} 0 0,${sweepFlag} ${ePt.x},${ePt.y}" fill="none" stroke="${color}" stroke-width="1.35"/>
+                            ${headStart}
+                            ${headEnd}
+                            <text x="${tPt.x}" y="${tPt.y}" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${color}">${labelText}</text>
+                        `,
+                        bounds: [sPt, ePt, tPt]
+                    };
+                };
+
+                const drawCentralAndInscribedSvg = (centralDeg, inscribedDeg, angleA, angleB, angleP, showCentralRays, highlightExplanation) => {
+                    const cx = 125;
+                    const cy = 82;
+                    const r = 46;
+
+                    const O = { x: cx, y: cy };
+                    const A = ptOnCircle(cx, cy, r, angleA);
+                    const B = ptOnCircle(cx, cy, r, angleB);
+                    const P = ptOnCircle(cx, cy, r, angleP);
+
+                    const [pO, pA, pB, pP, lO, lA, lB, lP] = rotatePoints([
+                        O, A, B, P,
+                        { x: cx, y: +(cy + 11).toFixed(2) },
+                        outward(cx, cy, A, 13),
+                        outward(cx, cy, B, 13),
+                        outward(cx, cy, P, 13)
+                    ]);
+
+                    const strokeMain = highlightExplanation ? "#0f766e" : "#0f172a";
+                    const strokeCenter = highlightExplanation ? "#2563eb" : "#0f172a";
+                    const arcColor = highlightExplanation ? "#dc2626" : "#0f172a";
+                    const sweepFlag = getArcSweepFlag(pO, pA, pB, pP);
+                    const arcAB = `M ${pA.x},${pA.y} A ${r},${r} 0 0,${sweepFlag} ${pB.x},${pB.y}`;
+
+                    const arrowInfo = highlightExplanation
+                        ? buildOuterArcArrow(pO, pA, pB, pP, r, `${inscribedDeg}°`)
+                        : { svg: "", bounds: [] };
+
+                    const boundsPts = [pO, pA, pB, pP, lO, lA, lB, lP, ...getCircleBounds(pO, r), ...arrowInfo.bounds];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                ${arrowInfo.svg}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                <path d="${arcAB}" fill="none" stroke="${arcColor}" stroke-width="${highlightExplanation ? "2.4" : "1.8"}"/>
+                                ${showCentralRays ? `
+                                    <line x1="${pO.x}" y1="${pO.y}" x2="${pA.x}" y2="${pA.y}" stroke="${strokeCenter}" stroke-width="1.5" stroke-dasharray="${highlightExplanation ? "none" : "3,2"}"/>
+                                    <line x1="${pO.x}" y1="${pO.y}" x2="${pB.x}" y2="${pB.y}" stroke="${strokeCenter}" stroke-width="1.5" stroke-dasharray="${highlightExplanation ? "none" : "3,2"}"/>
+                                ` : ""}
+                                <line x1="${pP.x}" y1="${pP.y}" x2="${pA.x}" y2="${pA.y}" stroke="${strokeMain}" stroke-width="1.6"/>
+                                <line x1="${pP.x}" y1="${pP.y}" x2="${pB.x}" y2="${pB.y}" stroke="${strokeMain}" stroke-width="1.6"/>
+                                <circle cx="${pO.x}" cy="${pO.y}" r="2.3" fill="${strokeCenter}"/>
+                                <text x="${lO.x}" y="${lO.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${strokeCenter}">O</text>
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lP.x}" y="${lP.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">P</text>
+                            </svg>
+                            ${highlightExplanation ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">弧 AB に対する中心角 ∠AOB（${centralDeg}°）と円周角 ∠APB（${inscribedDeg}°）</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                const drawDiameterTriangleSvg = (givenAngleDeg, highlightExplanation) => {
+                    const cx = 125;
+                    const cy = 82;
+                    const r = 46;
+
+                    const O = { x: cx, y: cy };
+                    const A = ptOnCircle(cx, cy, r, 180);
+                    const B = ptOnCircle(cx, cy, r, 0);
+                    const C = ptOnCircle(cx, cy, r, -115);
+
+                    const [pO, pA, pB, pC, lO, lA, lB, lC] = rotatePoints([
+                        O, A, B, C,
+                        { x: cx, y: +(cy + 11).toFixed(2) },
+                        outward(cx, cy, A, 13),
+                        outward(cx, cy, B, 13),
+                        outward(cx, cy, C, 13)
+                    ]);
+
+                    const lenCA = Math.hypot(pA.x - pC.x, pA.y - pC.y) || 1;
+                    const lenCB = Math.hypot(pB.x - pC.x, pB.y - pC.y) || 1;
+                    const uCAx = (pA.x - pC.x) / lenCA;
+                    const uCAy = (pA.y - pC.y) / lenCA;
+                    const uCBx = (pB.x - pC.x) / lenCB;
+                    const uCBy = (pB.y - pC.y) / lenCB;
+                    const mSize = 6.5;
+                    const rt1 = { x: +(pC.x + uCAx * mSize).toFixed(2), y: +(pC.y + uCAy * mSize).toFixed(2) };
+                    const rt2 = { x: +(pC.x + (uCAx + uCBx) * mSize).toFixed(2), y: +(pC.y + (uCAy + uCBy) * mSize).toFixed(2) };
+                    const rt3 = { x: +(pC.x + uCBx * mSize).toFixed(2), y: +(pC.y + uCBy * mSize).toFixed(2) };
+
+                    const sweepFlag = getArcSweepFlag(pO, pA, pB, pC);
+                    const arcAB = `M ${pA.x},${pA.y} A ${r},${r} 0 0,${sweepFlag} ${pB.x},${pB.y}`;
+                    const arrowInfo = highlightExplanation
+                        ? buildOuterArcArrow(pO, pA, pB, pC, r, "90°")
+                        : { svg: "", bounds: [] };
+
+                    const boundsPts = [pO, pA, pB, pC, lO, lA, lB, lC, ...getCircleBounds(pO, r), ...arrowInfo.bounds];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                ${arrowInfo.svg}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                ${highlightExplanation ? `<path d="${arcAB}" fill="none" stroke="#dc2626" stroke-width="2.2"/>` : ""}
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pB.x}" y2="${pB.y}" stroke="${highlightExplanation ? "#2563eb" : "#0f172a"}" stroke-width="1.8"/>
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pC.x}" y2="${pC.y}" stroke="#0f172a" stroke-width="1.6"/>
+                                <line x1="${pB.x}" y1="${pB.y}" x2="${pC.x}" y2="${pC.y}" stroke="#0f172a" stroke-width="1.6"/>
+                                ${highlightExplanation ? `<polyline points="${rt1.x},${rt1.y} ${rt2.x},${rt2.y} ${rt3.x},${rt3.y}" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linejoin="round"/>` : ""}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="2.2" fill="#0f172a"/>
+                                <text x="${lO.x}" y="${lO.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">O</text>
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                            </svg>
+                            ${highlightExplanation ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #2563eb;">AB は直径 → ∠ACB ＝ 90°（∠BAC ＝ ${givenAngleDeg}°）</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                const drawArcSumOrDiffSvg = (mode, deg1, deg2, askCentral, highlightExplanation) => {
+                    const cx = 125;
+                    const cy = 82;
+                    const r = 46;
+
+                    const O = { x: cx, y: cy };
+                    const P = ptOnCircle(cx, cy, r, -90);
+
+                    if (mode === "sum") {
+                        const A = ptOnCircle(cx, cy, r, 150);
+                        const B = ptOnCircle(cx, cy, r, 90);
+                        const C = ptOnCircle(cx, cy, r, 30);
+
+                        const [pO, pA, pB, pC, pP, lO, lA, lB, lC, lP] = rotatePoints([
+                            O, A, B, C, P,
+                            { x: cx, y: +(cy - 12).toFixed(2) },
+                            outward(cx, cy, A, 13),
+                            outward(cx, cy, B, 13),
+                            outward(cx, cy, C, 13),
+                            outward(cx, cy, P, 13)
+                        ]);
+
+                        const arrowAB = highlightExplanation
+                            ? buildOuterArcArrow(pO, pA, pB, pP, r, `${deg1}°`, "#dc2626", 7)
+                            : { svg: "", bounds: [] };
+                        const arrowBC = highlightExplanation
+                            ? buildOuterArcArrow(pO, pB, pC, pP, r, `${deg2}°`, "#2563eb", 7)
+                            : { svg: "", bounds: [] };
+
+                        const boundsPts = [
+                            pO, pA, pB, pC, pP, lO, lA, lB, lC, lP,
+                            ...getCircleBounds(pO, r),
+                            ...arrowAB.bounds, ...arrowBC.bounds
+                        ];
+
+                        return `
+                            <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                                <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                    <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                    <line x1="${pP.x}" y1="${pP.y}" x2="${pA.x}" y2="${pA.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                    <line x1="${pP.x}" y1="${pP.y}" x2="${pB.x}" y2="${pB.y}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+                                    <line x1="${pP.x}" y1="${pP.y}" x2="${pC.x}" y2="${pC.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                    ${askCentral ? `
+                                        <line x1="${pO.x}" y1="${pO.y}" x2="${pA.x}" y2="${pA.y}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2"/>
+                                        <line x1="${pO.x}" y1="${pO.y}" x2="${pC.x}" y2="${pC.y}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2"/>
+                                    ` : ""}
+                                    ${arrowAB.svg}
+                                    ${arrowBC.svg}
+                                    <circle cx="${pO.x}" cy="${pO.y}" r="2.2" fill="#0f172a"/>
+                                    <text x="${lO.x}" y="${lO.y}" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">O</text>
+                                    <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                    <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                    <text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                                    <text x="${lP.x}" y="${lP.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">P</text>
+                                </svg>
+                                ${highlightExplanation ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">既知の角の弧（弧AB：${deg1}°、弧BC：${deg2}°）を合わせて弧ACへ</div>` : ""}
+                            </div>
+                        `;
+                    }
+
+                    const A = ptOnCircle(cx, cy, r, 150);
+                    const B = ptOnCircle(cx, cy, r, 80);
+                    const C = ptOnCircle(cx, cy, r, 30);
+
+                    const [pO, pA, pB, pC, pP, lO, lA, lB, lC, lP] = rotatePoints([
+                        O, A, B, C, P,
+                        { x: cx, y: +(cy - 12).toFixed(2) },
+                        outward(cx, cy, A, 13),
+                        outward(cx, cy, B, 13),
+                        outward(cx, cy, C, 13),
+                        outward(cx, cy, P, 13)
+                    ]);
+
+                    const arrowAC = highlightExplanation
+                        ? buildOuterArcArrow(pO, pA, pC, pP, r, `${deg1}°`, "#2563eb", 16)
+                        : { svg: "", bounds: [] };
+                    const arrowBC = highlightExplanation
+                        ? buildOuterArcArrow(pO, pB, pC, pP, r, `${deg2}°`, "#dc2626", 7)
+                        : { svg: "", bounds: [] };
+
+                    const boundsPts = [
+                        pO, pA, pB, pC, pP, lO, lA, lB, lC, lP,
+                        ...getCircleBounds(pO, r),
+                        ...arrowAC.bounds, ...arrowBC.bounds
+                    ];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                <line x1="${pP.x}" y1="${pP.y}" x2="${pA.x}" y2="${pA.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="${pP.x}" y1="${pP.y}" x2="${pB.x}" y2="${pB.y}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+                                <line x1="${pP.x}" y1="${pP.y}" x2="${pC.x}" y2="${pC.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                ${askCentral ? `
+                                    <line x1="${pO.x}" y1="${pO.y}" x2="${pA.x}" y2="${pA.y}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2"/>
+                                    <line x1="${pO.x}" y1="${pO.y}" x2="${pB.x}" y2="${pB.y}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2"/>
+                                ` : ""}
+                                ${arrowAC.svg}
+                                ${arrowBC.svg}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="2.2" fill="#0f172a"/>
+                                <text x="${lO.x}" y="${lO.y}" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">O</text>
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                                <text x="${lP.x}" y="${lP.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">P</text>
+                            </svg>
+                            ${highlightExplanation ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">既知の角の弧（弧AC：${deg1}°、弧BC：${deg2}°）から弧BCを引く</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                // パターン5用：円周上に A、B、C、D、E がある問題（問題図はすべて黒の実線）
+                const drawFivePointABCDE = (spec, highlightExplanation) => {
+                    const cx = 125;
+                    const cy = 82;
+                    const r = 46;
+
+                    const O = { x: cx, y: cy };
+                    const B = ptOnCircle(cx, cy, r, 180);
+                    const A = ptOnCircle(cx, cy, r, 204);
+                    const E = ptOnCircle(cx, cy, r, 250);
+                    const D = ptOnCircle(cx, cy, r, 340);
+                    const C = ptOnCircle(cx, cy, r, 70);
+                    const refOppositeC = ptOnCircle(cx, cy, r, 210);
+
+                    const [pO, pA, pB, pC, pD, pE, pRef, lO, lA, lB, lC, lD, lE] = rotatePoints([
+                        O, A, B, C, D, E, refOppositeC,
+                        { x: cx, y: +(cy + 11).toFixed(2) },
+                        outward(cx, cy, A, 13),
+                        outward(cx, cy, B, 13),
+                        outward(cx, cy, C, 13),
+                        outward(cx, cy, D, 13),
+                        outward(cx, cy, E, 13)
+                    ]);
+
+                    const ptMap = { A: pA, B: pB, C: pC, D: pD, E: pE };
+                    const arrowsSvg = [];
+                    const arrowBounds = [];
+
+                    if (highlightExplanation && Array.isArray(spec.givenArrows)) {
+                        spec.givenArrows.forEach((ga) => {
+                            const info = buildOuterArcArrow(
+                                pO,
+                                ptMap[ga.from],
+                                ptMap[ga.to],
+                                ptMap[ga.opposite],
+                                r,
+                                `${ga.deg}°`,
+                                ga.color,
+                                ga.offset
+                            );
+                            arrowsSvg.push(info.svg);
+                            arrowBounds.push(...info.bounds);
+                        });
+                    }
+
+                    const boundsPts = [
+                        pO, pA, pB, pC, pD, pE, pRef, lO, lA, lB, lC, lD, lE,
+                        ...getCircleBounds(pO, r),
+                        ...arrowBounds
+                    ];
+
+                    const linesSvg = highlightExplanation
+                        ? `
+                            <line x1="${pB.x}" y1="${pB.y}" x2="${pA.x}" y2="${pA.y}" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+                            <line x1="${pB.x}" y1="${pB.y}" x2="${pE.x}" y2="${pE.y}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+                            <line x1="${pE.x}" y1="${pE.y}" x2="${pA.x}" y2="${pA.y}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+                            <line x1="${pC.x}" y1="${pC.y}" x2="${pE.x}" y2="${pE.y}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2"/>
+                            <line x1="${pC.x}" y1="${pC.y}" x2="${pD.x}" y2="${pD.y}" stroke="#0f172a" stroke-width="1.6"/>
+                            <line x1="${pC.x}" y1="${pC.y}" x2="${pB.x}" y2="${pB.y}" stroke="#0f172a" stroke-width="1.6"/>
+                        `
+                        : `
+                            <line x1="${pB.x}" y1="${pB.y}" x2="${pA.x}" y2="${pA.y}" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="${pB.x}" y1="${pB.y}" x2="${pE.x}" y2="${pE.y}" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="${pE.x}" y1="${pE.y}" x2="${pA.x}" y2="${pA.y}" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="${pC.x}" y1="${pC.y}" x2="${pE.x}" y2="${pE.y}" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="${pC.x}" y1="${pC.y}" x2="${pD.x}" y2="${pD.y}" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="${pC.x}" y1="${pC.y}" x2="${pB.x}" y2="${pB.y}" stroke="#0f172a" stroke-width="1.5"/>
+                        `;
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                ${linesSvg}
+                                ${arrowsSvg.join("")}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="2.2" fill="#0f172a"/>
+                                <text x="${lO.x}" y="${lO.y}" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">O</text>
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                                <text x="${lD.x}" y="${lD.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+                                <text x="${lE.x}" y="${lE.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">E</text>
+                            </svg>
+                            ${highlightExplanation ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">${spec.caption}</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                const pattern = Math.floor(Math.random() * 5);
+
+                if (pattern === 0) {
+                    const cases = [
+                        { central: 80, inscribed: 40 },
+                        { central: 110, inscribed: 55 },
+                        { central: 130, inscribed: 65 },
+                        { central: 96, inscribed: 48 }
+                    ];
+                    const c = cases[Math.floor(Math.random() * cases.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                円 O の周上に 3 点 A、B、P がある。∠AOB ＝ ${c.central}° のとき、∠APB の大きさを求めなさい。
+                            </div>
+                            ${drawCentralAndInscribedSvg(c.central, c.inscribed, 135, 45, -90, true, false)}
+                        `,
+                        answer: `<strong>${c.inscribed}°</strong>`,
+                        explanation: `
+                            <strong>① 同じ弧に対する中心角と円周角の関係を使う</strong><br>
+                            ∠AOB と ∠APB はどちらも弧 AB に対する角である。<br>
+                            円周角の大きさは中心角の半分なので、<br>
+                            ∠APB ＝ ${c.central}° ÷ 2 ＝ <strong>${c.inscribed}°</strong> である。
+                            ${drawCentralAndInscribedSvg(c.central, c.inscribed, 135, 45, -90, true, true)}
+                        `,
+                        selfCheck: [
+                            `中心角 ${c.central}° を 2 倍して ${c.central * 2}° と間違えていないか？見直しでは「円周角は中心角の半分（÷ 2）」を確認しよう。`,
+                            `∠AOB と ∠APB が同じ弧 AB に対する角になっているか？見直しでは A と B を結ぶ弧をたどって確かめよう。`
+                        ]
+                    };
+                }
+
+                if (pattern === 1) {
+                    const cases = [
+                        { inscribed: 32, central: 64 },
+                        { inscribed: 45, central: 90 },
+                        { inscribed: 52, central: 104 },
+                        { inscribed: 38, central: 76 }
+                    ];
+                    const c = cases[Math.floor(Math.random() * cases.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                円 O の周上に 3 点 A、B、P がある。∠APB ＝ ${c.inscribed}° のとき、∠AOB の大きさを求めなさい。
+                            </div>
+                            ${drawCentralAndInscribedSvg(c.central, c.inscribed, 135, 45, -90, true, false)}
+                        `,
+                        answer: `<strong>${c.central}°</strong>`,
+                        explanation: `
+                            <strong>① 円周角から中心角を求める</strong><br>
+                            弧 AB に対する中心角 ∠AOB は、円周角 ∠APB の 2 倍である。<br>
+                            よって、∠AOB ＝ ${c.inscribed}° × 2 ＝ <strong>${c.central}°</strong> である。
+                            ${drawCentralAndInscribedSvg(c.central, c.inscribed, 135, 45, -90, true, true)}
+                        `,
+                        selfCheck: [
+                            `円周角 ${c.inscribed}° を半分にして ${c.inscribed / 2}° と間違えていないか？見直しでは「中心角 ＝ 円周角 × 2」を確認しよう。`,
+                            `求めた中心角 ${c.central}° が 180° 未満の自然な角になっているか？見直しでは図の ∠AOB の開き具合と照らし合わせよう。`
+                        ]
+                    };
+                }
+
+                if (pattern === 2) {
+                    const cases = [
+                        { angleA: 35, angleB: 55 },
+                        { angleA: 28, angleB: 62 },
+                        { angleA: 42, angleB: 48 },
+                        { angleA: 50, angleB: 40 }
+                    ];
+                    const c = cases[Math.floor(Math.random() * cases.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                線分 AB を直径とする円 O の周上に点 C がある。∠BAC ＝ ${c.angleA}° のとき、∠ABC の大きさを求めなさい。
+                            </div>
+                            ${drawDiameterTriangleSvg(c.angleA, false)}
+                        `,
+                        answer: `<strong>${c.angleB}°</strong>`,
+                        explanation: `
+                            <strong>① 直径に対する円周角が 90° であることを使う</strong><br>
+                            AB は円 O の直径なので、直径に対する円周角として ∠ACB ＝ 90° である。<br><br>
+                            <strong>② △ABC の内角の和から ∠ABC を求める</strong><br>
+                            三角形の内角の和は 180° なので、<br>
+                            ∠ABC ＝ 180° － (90° ＋ ${c.angleA}°) ＝ 90° － ${c.angleA}° ＝ <strong>${c.angleB}°</strong> である。
+                            ${drawDiameterTriangleSvg(c.angleA, true)}
+                        `,
+                        selfCheck: [
+                            `AB が直径であることから ∠ACB ＝ 90° と気づけたか？見直しでは線分 AB が中心 O を通っているか確認しよう。`,
+                            `90° － ${c.angleA}° の引き算を間違えていないか？見直しでは ${c.angleA}° ＋ ${c.angleB}° ＝ 90° になるか足し算で確かめよう。`
+                        ]
+                    };
+                }
+
+                if (pattern === 3) {
+                    const sumDiffCases = [
+                        { mode: "sum", deg1: 24, deg2: 36, askCentral: false },
+                        { mode: "sum", deg1: 25, deg2: 35, askCentral: true },
+                        { mode: "diff", deg1: 68, deg2: 26, askCentral: false },
+                        { mode: "diff", deg1: 62, deg2: 27, askCentral: true }
+                    ];
+                    const sc = sumDiffCases[Math.floor(Math.random() * sumDiffCases.length)];
+
+                    if (sc.mode === "sum") {
+                        const sumInscribed = sc.deg1 + sc.deg2;
+                        const ansDeg = sc.askCentral ? sumInscribed * 2 : sumInscribed;
+                        const targetAngleName = sc.askCentral ? "∠AOC" : "∠APC";
+
+                        return {
+                            problem: `
+                                <div>
+                                    円 O の周上に A、B、C、P の順に 4 点があり、∠APB ＝ ${sc.deg1}°、∠BPC ＝ ${sc.deg2}° である。${targetAngleName} の大きさを求めなさい。
+                                </div>
+                                ${drawArcSumOrDiffSvg("sum", sc.deg1, sc.deg2, sc.askCentral, false)}
+                            `,
+                            answer: `<strong>${ansDeg}°</strong>`,
+                            explanation: `
+                                <strong>① わかっている角の弧に矢印を書き込んで和をつくる</strong><br>
+                                ∠APB ＝ ${sc.deg1}° に対応する弧 AB、∠BPC ＝ ${sc.deg2}° に対応する弧 BC に矢印を書き込む。<br>
+                                弧 AC は 弧 AB ＋ 弧 BC なので、弧 AC に対する円周角は ${sc.deg1}° ＋ ${sc.deg2}° ＝ ${sumInscribed}° になる。<br><br>
+                                <strong>② 求める角（${targetAngleName}）を計算する</strong><br>
+                                ${sc.askCentral
+                                    ? `∠AOC は弧 AC に対する中心角なので、円周角の 2 倍となり ∠AOC ＝ ${sumInscribed}° × 2 ＝ <strong>${ansDeg}°</strong> である。`
+                                    : `∠APC は弧 AC に対する円周角なので、∠APC ＝ <strong>${ansDeg}°</strong> である。`
+                                }
+                                ${drawArcSumOrDiffSvg("sum", sc.deg1, sc.deg2, sc.askCentral, true)}
+                            `,
+                            selfCheck: [
+                                `弧 AB（${sc.deg1}°）と弧 BC（${sc.deg2}°）を足し合わせて弧 AC の円周角 ${sumInscribed}° を出せたか？見直しでは 3 点 A・B・C の並び順を図で確認しよう。`,
+                                `${sc.askCentral ? `中心角を求めるときに 2 倍（${sumInscribed}° × 2 ＝ ${ansDeg}°）を忘れていないか？` : `円周角をそのまま答え（${ansDeg}°）にできているか？`}見直しでは角の頂点（O か P か）を確認しよう。`
+                            ]
+                        };
+                    }
+
+                    const diffInscribed = sc.deg1 - sc.deg2;
+                    const ansDeg = sc.askCentral ? diffInscribed * 2 : diffInscribed;
+                    const targetAngleName = sc.askCentral ? "∠AOB" : "∠APB";
+
+                    return {
+                        problem: `
+                            <div>
+                                円 O の周上に A、B、C、P の順に 4 点があり、∠APC ＝ ${sc.deg1}°、∠BPC ＝ ${sc.deg2}° である。${targetAngleName} の大きさを求めなさい。
+                            </div>
+                            ${drawArcSumOrDiffSvg("diff", sc.deg1, sc.deg2, sc.askCentral, false)}
+                        `,
+                        answer: `<strong>${ansDeg}°</strong>`,
+                        explanation: `
+                            <strong>① わかっている角の弧に矢印を書き込んで差をつくる</strong><br>
+                            ∠APC ＝ ${sc.deg1}° に対応する弧 AC、∠BPC ＝ ${sc.deg2}° に対応する弧 BC に矢印を書き込む。<br>
+                            弧 AB は 弧 AC － 弧 BC なので、弧 AB に対する円周角は ${sc.deg1}° － ${sc.deg2}° ＝ ${diffInscribed}° になる。<br><br>
+                            <strong>② 求める角（${targetAngleName}）を計算する</strong><br>
+                            ${sc.askCentral
+                                ? `∠AOB は弧 AB に対する中心角なので、円周角の 2 倍となり ∠AOB ＝ ${diffInscribed}° × 2 ＝ <strong>${ansDeg}°</strong> である。`
+                                : `∠APB は弧 AB に対する円周角なので、∠APB ＝ <strong>${ansDeg}°</strong> である。`
+                            }
+                            ${drawArcSumOrDiffSvg("diff", sc.deg1, sc.deg2, sc.askCentral, true)}
+                        `,
+                        selfCheck: [
+                            `弧 AC（${sc.deg1}°）から弧 BC（${sc.deg2}°）を引き算して、弧 AB の円周角 ${diffInscribed}° を正しく出せたか？見直しでは ${diffInscribed}° ＋ ${sc.deg2}° ＝ ${sc.deg1}° になるか検算しよう。`,
+                            `${sc.askCentral ? `中心角を求めるときに 2 倍（${diffInscribed}° × 2 ＝ ${ansDeg}°）を忘れていないか？` : `円周角をそのまま答え（${ansDeg}°）にできているか？`}見直しでは角の頂点（O か P か）を確認しよう。`
+                        ]
+                    };
+                }
+
+                // pattern === 4（パターン5）：円周上に A、B、C、D、E がある問題（基本例＋類題）
+                const fivePtCases = [
+                    {
+                        condition: "∠ABE ＝ 23°、∠AEB ＝ 12°、∠ECD ＝ 45° のとき、∠BCD の大きさを求めなさい。",
+                        givenLines: [
+                            "・∠AEB ＝ 12° に対応する弧 AB に矢印（12°）",
+                            "・∠ABE ＝ 23° に対応する弧 AE に矢印（23°）",
+                            "・∠ECD ＝ 45° に対応する弧 ED に矢印（45°）",
+                            "（求める ∠BCD に対応する弧 BD には矢印をつけない）"
+                        ],
+                        calcText: "点 C を通らない側の弧 BD は、弧 AB ＋ 弧 AE ＋ 弧 ED と同じなので、<br>∠BCD ＝ 12° ＋ 23° ＋ 45° ＝ <strong>80°</strong> である。",
+                        ansDeg: 80,
+                        checkFormula: "12° ＋ 23° ＋ 45° ＝ 80°",
+                        caption: "既知の円周角の弧（弧AB：12°、弧AE：23°、弧ED：45°）を合わせて弧BDへ",
+                        givenArrows: [
+                            { from: "B", to: "A", opposite: "E", deg: 12, color: "#dc2626", offset: 7 },
+                            { from: "A", to: "E", opposite: "B", deg: 23, color: "#2563eb", offset: 7 },
+                            { from: "E", to: "D", opposite: "C", deg: 45, color: "#0f766e", offset: 7 }
+                        ]
+                    },
+                    {
+                        condition: "∠ABE ＝ 28°、∠AEB ＝ 15°、∠ECD ＝ 37° のとき、∠BCD の大きさを求めなさい。",
+                        givenLines: [
+                            "・∠AEB ＝ 15° に対応する弧 AB に矢印（15°）",
+                            "・∠ABE ＝ 28° に対応する弧 AE に矢印（28°）",
+                            "・∠ECD ＝ 37° に対応する弧 ED に矢印（37°）",
+                            "（求める ∠BCD に対応する弧 BD には矢印をつけない）"
+                        ],
+                        calcText: "点 C を通らない側の弧 BD は、弧 AB ＋ 弧 AE ＋ 弧 ED と同じなので、<br>∠BCD ＝ 15° ＋ 28° ＋ 37° ＝ <strong>80°</strong> である。",
+                        ansDeg: 80,
+                        checkFormula: "15° ＋ 28° ＋ 37° ＝ 80°",
+                        caption: "既知の円周角の弧（弧AB：15°、弧AE：28°、弧ED：37°）を合わせて弧BDへ",
+                        givenArrows: [
+                            { from: "B", to: "A", opposite: "E", deg: 15, color: "#dc2626", offset: 7 },
+                            { from: "A", to: "E", opposite: "B", deg: 28, color: "#2563eb", offset: 7 },
+                            { from: "E", to: "D", opposite: "C", deg: 37, color: "#0f766e", offset: 7 }
+                        ]
+                    },
+                    {
+                        condition: "∠ABE ＝ 20°、∠AEB ＝ 14°、∠ECD ＝ 32° のとき、∠BCD の大きさを求めなさい。",
+                        givenLines: [
+                            "・∠AEB ＝ 14° に対応する弧 AB に矢印（14°）",
+                            "・∠ABE ＝ 20° に対応する弧 AE に矢印（20°）",
+                            "・∠ECD ＝ 32° に対応する弧 ED に矢印（32°）",
+                            "（求める ∠BCD に対応する弧 BD には矢印をつけない）"
+                        ],
+                        calcText: "点 C を通らない側の弧 BD は、弧 AB ＋ 弧 AE ＋ 弧 ED と同じなので、<br>∠BCD ＝ 14° ＋ 20° ＋ 32° ＝ <strong>66°</strong> である。",
+                        ansDeg: 66,
+                        checkFormula: "14° ＋ 20° ＋ 32° ＝ 66°",
+                        caption: "既知の円周角の弧（弧AB：14°、弧AE：20°、弧ED：32°）を合わせて弧BDへ",
+                        givenArrows: [
+                            { from: "B", to: "A", opposite: "E", deg: 14, color: "#dc2626", offset: 7 },
+                            { from: "A", to: "E", opposite: "B", deg: 20, color: "#2563eb", offset: 7 },
+                            { from: "E", to: "D", opposite: "C", deg: 32, color: "#0f766e", offset: 7 }
+                        ]
+                    },
+                    {
+                        condition: "∠BCD ＝ 75°、∠AEB ＝ 16°、∠ECD ＝ 34° のとき、∠ABE の大きさを求めなさい。",
+                        givenLines: [
+                            "・∠ECD ＝ 34° に対応する弧 ED に矢印（34°）",
+                            "・∠AEB ＝ 16° に対応する弧 AB に矢印（16°）",
+                            "・∠BCD ＝ 75° に対応する弧 BD（点 C を通らない側）に矢印（75°）",
+                            "（求める ∠ABE に対応する弧 AE には矢印をつけない）"
+                        ],
+                        calcText: "弧 AE ＝ 弧 BD － (弧 AB ＋ 弧 ED) なので、<br>∠ABE ＝ 75° － (16° ＋ 34°) ＝ 75° － 50° ＝ <strong>25°</strong> である。",
+                        ansDeg: 25,
+                        checkFormula: "25° ＋ 16° ＋ 34° ＝ 75°",
+                        caption: "弧BD（75°）から弧AB（16°）と弧ED（34°）を引いて弧AEへ",
+                        givenArrows: [
+                            { from: "B", to: "D", opposite: "C", deg: 75, color: "#2563eb", offset: 17 },
+                            { from: "B", to: "A", opposite: "E", deg: 16, color: "#dc2626", offset: 7 },
+                            { from: "E", to: "D", opposite: "C", deg: 34, color: "#0f766e", offset: 7 }
+                        ]
+                    }
+                ];
+
+                const fpc = fivePtCases[Math.floor(Math.random() * fivePtCases.length)];
+
+                return {
+                    problem: `
+                        <div>
+                            円周上に A、B、C、D、E がある。<br>
+                            ${fpc.condition}
+                        </div>
+                        ${drawFivePointABCDE(fpc, false)}
+                    `,
+                    answer: `<strong>${fpc.ansDeg}°</strong>`,
+                    explanation: `
+                        <strong>① わかっている円周角に対応する弧に矢印を書き込む</strong><br>
+                        ${fpc.givenLines.join("<br>")}<br><br>
+                        <strong>② 弧の和・差を使って求める角を計算する</strong><br>
+                        ${fpc.calcText}
+                        ${drawFivePointABCDE(fpc, true)}
+                    `,
+                    selfCheck: [
+                        `それぞれの角がどの弧に対応しているかを矢印で正しくつなげたか？見直しでは角の頂点と両端の点を 1 つずつ確認しよう。`,
+                        `計算を間違えていないか？見直しでは ${fpc.checkFormula} になるか検算しよう。`
+                    ]
+                };
+            }
+        },
+        "接弦定理": {
+            category: "円",
+            level: "難関私立",
+            formula: `
+                <div style="line-height: 1.65;">
+                    <strong>接弦定理：</strong><br>
+                    円の接線と弦とのなす角は，その角内にある弧に対する円周角に等しい。<br>
+                    角BATは弧ABと重なってるので弧ABに対する円周角と等しい=角BCA<br>
+                    中学校の教科書の範囲外なので証明では使わないようにする。<br>
+                    証明の時は接点半径を用いた三段論法で証明を続けよう。
+                </div>
+
+                <!-- 上：公式の図形 -->
+                <div style="margin-top: 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                    <div style="font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">接弦定理の図（∠BAT ＝ ∠BCA ＝ a°）</div>
+                    <svg viewBox="0 0 260 185" width="260" height="185" style="width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto;">
+                        <!-- 円 O: 中心 (130, 82), 半径 50 -->
+                        <circle cx="130" cy="82" r="50" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                        <!-- 地面と水平な接線 y = 132（接点 A(130, 132)、右側に T） -->
+                        <line x1="42" y1="132" x2="218" y2="132" stroke="#2563eb" stroke-width="1.8"/>
+                        <!-- 点 B(176, 62), 点 C(94, 48) -->
+                        <!-- 弧 AB（A(130,132) -> B(176,62)、反時計回り sweep=0）を黒に -->
+                        <path d="M 130,132 A 50,50 0 0,0 176,62" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+
+                        <!-- 弧 AB の外側の両側矢印（半径 58, 中心 (130, 82)） -->
+                        <path d="M 136.1,139.7 A 58,58 0 0,0 185.2,64.1" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+                        <!-- 始点 (136.1, 139.7) の矢じり -->
+                        <polyline points="139.8,136.9 136.1,139.7 140.4,141.3" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- 終点 (185.2, 64.1) の矢じり -->
+                        <polyline points="182.0,67.5 185.2,64.1 186.1,68.6" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+
+                        <!-- さらに外側の a° 表記 -->
+                        <text x="184" y="114" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+
+                        <!-- 外側の a° から ∠BCA（頂点 C(94, 48) の内側 (104, 62)）へ向かう矢印 -->
+                        <path d="M 176,109 Q 146,95 107,65" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+                        <polyline points="111.5,65.6 107,65 108.8,69.2" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                        <!-- 弦 AB（黒）、CA、CB -->
+                        <line x1="130" y1="132" x2="176" y2="62" stroke="#0f172a" stroke-width="1.6"/>
+                        <line x1="94" y1="48" x2="130" y2="132" stroke="#0f172a" stroke-width="1.5"/>
+                        <line x1="94" y1="48" x2="176" y2="62" stroke="#0f172a" stroke-width="1.5"/>
+
+                        <!-- ∠BAT の角度弧と a° 表記（少し左上に移動） -->
+                        <path d="M 146,132 A 16,16 0 0,0 138.8,118.6" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+                        <text x="150" y="119" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+
+                        <!-- ∠BCA 側の a° -->
+                        <text x="108" y="57" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f766e">a°</text>
+
+                        <circle cx="130" cy="132" r="2.5" fill="#dc2626"/>
+                        <text x="130" y="144" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                        <text x="186" y="56" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                        <text x="85" y="42" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                        <text x="212" y="144" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">T</text>
+                        <text x="130" y="168" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">接線 AT と弦 AB の角 a° ＝ 弧 AB の円周角 ∠BCA（a°）</text>
+                    </svg>
+                </div>
+
+                <!-- 下：証明の図形と証明文 -->
+                <div style="margin-top: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; line-height: 1.65; font-size: 12px;">
+                    <strong>【証明（接点半径⊥接線を利用）】</strong>
+                    <div style="margin: 6px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                        <svg viewBox="0 0 260 190" width="260" height="190" style="width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto;">
+                            <circle cx="130" cy="78" r="46" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                            <!-- 水平接線 y = 124 -->
+                            <line x1="48" y1="124" x2="212" y2="124" stroke="#2563eb" stroke-width="1.8"/>
+                            <!-- 弧 AB（A(130,124) -> B(172,59)）を黒に -->
+                            <path d="M 130,124 A 46,46 0 0,0 172,59" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                            <!-- 弦 AB（黒）、円周角 CA, CB -->
+                            <line x1="130" y1="124" x2="172" y2="59" stroke="#0f172a" stroke-width="1.6"/>
+                            <line x1="97" y1="46" x2="130" y2="124" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="97" y1="46" x2="172" y2="59" stroke="#0f172a" stroke-width="1.4"/>
+                            <!-- 接点半径 OA と半径 OB -->
+                            <line x1="130" y1="78" x2="130" y2="124" stroke="#dc2626" stroke-width="1.8"/>
+                            <line x1="130" y1="78" x2="172" y2="59" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+                            <!-- 接点半径⊥接線の直角マーク -->
+                            <polyline points="130,117 137,117 137,124" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+                            <circle cx="130" cy="124" r="2.5" fill="#dc2626"/>
+                            <circle cx="130" cy="78" r="2.2" fill="#0f172a"/>
+                            <text x="130" y="135" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                            <text x="182" y="55" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                            <text x="89" y="40" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                            <text x="120" y="75" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">O</text>
+                            <text x="206" y="135" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">T</text>
+                            <text x="150" y="117" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+                            <text x="148" y="84" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">2a°</text>
+                            <text x="130" y="154" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">接点半径 OA ⊥ 接線 AT より ∠OAT ＝ 90°</text>
+                            <text x="130" y="174" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">★ 接点があったら接点半径を必ず引く！ ★</text>
+                        </svg>
+                    </div>
+                    円の中心 O から接点 A に半径（接点半径）OA をひく。<br>
+                    接点半径は接線と垂直なので <strong>OA ⊥ AT</strong> であり、よって <strong>∠OAT ＝ 90°</strong> である。<br>
+                    ∠BAT ＝ a° とすると、<strong>∠OAB ＝ 90° － a°</strong>。<br>
+                    △OAB は OA ＝ OB の二等辺三角形なので <strong>∠OBA ＝ ∠OAB ＝ 90° － a°</strong>。<br>
+                    したがって、中心角 <strong>∠AOB ＝ 180° － 2(90° － a°) ＝ 2a°</strong> となる。<br>
+                    弧 AB に対する円周角 ∠BCA は中心角 ∠AOB の半分なので、<br>
+                    <strong>∠BCA ＝ 2a° ÷ 2 ＝ a°</strong> となり、<strong>∠BAT ＝ ∠BCA</strong> が成り立つ。<br>
+                    <div style="margin-top: 6px; padding: 6px 8px; background: #fef2f2; border-left: 4px solid #dc2626; color: #b91c1c; font-weight: bold; font-size: 13px;">
+                        接点があったら接点半径を必ず引く！
+                    </div>
+                </div>
+            `,
+            selfCheck: [
+                "接線と弦がつくる角の「内部にある弧」を正しく見つけられたか？見直しでは接点と弦の両端を結ぶ弧をたどろう。",
+                "円周角（同じ大きさ）と中心角（2 倍）を混同していないか？見直しでは中心 O が関わっているかを確認しよう。",
+                "三角形の内角の和（180°）や二等辺三角形の性質を使うとき、計算を間違えていないか？見直しでは 3 つの角を足して 180° になるか確かめよう。"
+            ],
+            generateRandom: function () {
+                const { rotatePoints, getViewBox } = window.createFigureRotator({ cx: 125, cy: 84, pad: 28 });
+
+                const ptOnCircle = (cx, cy, r, deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    return {
+                        x: +(cx + r * Math.cos(rad)).toFixed(2),
+                        y: +(cy + r * Math.sin(rad)).toFixed(2)
+                    };
+                };
+
+                const outward = (cx, cy, pt, dist) => {
+                    const vx = pt.x - cx;
+                    const vy = pt.y - cy;
+                    const len = Math.hypot(vx, vy) || 1;
+                    return {
+                        x: +(pt.x + (vx / len) * dist).toFixed(2),
+                        y: +(pt.y + (vy / len) * dist).toFixed(2)
+                    };
+                };
+
+                const getCircleBounds = (centerPt, r) => [
+                    { x: +(centerPt.x - r).toFixed(2), y: centerPt.y },
+                    { x: +(centerPt.x + r).toFixed(2), y: centerPt.y },
+                    { x: centerPt.x, y: +(centerPt.y - r).toFixed(2) },
+                    { x: centerPt.x, y: +(centerPt.y + r).toFixed(2) }
+                ];
+
+                const getArcSweepFlag = (pO, pA, pB, pP) => {
+                    const crossAB = (pA.x - pO.x) * (pB.y - pO.y) - (pA.y - pO.y) * (pB.x - pO.x);
+                    const crossAP = (pA.x - pO.x) * (pP.y - pO.y) - (pA.y - pO.y) * (pP.x - pO.x);
+                    const sameSign = (crossAB > 0 && crossAP > 0) || (crossAB < 0 && crossAP < 0);
+                    const cwIsAB = crossAB > 0;
+                    if (!sameSign) {
+                        return cwIsAB ? 1 : 0;
+                    }
+                    const dotAB = (pA.x - pO.x) * (pB.x - pO.x) + (pA.y - pO.y) * (pB.y - pO.y);
+                    const dotAP = (pA.x - pO.x) * (pP.x - pO.x) + (pA.y - pO.y) * (pP.y - pO.y);
+                    const angAB = Math.atan2(Math.abs(crossAB), dotAB);
+                    const angAP = Math.atan2(Math.abs(crossAP), dotAP);
+                    return angAP < angAB ? (cwIsAB ? 0 : 1) : (cwIsAB ? 1 : 0);
+                };
+
+                const buildOuterArcArrow = (pO, pA, pB, pP, r, labelText, color = "#dc2626", radialOffset = 7) => {
+                    const sweepFlag = getArcSweepFlag(pO, pA, pB, pP);
+                    const angA = Math.atan2(pA.y - pO.y, pA.x - pO.x);
+                    const angB = Math.atan2(pB.y - pO.y, pB.x - pO.x);
+                    const twoPi = Math.PI * 2;
+
+                    let delta = sweepFlag === 1
+                        ? ((angB - angA) % twoPi + twoPi) % twoPi
+                        : ((angA - angB) % twoPi + twoPi) % twoPi;
+                    if (delta === 0) delta = twoPi;
+
+                    const trim = Math.min(0.08, delta * 0.12);
+                    const startAng = sweepFlag === 1 ? angA + trim : angA - trim;
+                    const endAng = sweepFlag === 1 ? angB - trim : angB + trim;
+                    const midAng = sweepFlag === 1 ? angA + delta / 2 : angA - delta / 2;
+
+                    const rArrow = r + radialOffset;
+                    const rText = rArrow + 11.5;
+
+                    const sPt = {
+                        x: +(pO.x + rArrow * Math.cos(startAng)).toFixed(2),
+                        y: +(pO.y + rArrow * Math.sin(startAng)).toFixed(2)
+                    };
+                    const ePt = {
+                        x: +(pO.x + rArrow * Math.cos(endAng)).toFixed(2),
+                        y: +(pO.y + rArrow * Math.sin(endAng)).toFixed(2)
+                    };
+                    const tPt = {
+                        x: +(pO.x + rText * Math.cos(midAng)).toFixed(2),
+                        y: +(pO.y + rText * Math.sin(midAng)).toFixed(2)
+                    };
+
+                    const tanStart = sweepFlag === 1
+                        ? { x: -Math.sin(startAng), y: Math.cos(startAng) }
+                        : { x: Math.sin(startAng), y: -Math.cos(startAng) };
+                    const tanEnd = sweepFlag === 1
+                        ? { x: -Math.sin(endAng), y: Math.cos(endAng) }
+                        : { x: Math.sin(endAng), y: -Math.cos(endAng) };
+
+                    const wingLen = 4.2;
+                    const wingSpread = 0.52;
+
+                    const makeHead = (tipPt, backX, backY) => {
+                        const c = Math.cos(wingSpread);
+                        const s = Math.sin(wingSpread);
+                        const w1x = +(tipPt.x + (backX * c - backY * s) * wingLen).toFixed(2);
+                        const w1y = +(tipPt.y + (backX * s + backY * c) * wingLen).toFixed(2);
+                        const w2x = +(tipPt.x + (backX * c + backY * s) * wingLen).toFixed(2);
+                        const w2y = +(tipPt.y + (-backX * s + backY * c) * wingLen).toFixed(2);
+                        return `<path d="M ${w1x},${w1y} L ${tipPt.x},${tipPt.y} L ${w2x},${w2y}" fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+                    };
+
+                    const headStart = makeHead(sPt, tanStart.x, tanStart.y);
+                    const headEnd = makeHead(ePt, -tanEnd.x, -tanEnd.y);
+
+                    return {
+                        svg: `
+                            <path d="M ${sPt.x},${sPt.y} A ${rArrow},${rArrow} 0 0,${sweepFlag} ${ePt.x},${ePt.y}" fill="none" stroke="${color}" stroke-width="1.35"/>
+                            ${headStart}
+                            ${headEnd}
+                            <text x="${tPt.x}" y="${tPt.y}" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${color}">${labelText}</text>
+                        `,
+                        bounds: [sPt, ePt, tPt]
+                    };
+                };
+
+                const buildAngleArcSvg = (pV, pR1, pR2, arcR = 14, color = "#dc2626") => {
+                    const ang1 = Math.atan2(pR1.y - pV.y, pR1.x - pV.x);
+                    const ang2 = Math.atan2(pR2.y - pV.y, pR2.x - pV.x);
+                    const twoPi = Math.PI * 2;
+                    const ccwDiff = ((ang2 - ang1) % twoPi + twoPi) % twoPi;
+                    const useCcw = ccwDiff <= Math.PI;
+                    const sweepFlag = useCcw ? 1 : 0;
+
+                    const sPt = {
+                        x: +(pV.x + arcR * Math.cos(ang1)).toFixed(2),
+                        y: +(pV.y + arcR * Math.sin(ang1)).toFixed(2)
+                    };
+                    const ePt = {
+                        x: +(pV.x + arcR * Math.cos(ang2)).toFixed(2),
+                        y: +(pV.y + arcR * Math.sin(ang2)).toFixed(2)
+                    };
+
+                    return `<path d="M ${sPt.x},${sPt.y} A ${arcR},${arcR} 0 0,${sweepFlag} ${ePt.x},${ePt.y}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
+                };
+
+                const getTangentSegment = (cx, cy, r, degA, halfLen = 58) => {
+                    const A = ptOnCircle(cx, cy, r, degA);
+                    const rad = (degA * Math.PI) / 180;
+                    const tx = -Math.sin(rad);
+                    const ty = Math.cos(rad);
+                    const T1 = {
+                        x: +(A.x - tx * halfLen).toFixed(2),
+                        y: +(A.y - ty * halfLen).toFixed(2)
+                    };
+                    const T2 = {
+                        x: +(A.x + tx * halfLen).toFixed(2),
+                        y: +(A.y + ty * halfLen).toFixed(2)
+                    };
+                    const TLabel = {
+                        x: +(A.x - tx * (halfLen + 11)).toFixed(2),
+                        y: +(A.y - ty * (halfLen + 11)).toFixed(2)
+                    };
+                    return { T1, T2, TLabel };
+                };
+
+                const drawTangentChordSvg = (opts) => {
+                    const {
+                        degA = 90,
+                        degB = -25,
+                        degC = -135,
+                        showC = true,
+                        showO = false,
+                        inscribedDeg = null,
+                        highlightExplanation = false,
+                        caption = ""
+                    } = opts;
+
+                    const cx = 125;
+                    const cy = 84;
+                    const r = 46;
+
+                    const O = { x: cx, y: cy };
+                    const A = ptOnCircle(cx, cy, r, degA);
+                    const B = ptOnCircle(cx, cy, r, degB);
+                    const C = ptOnCircle(cx, cy, r, degC);
+                    const { T1, T2, TLabel } = getTangentSegment(cx, cy, r, degA, 56);
+
+                    const [pO, pA, pB, pC, pT1, pT2, lO, lA, lB, lC, lT] = rotatePoints([
+                        O, A, B, C, T1, T2,
+                        { x: cx, y: +(cy - 11).toFixed(2) },
+                        outward(cx, cy, A, 13),
+                        outward(cx, cy, B, 13),
+                        outward(cx, cy, C, 13),
+                        TLabel
+                    ]);
+
+                    const chordColor = highlightExplanation ? "#0f766e" : "#0f172a";
+                    const tangentColor = highlightExplanation ? "#2563eb" : "#0f172a";
+                    const subLineColor = "#0f172a";
+
+                    const redAngleArcSvg = highlightExplanation
+                        ? buildAngleArcSvg(pA, pT1, pB, 14, "#dc2626")
+                        : "";
+
+                    const outerArrowInfo = (highlightExplanation && inscribedDeg !== null && (showC || showO))
+                        ? buildOuterArcArrow(pO, pA, pB, pC, r, `${inscribedDeg}°`, "#dc2626", 7)
+                        : { svg: "", bounds: [] };
+
+                    const boundsPts = [
+                        pO, pA, pB, pC, pT1, pT2,
+                        lO, lA, lB, lC, lT,
+                        ...getCircleBounds(pO, r),
+                        ...outerArrowInfo.bounds
+                    ];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                ${outerArrowInfo.svg}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                <line x1="${pT1.x}" y1="${pT1.y}" x2="${pT2.x}" y2="${pT2.y}" stroke="${tangentColor}" stroke-width="1.7"/>
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pB.x}" y2="${pB.y}" stroke="${chordColor}" stroke-width="${highlightExplanation ? "2.0" : "1.5"}"/>
+                                ${showC ? `
+                                    <line x1="${pC.x}" y1="${pC.y}" x2="${pA.x}" y2="${pA.y}" stroke="${subLineColor}" stroke-width="1.5"/>
+                                    <line x1="${pC.x}" y1="${pC.y}" x2="${pB.x}" y2="${pB.y}" stroke="${subLineColor}" stroke-width="1.5"/>
+                                ` : ""}
+                                ${showO ? `
+                                    <line x1="${pO.x}" y1="${pO.y}" x2="${pA.x}" y2="${pA.y}" stroke="${highlightExplanation ? "#2563eb" : "#0f172a"}" stroke-width="1.4" stroke-dasharray="${highlightExplanation ? "none" : "3,2"}"/>
+                                    <line x1="${pO.x}" y1="${pO.y}" x2="${pB.x}" y2="${pB.y}" stroke="${highlightExplanation ? "#2563eb" : "#0f172a"}" stroke-width="1.4" stroke-dasharray="${highlightExplanation ? "none" : "3,2"}"/>
+                                ` : ""}
+                                ${redAngleArcSvg}
+                                <circle cx="${pA.x}" cy="${pA.y}" r="2.4" fill="${highlightExplanation ? "#dc2626" : "#0f172a"}"/>
+                                ${showO ? `<circle cx="${pO.x}" cy="${pO.y}" r="2.1" fill="#0f172a"/>` : ""}
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                ${showC ? `<text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>` : ""}
+                                ${showO ? `<text x="${lO.x}" y="${lO.y}" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">O</text>` : ""}
+                                <text x="${lT.x}" y="${lT.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${tangentColor}">T</text>
+                            </svg>
+                            ${highlightExplanation && caption ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">${caption}</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                const pattern = Math.floor(Math.random() * 4);
+
+                if (pattern === 0) {
+                    const degs = [38, 46, 54, 62];
+                    const deg = degs[Math.floor(Math.random() * degs.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                円 O の接線 AT が点 A で接し、弦 AB をひく。円周上に点 C をとるとき、∠BAT ＝ ${deg}° ならば ∠BCA の大きさを求めなさい。
+                            </div>
+                            ${drawTangentChordSvg({ degA: 90, degB: -25, degC: -135, showC: true, showO: false, inscribedDeg: deg, highlightExplanation: false })}
+                        `,
+                        answer: `<strong>${deg}°</strong>`,
+                        explanation: `
+                            <strong>① 接弦定理を使う</strong><br>
+                            接線 AT と弦 AB がつくる ∠BAT は、弧 AB（点 C を含まない側）に対する円周角 ∠BCA と等しい。<br>
+                            よって、∠BCA ＝ ∠BAT ＝ <strong>${deg}°</strong> である。
+                            ${drawTangentChordSvg({
+                                degA: 90,
+                                degB: -25,
+                                degC: -135,
+                                showC: true,
+                                showO: false,
+                                inscribedDeg: deg,
+                                highlightExplanation: true,
+                                caption: `接弦定理より ∠BCA ＝ ∠BAT ＝ ${deg}°`
+                            })}
+                        `,
+                        selfCheck: [
+                            `接弦角 ${deg}° を 2 倍して ${deg * 2}° と間違えていないか？見直しでは「接弦角 ＝ 円周角（同じ大きさ）」を確認しよう。`,
+                            `点 C が弦 AB に対して接線と反対側の弧上にあるか？見直しでは図で A、B、C の位置関係を確かめよう。`
+                        ]
+                    };
+                }
+
+                if (pattern === 1) {
+                    const degs = [34, 42, 51, 58];
+                    const deg = degs[Math.floor(Math.random() * degs.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                円 O の接線 AT が点 A で接し、弦 AB と円周上の点 C がある。∠BCA ＝ ${deg}° のとき、∠BAT の大きさを求めなさい。
+                            </div>
+                            ${drawTangentChordSvg({ degA: 90, degB: -25, degC: -135, showC: true, showO: false, inscribedDeg: deg, highlightExplanation: false })}
+                        `,
+                        answer: `<strong>${deg}°</strong>`,
+                        explanation: `
+                            <strong>① 接弦定理を使う</strong><br>
+                            ∠BAT は弧 AB に対する円周角 ∠BCA と等しい。<br>
+                            よって、∠BAT ＝ ∠BCA ＝ <strong>${deg}°</strong> である。
+                            ${drawTangentChordSvg({
+                                degA: 90,
+                                degB: -25,
+                                degC: -135,
+                                showC: true,
+                                showO: false,
+                                inscribedDeg: deg,
+                                highlightExplanation: true,
+                                caption: `接弦定理より ∠BAT ＝ ∠BCA ＝ ${deg}°`
+                            })}
+                        `,
+                        selfCheck: [
+                            `円周角 ${deg}° を半分にして ${deg / 2}° と間違えていないか？見直しでは「接弦角 ＝ 円周角」を確認しよう。`
+                        ]
+                    };
+                }
+
+                if (pattern === 2) {
+                    const cases = [
+                        { bat: 32, aob: 64 },
+                        { bat: 38, aob: 76 },
+                        { bat: 44, aob: 88 },
+                        { bat: 50, aob: 100 }
+                    ];
+                    const c = cases[Math.floor(Math.random() * cases.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                円 O の接線 AT が点 A で接し、弦 AB をひく。∠BAT ＝ ${c.bat}° のとき、中心角 ∠AOB の大きさを求めなさい。
+                            </div>
+                            ${drawTangentChordSvg({ degA: 90, degB: -25, degC: -135, showC: false, showO: true, inscribedDeg: c.bat, highlightExplanation: false })}
+                        `,
+                        answer: `<strong>${c.aob}°</strong>`,
+                        explanation: `
+                            <strong>① 接弦定理で円周角（または弧 AB の大きさ）と結びつける</strong><br>
+                            接弦定理より、弧 AB に対する円周角は ∠BAT ＝ ${c.bat}° と等しい。<br><br>
+                            <strong>② 中心角は円周角の 2 倍になる</strong><br>
+                            ∠AOB は弧 AB に対する中心角なので、<br>
+                            ∠AOB ＝ ${c.bat}° × 2 ＝ <strong>${c.aob}°</strong> である。
+                            ${drawTangentChordSvg({
+                                degA: 90,
+                                degB: -25,
+                                degC: -135,
+                                showC: false,
+                                showO: true,
+                                inscribedDeg: c.bat,
+                                highlightExplanation: true,
+                                caption: `∠AOB ＝ 2∠BAT ＝ ${c.bat}° × 2 ＝ ${c.aob}°`
+                            })}
+                        `,
+                        selfCheck: [
+                            `円周角と同じ ${c.bat}° のままにして 2 倍を忘れていないか？見直しでは「中心角 ＝ 2 × 円周角」を確認しよう。`,
+                            `${c.bat}° × 2 の計算を間違えていないか？見直しでは ${c.aob}° ÷ 2 ＝ ${c.bat}° で確かめよう。`
+                        ]
+                    };
+                }
+
+                const appCases = [
+                    { bat: 48, abc: 56, target: 76 },
+                    { bat: 42, abc: 64, target: 74 },
+                    { bat: 52, abc: 49, target: 79 },
+                    { bat: 36, abc: 68, target: 76 }
+                ];
+                const ac = appCases[Math.floor(Math.random() * appCases.length)];
+
+                return {
+                    problem: `
+                        <div>
+                            円 O の接線 AT が点 A で接し、弦 AB をひく。円周上に 2 点 B、C があり、∠BAT ＝ ${ac.bat}°、∠ABC ＝ ${ac.abc}° のとき、∠BCA の大きさを求めなさい。
+                        </div>
+                        ${drawTangentChordSvg({ degA: 90, degB: -25, degC: -135, showC: true, showO: false, inscribedDeg: ac.target, highlightExplanation: false })}
+                    `,
+                    answer: `<strong>${ac.target}°</strong>`,
+                    explanation: `
+                        <strong>① 接弦定理から ∠BAC を求める</strong><br>
+                        接弦定理より、∠BAC ＝ ∠BAT ＝ ${ac.bat}° である。<br><br>
+                        <strong>② △ABC の内角の和から ∠BCA を求める</strong><br>
+                        三角形の内角の和は 180° なので、<br>
+                        ∠BCA ＝ 180° － (${ac.bat}° ＋ ${ac.abc}°) ＝ <strong>${ac.target}°</strong> である。
+                        ${drawTangentChordSvg({
+                            degA: 90,
+                            degB: -25,
+                            degC: -135,
+                            showC: true,
+                            showO: false,
+                            inscribedDeg: ac.target,
+                            highlightExplanation: true,
+                            caption: `∠BAC ＝ ${ac.bat}° より ∠BCA ＝ 180° － (${ac.bat}° ＋ ${ac.abc}°) ＝ ${ac.target}°`
+                        })}
+                    `,
+                    selfCheck: [
+                        `接弦定理で等しくなる角を ∠ABC ではなく ∠BAC（${ac.bat}°）と正しくとらえられたか？見直しでは接線 AT と弦 AB がつくる角の内部を確認しよう。`,
+                        `180° － (${ac.bat}° ＋ ${ac.abc}°) の計算を間違えていないか？見直しでは ${ac.bat}° ＋ ${ac.abc}° ＋ ${ac.target}° ＝ 180° になるか検算しよう。`
+                    ]
+                };
+            }
+        },
+                "内接四角形": {
+            category: "円",
+            level: "公立",
+            formula: `
+                <div style="line-height: 1.65;">
+                    <strong>内接四角形の性質：</strong><br>
+                    ① 円に内接する四角形の<strong>向かい合う角（対角）の和は 180°</strong> である。<br>
+                    　・<strong>∠A ＋ ∠C ＝ 180°</strong>、<strong>∠B ＋ ∠D ＝ 180°</strong><br>
+                    ② 円に内接する四角形の<strong>外角は、その内角と向かい合う角（対角）の内角に等しい</strong>。<br>
+                    　・辺 BC を E まで延長した外角 <strong>∠DCE ＝ ∠BAD</strong><br>
+                    ※ 中心 O をとると、弧 BCD と弧 BAD の中心角の和が 360° なので、円周角の和はその半分で <strong>180°</strong> になる。
+                </div>
+
+                <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 8px;">
+                    <!-- 公式1つ目の図：対角の和 ＝ 180° -->
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                        <div style="font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">対角の和 ＝ 180°</div>
+                        <svg viewBox="0 0 250 185" width="250" height="185" style="width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto;">
+                            <circle cx="125" cy="86" r="45" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                            <polygon points="93.18,54.18 86.84,109.85 158.44,116.11 158.44,55.89" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+
+                            <!-- ∠A と ∠C の角度弧 -->
+                            <path d="M 106.18,54.52 A 13,13 0 0,1 91.71,67.10" fill="none" stroke="#dc2626" stroke-width="1.45"/>
+                            <path d="M 145.49,114.98 A 13,13 0 0,1 158.44,103.11" fill="none" stroke="#2563eb" stroke-width="1.45"/>
+
+                            <!-- 角A に対応する弧 BCD の外側の両側矢印 -->
+                            <path d="M 83.24,118.63 A 53,53 0 0,0 167.88,54.85" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+                            <polyline points="87.2,118.2 83.24,118.63 85.1,122.1" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="164.0,55.5 167.88,54.85 166.2,58.5" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="115" y="147" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+
+                            <!-- 角C に対応する弧 BAD の外側の両側矢印 -->
+                            <path d="M 160.46,46.61 A 53,53 0 0,0 77.36,109.23" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+                            <polyline points="156.6,47.4 160.46,46.61 158.8,50.3" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="81.3,108.6 77.36,109.23 79.1,105.6" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="64" y="95" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">b°</text>
+
+                            <!-- 頂点ラベル -->
+                            <text x="85" y="46" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                            <text x="76" y="116" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                            <text x="167" y="124" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                            <text x="168" y="47" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+
+                            <!-- 内角ラベル -->
+                            <text x="106" y="68" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+                            <text x="145" y="102" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">b°</text>
+
+                            <text x="125" y="168" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a° ＋ b° ＝ 180°（円周角の和）</text>
+                        </svg>
+                    </div>
+
+                    <!-- 公式2つ目の図：外角 ＝ 対角の内角 -->
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                        <div style="font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">外角 ＝ 対角の内角</div>
+                        <svg viewBox="0 0 250 185" width="250" height="185" style="width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto;">
+                            <circle cx="112" cy="86" r="45" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                            <polygon points="80.18,54.18 73.84,109.85 145.44,116.11 145.44,55.89" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+                            <line x1="145.44" y1="116.11" x2="189.27" y2="119.94" stroke="#2563eb" stroke-width="1.7"/>
+
+                            <!-- ∠BAD の角度弧 -->
+                            <path d="M 93.18,54.52 A 13,13 0 0,1 78.71,67.10" fill="none" stroke="#dc2626" stroke-width="1.45"/>
+
+                            <!-- 外角 ∠DCE の角度弧 -->
+                            <path d="M 145.44,103.11 A 13,13 0 0,1 158.39,117.24" fill="none" stroke="#dc2626" stroke-width="1.45"/>
+
+                            <text x="72" y="46" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                            <text x="63" y="114" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                            <text x="143" y="128" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                            <text x="155" y="48" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+                            <text x="198" y="121" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">E</text>
+
+                            <text x="93" y="68" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+                            <text x="163" y="106" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+
+                            <text x="125" y="168" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">∠DCE ＝ ∠BAD ＝ a°</text>
+                        </svg>
+                    </div>
+                </div>
+            `,
+            selfCheck: [
+                "向かい合う角（対角）を正しく選べているか？見直しでは四角形の頂点 A→B→C→D の順をたどり、1 つ飛ばしの角同士を確認しよう。",
+                "隣り合う角同士を 180° にしていないか？見直しでは「対角の和 ＝ 180°」を確認しよう。",
+                "外角と内角の和（180°）と、内接四角形の外角＝対角の内角を混同していないか？見直しでは直線上の角（180°）も使って検算しよう。"
+            ],
+            generateRandom: function () {
+                const { rotatePoints, getViewBox } = window.createFigureRotator({ cx: 125, cy: 84, pad: 28 });
+
+                const ptOnCircle = (cx, cy, r, deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    return {
+                        x: +(cx + r * Math.cos(rad)).toFixed(2),
+                        y: +(cy + r * Math.sin(rad)).toFixed(2)
+                    };
+                };
+
+                const outward = (cx, cy, pt, dist) => {
+                    const vx = pt.x - cx;
+                    const vy = pt.y - cy;
+                    const len = Math.hypot(vx, vy) || 1;
+                    return {
+                        x: +(pt.x + (vx / len) * dist).toFixed(2),
+                        y: +(pt.y + (vy / len) * dist).toFixed(2)
+                    };
+                };
+
+                const getCircleBounds = (centerPt, r) => [
+                    { x: +(centerPt.x - r).toFixed(2), y: centerPt.y },
+                    { x: +(centerPt.x + r).toFixed(2), y: centerPt.y },
+                    { x: centerPt.x, y: +(centerPt.y - r).toFixed(2) },
+                    { x: centerPt.x, y: +(centerPt.y + r).toFixed(2) }
+                ];
+
+                const getArcSweepFlag = (pO, pStart, pEnd, pOppositeVertex) => {
+                    const crossSE = (pStart.x - pO.x) * (pEnd.y - pO.y) - (pStart.y - pO.y) * (pEnd.x - pO.x);
+                    const crossSO = (pStart.x - pO.x) * (pOppositeVertex.y - pO.y) - (pStart.y - pO.y) * (pOppositeVertex.x - pO.x);
+                    const sameSign = (crossSE > 0 && crossSO > 0) || (crossSE < 0 && crossSO < 0);
+                    const cwIsSE = crossSE > 0;
+                    if (!sameSign) {
+                        return cwIsSE ? 1 : 0;
+                    }
+                    const dotSE = (pStart.x - pO.x) * (pEnd.x - pO.x) + (pStart.y - pO.y) * (pEnd.y - pO.y);
+                    const dotSO = (pStart.x - pO.x) * (pOppositeVertex.x - pO.x) + (pStart.y - pO.y) * (pOppositeVertex.y - pO.y);
+                    const angSE = Math.atan2(Math.abs(crossSE), dotSE);
+                    const angSO = Math.atan2(Math.abs(crossSO), dotSO);
+                    return angSO < angSE ? (cwIsSE ? 0 : 1) : (cwIsSE ? 1 : 0);
+                };
+
+                const buildOuterArcArrow = (pO, pStart, pEnd, pOppositeVertex, r, labelText, color = "#dc2626", radialOffset = 7) => {
+                    const sweepFlag = getArcSweepFlag(pO, pStart, pEnd, pOppositeVertex);
+                    const angS = Math.atan2(pStart.y - pO.y, pStart.x - pO.x);
+                    const angE = Math.atan2(pEnd.y - pO.y, pEnd.x - pO.x);
+                    const twoPi = Math.PI * 2;
+
+                    let delta = sweepFlag === 1
+                        ? ((angE - angS) % twoPi + twoPi) % twoPi
+                        : ((angS - angE) % twoPi + twoPi) % twoPi;
+                    if (delta === 0) delta = twoPi;
+
+                    const trim = Math.min(0.08, delta * 0.12);
+                    const startAng = sweepFlag === 1 ? angS + trim : angS - trim;
+                    const endAng = sweepFlag === 1 ? angE - trim : angE + trim;
+                    const midAng = sweepFlag === 1 ? angS + delta / 2 : angS - delta / 2;
+
+                    const rArrow = r + radialOffset;
+                    const rText = rArrow + 11.5;
+
+                    const sPt = {
+                        x: +(pO.x + rArrow * Math.cos(startAng)).toFixed(2),
+                        y: +(pO.y + rArrow * Math.sin(startAng)).toFixed(2)
+                    };
+                    const ePt = {
+                        x: +(pO.x + rArrow * Math.cos(endAng)).toFixed(2),
+                        y: +(pO.y + rArrow * Math.sin(endAng)).toFixed(2)
+                    };
+                    const tPt = {
+                        x: +(pO.x + rText * Math.cos(midAng)).toFixed(2),
+                        y: +(pO.y + rText * Math.sin(midAng)).toFixed(2)
+                    };
+
+                    const tanStart = sweepFlag === 1
+                        ? { x: -Math.sin(startAng), y: Math.cos(startAng) }
+                        : { x: Math.sin(startAng), y: -Math.cos(startAng) };
+                    const tanEnd = sweepFlag === 1
+                        ? { x: -Math.sin(endAng), y: Math.cos(endAng) }
+                        : { x: Math.sin(endAng), y: -Math.cos(endAng) };
+
+                    const wingLen = 4.2;
+                    const wingSpread = 0.52;
+
+                    const makeHead = (tipPt, backX, backY) => {
+                        const c = Math.cos(wingSpread);
+                        const s = Math.sin(wingSpread);
+                        const w1x = +(tipPt.x + (backX * c - backY * s) * wingLen).toFixed(2);
+                        const w1y = +(tipPt.y + (backX * s + backY * c) * wingLen).toFixed(2);
+                        const w2x = +(tipPt.x + (backX * c + backY * s) * wingLen).toFixed(2);
+                        const w2y = +(tipPt.y + (-backX * s + backY * c) * wingLen).toFixed(2);
+                        return `<path d="M ${w1x},${w1y} L ${tipPt.x},${tipPt.y} L ${w2x},${w2y}" fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+                    };
+
+                    const headStart = makeHead(sPt, tanStart.x, tanStart.y);
+                    const headEnd = makeHead(ePt, -tanEnd.x, -tanEnd.y);
+
+                    return {
+                        svg: `
+                            <path d="M ${sPt.x},${sPt.y} A ${rArrow},${rArrow} 0 0,${sweepFlag} ${ePt.x},${ePt.y}" fill="none" stroke="${color}" stroke-width="1.35"/>
+                            ${headStart}
+                            ${headEnd}
+                            <text x="${tPt.x}" y="${tPt.y}" font-size="9.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${color}">${labelText}</text>
+                        `,
+                        bounds: [sPt, ePt, tPt]
+                    };
+                };
+
+                const buildAngleArcSvg = (pV, pR1, pR2, arcR = 13, color = "#dc2626") => {
+                    const ang1 = Math.atan2(pR1.y - pV.y, pR1.x - pV.x);
+                    const ang2 = Math.atan2(pR2.y - pV.y, pR2.x - pV.x);
+                    const twoPi = Math.PI * 2;
+                    const ccwDiff = ((ang2 - ang1) % twoPi + twoPi) % twoPi;
+                    const useCcw = ccwDiff <= Math.PI;
+                    const sweepFlag = useCcw ? 1 : 0;
+
+                    const sPt = {
+                        x: +(pV.x + arcR * Math.cos(ang1)).toFixed(2),
+                        y: +(pV.y + arcR * Math.sin(ang1)).toFixed(2)
+                    };
+                    const ePt = {
+                        x: +(pV.x + arcR * Math.cos(ang2)).toFixed(2),
+                        y: +(pV.y + arcR * Math.sin(ang2)).toFixed(2)
+                    };
+
+                    return `<path d="M ${sPt.x},${sPt.y} A ${arcR},${arcR} 0 0,${sweepFlag} ${ePt.x},${ePt.y}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
+                };
+
+                const buildAngleLabel = (pV, pR1, pR2, text, dist = 21, color = "#dc2626") => {
+                    const ang1 = Math.atan2(pR1.y - pV.y, pR1.x - pV.x);
+                    const ang2 = Math.atan2(pR2.y - pV.y, pR2.x - pV.x);
+                    const twoPi = Math.PI * 2;
+                    const ccwDiff = ((ang2 - ang1) % twoPi + twoPi) % twoPi;
+                    const midAng = ccwDiff <= Math.PI ? ang1 + ccwDiff / 2 : ang1 - (twoPi - ccwDiff) / 2;
+                    const lx = +(pV.x + dist * Math.cos(midAng)).toFixed(2);
+                    const ly = +(pV.y + dist * Math.sin(midAng)).toFixed(2);
+                    return `<text x="${lx}" y="${ly}" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${color}">${text}</text>`;
+                };
+
+                const drawCyclicQuadSvg = (opts) => {
+                    const {
+                        showExtE = false,
+                        highlightExplanation = false,
+                        highlightType = "opposite",
+                        label1 = "",
+                        label2 = "",
+                        caption = ""
+                    } = opts;
+
+                    const cx = 125;
+                    const cy = 84;
+                    const r = 46;
+
+                    const O = { x: cx, y: cy };
+                    const A = ptOnCircle(cx, cy, r, -135);
+                    const B = ptOnCircle(cx, cy, r, 145);
+                    const C = ptOnCircle(cx, cy, r, 40);
+                    const D = ptOnCircle(cx, cy, r, -45);
+
+                    const vx = C.x - B.x;
+                    const vy = C.y - B.y;
+                    const len = Math.hypot(vx, vy) || 1;
+                    const E = {
+                        x: +(C.x + (vx / len) * 34).toFixed(2),
+                        y: +(C.y + (vy / len) * 34).toFixed(2)
+                    };
+
+                    const [pO, pA, pB, pC, pD, pE, lA, lB, lC, lD, lE] = rotatePoints([
+                        O, A, B, C, D, E,
+                        outward(cx, cy, A, 13),
+                        outward(cx, cy, B, 13),
+                        outward(cx, cy, C, 13),
+                        outward(cx, cy, D, 13),
+                        { x: +(E.x + (vx / len) * 10).toFixed(2), y: +(E.y + (vy / len) * 10).toFixed(2) }
+                    ]);
+
+                    let arcsSvg = "";
+                    let textSvg = "";
+                    let outerArrowsSvg = "";
+                    let outerBounds = [];
+
+                    if (highlightExplanation) {
+                        if (highlightType === "opposite" || highlightType === "triangle") {
+                            arcsSvg += buildAngleArcSvg(pA, pD, pB, 13, "#dc2626");
+                            arcsSvg += buildAngleArcSvg(pC, pB, pD, 13, "#2563eb");
+                            if (label1) {
+                                textSvg += buildAngleLabel(pA, pD, pB, label1, 22, "#dc2626");
+                                const arrowA = buildOuterArcArrow(pO, pB, pD, pA, r, label1, "#dc2626", 7);
+                                outerArrowsSvg += arrowA.svg;
+                                outerBounds.push(...arrowA.bounds);
+                            }
+                            if (label2) {
+                                textSvg += buildAngleLabel(pC, pB, pD, label2, 22, "#2563eb");
+                                const arrowC = buildOuterArcArrow(pO, pD, pB, pC, r, label2, "#2563eb", 7);
+                                outerArrowsSvg += arrowC.svg;
+                                outerBounds.push(...arrowC.bounds);
+                            }
+                        } else if (highlightType === "exterior") {
+                            arcsSvg += buildAngleArcSvg(pA, pD, pB, 13, "#dc2626");
+                            arcsSvg += buildAngleArcSvg(pC, pE, pD, 13, "#dc2626");
+                            if (label1) {
+                                textSvg += buildAngleLabel(pA, pD, pB, label1, 22, "#dc2626");
+                                const arrowA = buildOuterArcArrow(pO, pB, pD, pA, r, label1, "#dc2626", 7);
+                                outerArrowsSvg += arrowA.svg;
+                                outerBounds.push(...arrowA.bounds);
+                            }
+                            if (label2) {
+                                textSvg += buildAngleLabel(pC, pE, pD, label2, 21, "#dc2626");
+                            }
+                        }
+                    }
+
+                    const boundsPts = [
+                        pO, pA, pB, pC, pD,
+                        lA, lB, lC, lD,
+                        ...(showExtE ? [pE, lE] : []),
+                        ...getCircleBounds(pO, r),
+                        ...outerBounds
+                    ];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                ${outerArrowsSvg}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                <polygon points="${pA.x},${pA.y} ${pB.x},${pB.y} ${pC.x},${pC.y} ${pD.x},${pD.y}" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+                                ${showExtE ? `
+                                    <line x1="${pC.x}" y1="${pC.y}" x2="${pE.x}" y2="${pE.y}" stroke="${highlightExplanation ? "#2563eb" : "#0f172a"}" stroke-width="1.6"/>
+                                ` : ""}
+                                ${arcsSvg}
+                                <circle cx="${pO.x}" cy="${pO.y}" r="2.1" fill="#0f172a"/>
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                                <text x="${lD.x}" y="${lD.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+                                ${showExtE ? `<text x="${lE.x}" y="${lE.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${highlightExplanation ? "#2563eb" : "#0f172a"}">E</text>` : ""}
+                                ${textSvg}
+                            </svg>
+                            ${highlightExplanation && caption ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">${caption}</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                // パターン3：△ABC と △ADE（Eは線分AB内、Cは線分AD内、BCとDEの交点F、A,C,E,Fが同一円周上）
+                const drawTwoTrianglesCyclicSvg = (opts) => {
+                    const {
+                        abcDeg = 52,
+                        adeDeg = 44,
+                        bacDeg = 96,
+                        highlightExplanation = false,
+                        caption = ""
+                    } = opts;
+
+                    const cx = 120;
+                    const cy = 78;
+                    const r = 32;
+
+                    const O = { x: cx, y: cy };
+                    const A = ptOnCircle(cx, cy, r, -90);
+                    const E = ptOnCircle(cx, cy, r, 152);
+                    const F = ptOnCircle(cx, cy, r, 90);
+                    const C = ptOnCircle(cx, cy, r, 28);
+
+                    const lineIntersect = (p1, p2, p3, p4) => {
+                        const denom = (p1.x - p2.x) * (p3.y - p4.y) - (p1.y - p2.y) * (p3.x - p4.x);
+                        if (Math.abs(denom) < 1e-6) return { x: p1.x, y: p1.y };
+                        const t = ((p1.x - p3.x) * (p3.y - p4.y) - (p1.y - p3.y) * (p3.x - p4.x)) / denom;
+                        return {
+                            x: +(p1.x + t * (p2.x - p1.x)).toFixed(2),
+                            y: +(p1.y + t * (p2.y - p1.y)).toFixed(2)
+                        };
+                    };
+
+                    const B = lineIntersect(A, E, C, F);
+                    const D = lineIntersect(A, C, E, F);
+
+                    const [pO, pA, pB, pC, pD, pE, pF, lA, lB, lC, lD, lE, lF] = rotatePoints([
+                        O, A, B, C, D, E, F,
+                        { x: +(A.x).toFixed(2), y: +(A.y - 11).toFixed(2) },
+                        { x: +(B.x - 9).toFixed(2), y: +(B.y + 8).toFixed(2) },
+                        { x: +(C.x + 10).toFixed(2), y: +(C.y - 4).toFixed(2) },
+                        { x: +(D.x + 9).toFixed(2), y: +(D.y + 8).toFixed(2) },
+                        { x: +(E.x - 11).toFixed(2), y: +(E.y + 1).toFixed(2) },
+                        { x: +(F.x).toFixed(2), y: +(F.y + 11).toFixed(2) }
+                    ]);
+
+                    let arcsSvg = "";
+                    let textSvg = "";
+
+                    arcsSvg += buildAngleArcSvg(pB, pC, pA, 12, "#2563eb");
+                    arcsSvg += buildAngleArcSvg(pD, pA, pE, 12, "#0f766e");
+                    textSvg += buildAngleLabel(pB, pC, pA, `${abcDeg}°`, 21, "#2563eb");
+                    textSvg += buildAngleLabel(pD, pA, pE, `${adeDeg}°`, 21, "#0f766e");
+
+                    if (highlightExplanation) {
+                        const bfdDeg = 180 - bacDeg;
+                        arcsSvg += buildAngleArcSvg(pA, pC, pE, 13, "#dc2626");
+                        arcsSvg += buildAngleArcSvg(pF, pD, pB, 11, "#dc2626");
+                        textSvg += buildAngleLabel(pA, pC, pE, `x°`, 21, "#dc2626");
+                        textSvg += buildAngleLabel(pF, pD, pB, `${bfdDeg}°`, 21, "#dc2626");
+                    }
+
+                    const boundsPts = [
+                        pO, pA, pB, pC, pD, pE, pF,
+                        lA, lB, lC, lD, lE, lF,
+                        ...getCircleBounds(pO, r)
+                    ];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 295px; height: auto; display: block; margin: 0 auto;">
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pB.x}" y2="${pB.y}" stroke="#0f172a" stroke-width="1.6"/>
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pD.x}" y2="${pD.y}" stroke="#0f172a" stroke-width="1.6"/>
+                                <line x1="${pB.x}" y1="${pB.y}" x2="${pC.x}" y2="${pC.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="${pD.x}" y1="${pD.y}" x2="${pE.x}" y2="${pE.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                ${arcsSvg}
+                                <circle cx="${pF.x}" cy="${pF.y}" r="2.3" fill="#0f172a"/>
+                                <text x="${lA.x}" y="${lA.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lC.x}" y="${lC.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                                <text x="${lD.x}" y="${lD.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+                                <text x="${lE.x}" y="${lE.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">E</text>
+                                <text x="${lF.x}" y="${lF.y}" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">F</text>
+                                ${textSvg}
+                            </svg>
+                            ${highlightExplanation && caption ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">${caption}</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                const pattern = Math.floor(Math.random() * 4);
+
+                // パターン0：対角の和 ＝ 180°
+                if (pattern === 0) {
+                    const cases = [
+                        { given: 74, ans: 106 },
+                        { given: 82, ans: 98 },
+                        { given: 115, ans: 65 },
+                        { given: 68, ans: 112 }
+                    ];
+                    const c = cases[Math.floor(Math.random() * cases.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                円の周上に 4 点 A、B、C、D がこの順にあり、四角形 ABCD は円に内接している。∠BAD ＝ ${c.given}° のとき、∠BCD の大きさを求めなさい。
+                            </div>
+                            ${drawCyclicQuadSvg({ showExtE: false, highlightExplanation: false })}
+                        `,
+                        answer: `<strong>${c.ans}°</strong>`,
+                        explanation: `
+                            <strong>① 円に内接する四角形の対角の和を使う</strong><br>
+                            四角形 ABCD は円に内接しているので、向かい合う角の和は 180° である。<br>
+                            よって、∠BCD ＝ 180° － ∠BAD ＝ 180° － ${c.given}° ＝ <strong>${c.ans}°</strong> である。
+                            ${drawCyclicQuadSvg({
+                                showExtE: false,
+                                highlightExplanation: true,
+                                highlightType: "opposite",
+                                label1: `${c.given}°`,
+                                label2: `${c.ans}°`,
+                                caption: `∠BAD ＋ ∠BCD ＝ 180° より ∠BCD ＝ 180° － ${c.given}° ＝ ${c.ans}°`
+                            })}
+                        `,
+                        selfCheck: [
+                            `∠BAD と向かい合う角が ∠BCD になっているか？見直しでは 4 点 A→B→C→D の順を確認しよう。`,
+                            `180° － ${c.given}° の計算を間違えていないか？見直しでは ${c.given}° ＋ ${c.ans}° ＝ 180° になるか確かめよう。`
+                        ]
+                    };
+                }
+
+                // パターン1：外角 ＝ 対角の内角
+                if (pattern === 1) {
+                    const degs = [67, 78, 85, 94];
+                    const deg = degs[Math.floor(Math.random() * degs.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                四角形 ABCD は円に内接しており、辺 BC を E まで延長する。∠BAD ＝ ${deg}° のとき、∠DCE の大きさを求めなさい。
+                            </div>
+                            ${drawCyclicQuadSvg({ showExtE: true, highlightExplanation: false })}
+                        `,
+                        answer: `<strong>${deg}°</strong>`,
+                        explanation: `
+                            <strong>① 内接四角形の外角と対角の内角の関係を使う</strong><br>
+                            円に内接する四角形の外角は、その内角と向かい合う角（対角）の内角に等しい。<br>
+                            ∠DCE は内角 ∠BCD の外角であり、それと向かい合う内角は ∠BAD なので、<br>
+                            ∠DCE ＝ ∠BAD ＝ <strong>${deg}°</strong> である。<br>
+                            （別解：∠BCD ＝ 180° － ${deg}° なので、∠DCE ＝ 180° － (180° － ${deg}°) ＝ ${deg}°）
+                            ${drawCyclicQuadSvg({
+                                showExtE: true,
+                                highlightExplanation: true,
+                                highlightType: "exterior",
+                                label1: `${deg}°`,
+                                label2: `${deg}°`,
+                                caption: `外角 ∠DCE ＝ 対角の内角 ∠BAD ＝ ${deg}°`
+                            })}
+                        `,
+                        selfCheck: [
+                            `∠DCE を 180° － ${deg}° と間違えていないか？見直しでは「外角 ＝ 対角の内角」を確認しよう。`
+                        ]
+                    };
+                }
+
+                // パターン2：対角の和と三角形の内角の和を組み合わせる応用
+                if (pattern === 2) {
+                    const appCases = [
+                        { aDeg: 76, adbDeg: 38, cDeg: 104, target: 66 },
+                        { aDeg: 84, adbDeg: 42, cDeg: 96, target: 54 },
+                        { aDeg: 70, adbDeg: 35, cDeg: 110, target: 75 },
+                        { aDeg: 88, adbDeg: 46, cDeg: 92, target: 46 }
+                    ];
+                    const ac = appCases[Math.floor(Math.random() * appCases.length)];
+
+                    return {
+                        problem: `
+                            <div>
+                                四角形 ABCD は円に内接しており、∠BAD ＝ ${ac.aDeg}°、∠ADB ＝ ${ac.adbDeg}° のとき、∠CBD の大きさを求めなさい。
+                            </div>
+                            ${drawCyclicQuadSvg({ showExtE: false, highlightExplanation: false })}
+                        `,
+                        answer: `<strong>${ac.target}°</strong>`,
+                        explanation: `
+                            <strong>① 対角の和（180°）から ∠BCD を求める</strong><br>
+                            ∠BCD ＝ 180° － ∠BAD ＝ 180° － ${ac.aDeg}° ＝ ${ac.cDeg}° である。<br><br>
+                            <strong>② 弧 AB に対する円周角の等しさ（∠ACB ＝ ∠ADB）を使う</strong><br>
+                            同じ弧 AB に対する円周角なので、∠ACB ＝ ∠ADB ＝ ${ac.adbDeg}° である。<br><br>
+                            <strong>③ △BCD の内角の和から ∠CBD を求める</strong><br>
+                            ∠CBD ＝ 180° － (${ac.cDeg}° ＋ ${ac.adbDeg}°) ＝ <strong>${ac.target}°</strong> である。
+                            ${drawCyclicQuadSvg({
+                                showExtE: false,
+                                highlightExplanation: true,
+                                highlightType: "triangle",
+                                label1: `${ac.aDeg}°`,
+                                label2: `${ac.cDeg}°`,
+                                caption: `∠BCD ＝ ${ac.cDeg}°、∠ACB ＝ ${ac.adbDeg}° より ∠CBD ＝ ${ac.target}°`
+                            })}
+                        `,
+                        selfCheck: [
+                            `∠BCD（${ac.cDeg}°）を正しく求められたか？見直しでは ${ac.aDeg}° ＋ ${ac.cDeg}° ＝ 180° を確認しよう。`,
+                            `180° － (${ac.cDeg}° ＋ ${ac.adbDeg}°) の計算を間違えていないか？見直しでは ${ac.cDeg}° ＋ ${ac.adbDeg}° ＋ ${ac.target}° ＝ 180° になるか検算しよう。`
+                        ]
+                    };
+                }
+
+                // パターン3：△ABC と △ADE（Eは線分AB内、Cは線分AD内、BCとDEの交点F、A,C,E,Fが同一円周上）
+                const triCases = [
+                    { abc: 52, ade: 44 },
+                    { abc: 38, ade: 47 },
+                    { abc: 46, ade: 53 },
+                    { abc: 35, ade: 49 }
+                ];
+                const tc = triCases[Math.floor(Math.random() * triCases.length)];
+                const bacDeg = tc.abc + tc.ade;
+                const bfdDeg = 180 - bacDeg;
+
+                return {
+                    problem: `
+                        <div>
+                            △ABC と △ADE があり、点 C は線分 AD 上、点 E は線分 AB 上にある。線分 BC と線分 DE の交点を F とするとき、4 点 A、C、E、F は同一の円の円周上にある。∠ABC ＝ ${tc.abc}°、∠ADE ＝ ${tc.ade}° のとき、∠BAC の大きさを求めなさい。
+                        </div>
+                        ${drawTwoTrianglesCyclicSvg({ abcDeg: tc.abc, adeDeg: tc.ade, bacDeg, highlightExplanation: false })}
+                    `,
+                    answer: `<strong>${bacDeg}°</strong>`,
+                    explanation: `
+                        <strong>① ∠BAC を x° とおき、∠CFE と ∠BFD を表す</strong><br>
+                        ∠BAC ＝ x° とする。<br>
+                        4 点 A、C、E、F は同一円周上にあるので、四角形 ACFE は円に内接している。<br>
+                        内接四角形の向かい合う角の和は 180° なので、<br>
+                        ∠CFE ＝ 180° － x° である。<br>
+                        対頂角は等しいので、<br>
+                        ∠BFD ＝ ∠CFE ＝ 180° － x° となる。<br><br>
+                        <strong>② ブーメラン型の性質で方程式を立てて解く</strong><br>
+                        凹四角形 ABFD（ブーメラン型）において、∠BFD ＝ ∠BAC ＋ ∠ABC ＋ ∠ADE なので、<br>
+                        x ＋ ${tc.abc} ＋ ${tc.ade} ＝ 180 － x<br>
+                        x ＋ ${bacDeg} ＝ 180 － x<br>
+                        2x ＝ 180 － ${bacDeg} ＝ ${bfdDeg}<br>
+                        x ＝ <strong>${bacDeg}</strong><br>
+                        よって、∠BAC ＝ <strong>${bacDeg}°</strong> である。
+                        ${drawTwoTrianglesCyclicSvg({
+                            abcDeg: tc.abc,
+                            adeDeg: tc.ade,
+                            bacDeg,
+                            highlightExplanation: true,
+                            caption: `x ＋ ${tc.abc} ＋ ${tc.ade} ＝ 180 － x より x ＝ ${bacDeg}（∠BAC ＝ ${bacDeg}°）`
+                        })}
+                    `,
+                    selfCheck: [
+                        `内接四角形 ACFE の対角の和（180°）から ∠CFE ＝ 180° － x°、対頂角から ∠BFD ＝ 180° － x° と表せたか？`,
+                        `ブーメラン型の式 x ＋ ${tc.abc} ＋ ${tc.ade} ＝ 180 － x を解き、∠BAC ＝ ${bacDeg}° をあてはめて両辺（${bacDeg * 2} ＝ ${180 - bacDeg + bacDeg} ではなく、左辺 ${bacDeg + tc.abc + tc.ade} ＝ ${bfdDeg}、右辺 180 － ${bacDeg} ＝ ${bfdDeg}）が一致するか確かめよう！`
+                    ]
+                };
+            }
+        },
+        "平行線と弧": {
+            category: "円",
+            level: "公立",
+            formula: `
+                <div style="line-height: 1.65;">
+                    <strong>平行線と弧の性質：</strong><br>
+                    円の 2 本の弦が平行であるとき、その 2 弦によって切り取られる<strong>弧の長さは等しい</strong>。<br>
+                    　・<strong>AB // CD</strong> ならば <strong><span style="position:relative;display:inline-block;">AC<span style="position:absolute;top:-0.28em;left:0;width:100%;text-align:center;font-size:0.7em;line-height:0.9;">⌒</span></span> ＝ <span style="position:relative;display:inline-block;">BD<span style="position:absolute;top:-0.28em;left:0;width:100%;text-align:center;font-size:0.7em;line-height:0.9;">⌒</span></span></strong><br>
+                    　・等しい弧に対する<strong>円周角</strong>や<strong>中心角</strong>も等しくなる。<br>
+                    ※ 独立した定理として扱われにくい性質なので、記述証明では直接使わず「平行線の錯角（∠ABC ＝ ∠DCB）」などから弧の等しさを導こう。
+                </div>
+
+                <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 8px;">
+                    <!-- 公式1つ目の図：直線AB // 直線CD と等しい弧 -->
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                        <div style="font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">
+                            直線AB // 直線CD ⇒ <span style="position:relative;display:inline-block;">AC<span style="position:absolute;top:-0.28em;left:0;width:100%;text-align:center;font-size:0.7em;line-height:0.9;">⌒</span></span> ＝ <span style="position:relative;display:inline-block;">BD<span style="position:absolute;top:-0.28em;left:0;width:100%;text-align:center;font-size:0.7em;line-height:0.9;">⌒</span></span>
+                        </div>
+                        <svg viewBox="0 0 250 185" width="250" height="185" style="width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto;">
+                            <circle cx="125" cy="84" r="44" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+
+                            <!-- 直線AB と 直線CD（円外まで延長） -->
+                            <line x1="62" y1="58.0" x2="188" y2="58.0" stroke="#0f172a" stroke-width="1.6"/>
+                            <line x1="62" y1="110.0" x2="188" y2="110.0" stroke="#0f172a" stroke-width="1.6"/>
+
+                            <!-- 平行を示す矢印マーク -->
+                            <polyline points="123,55.2 127,58.0 123,60.8" fill="none" stroke="#2563eb" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="123,107.2 127,110.0 123,112.8" fill="none" stroke="#2563eb" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- 円周上の点 A, B, C, D -->
+                            <circle cx="88.91" cy="58.0" r="2.2" fill="#0f172a"/>
+                            <circle cx="161.09" cy="58.0" r="2.2" fill="#0f172a"/>
+                            <circle cx="88.91" cy="110.0" r="2.2" fill="#0f172a"/>
+                            <circle cx="161.09" cy="110.0" r="2.2" fill="#0f172a"/>
+
+                            <!-- 左側（弧AC）の外側の両側矢印 -->
+                            <path d="M 83.22,113.25 A 51,51 0 0,1 83.22,54.75" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+                            <polyline points="86.9,110.3 83.22,113.25 81.8,108.7" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="81.8,59.3 83.22,54.75 86.9,57.7" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="71.5" y1="81.2" x2="75.5" y2="86.8" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round"/>
+                            <line x1="74.5" y1="81.2" x2="78.5" y2="86.8" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round"/>
+
+                            <!-- 右側（弧BD）の外側の両側矢印 -->
+                            <path d="M 166.78,54.75 A 51,51 0 0,1 166.78,113.25" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+                            <polyline points="163.1,57.7 166.78,54.75 168.2,59.3" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="168.2,108.7 166.78,113.25 163.1,110.3" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="173.5" y1="81.2" x2="177.5" y2="86.8" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round"/>
+                            <line x1="176.5" y1="81.2" x2="180.5" y2="86.8" stroke="#dc2626" stroke-width="1.35" stroke-linecap="round"/>
+
+                            <!-- 点ラベル -->
+                            <text x="82" y="50" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                            <text x="168" y="50" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                            <text x="82" y="118" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                            <text x="168" y="118" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+
+                            <text x="125" y="168" font-size="8.8" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">直線AB // 直線CD ならば 弧AC ＝ 弧BD</text>
+                        </svg>
+                    </div>
+
+                    <!-- 公式2つ目の図：錯角と等しい弧 -->
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center;">
+                        <div style="font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">錯角と等しい弧の関係</div>
+                        <svg viewBox="0 0 250 185" width="250" height="185" style="width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto;">
+                            <circle cx="125" cy="82" r="43" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+
+                            <line x1="95.4" y1="53.3" x2="154.6" y2="53.3" stroke="#0f172a" stroke-width="1.65"/>
+                            <line x1="95.4" y1="110.7" x2="154.6" y2="110.7" stroke="#0f172a" stroke-width="1.65"/>
+
+                            <!-- 平行マーク -->
+                            <polyline points="123,50.7 126.8,53.3 123,55.9" fill="none" stroke="#2563eb" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="123,108.1 126.8,110.7 123,113.3" fill="none" stroke="#2563eb" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- 弦 BC -->
+                            <line x1="154.6" y1="53.3" x2="95.4" y2="110.7" stroke="#0f172a" stroke-width="1.5"/>
+
+                            <!-- ∠ABC の角度弧 -->
+                            <path d="M 142.6,53.3 A 12,12 0 0,0 146.3,62.1" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+                            <text x="136" y="62.5" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+
+                            <!-- ∠DCB の角度弧 -->
+                            <path d="M 107.4,110.7 A 12,12 0 0,0 103.7,101.9" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+                            <text x="114" y="101.5" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">a°</text>
+
+                            <!-- 点ラベル -->
+                            <text x="88" y="47" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                            <text x="162" y="47" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                            <text x="88" y="117" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                            <text x="162" y="117" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+
+                            <text x="125" y="162" font-size="8.2" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">AB//CDならば平行線の錯角より角ABC＝角DCB、</text>
+                            <text x="125" y="174" font-size="8.2" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">したがって弧AC＝弧BD</text>
+                        </svg>
+                    </div>
+                </div>
+            `,
+            selfCheck: [
+                "どの 2 本の弦が平行で、どの 2 つの弧が等しくなるか正しく読み取れているか？見直しでは平行な 2 弦の両端を結んで対応する弧を確認しよう。",
+                "等しい弧に対する円周角と、平行線の錯角・同位角を混同していないか？見直しでは「平行線」と「同じ弧」の両方から角の等しさを確かめよう。",
+                "証明に書くときは、平行線の錯角（∠ABC ＝ ∠DCB）から弧の等しさ（弧 AC ＝ 弧 BD）につなげる流れになっているか確認しよう。"
+            ],
+            generateRandom: function () {
+                const { rotatePoints, getViewBox } = window.createFigureRotator({ cx: 125, cy: 84, pad: 34 });
+
+                const ptOnCircle = (cx, cy, r, deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    return {
+                        x: +(cx + r * Math.cos(rad)).toFixed(2),
+                        y: +(cy + r * Math.sin(rad)).toFixed(2)
+                    };
+                };
+
+                const angleFromCenter = (centerPt, pt) => Math.atan2(pt.y - centerPt.y, pt.x - centerPt.x);
+
+                const ptAtAngle = (centerPt, r, rad) => ({
+                    x: +(centerPt.x + r * Math.cos(rad)).toFixed(2),
+                    y: +(centerPt.y + r * Math.sin(rad)).toFixed(2)
+                });
+
+                const outward = (cx, cy, pt, dist) => {
+                    const vx = pt.x - cx;
+                    const vy = pt.y - cy;
+                    const len = Math.hypot(vx, vy) || 1;
+                    return {
+                        x: +(pt.x + (vx / len) * dist).toFixed(2),
+                        y: +(pt.y + (vy / len) * dist).toFixed(2)
+                    };
+                };
+
+                const getCircleBounds = (centerPt, r) => [
+                    { x: +(centerPt.x - r).toFixed(2), y: centerPt.y },
+                    { x: +(centerPt.x + r).toFixed(2), y: centerPt.y },
+                    { x: centerPt.x, y: +(centerPt.y - r).toFixed(2) },
+                    { x: centerPt.x, y: +(centerPt.y + r).toFixed(2) }
+                ];
+
+                const buildArrowHead = (tipPt, dirX, dirY, color, len = 4.4, spread = 0.52) => {
+                    const baseAngle = Math.atan2(dirY, dirX);
+                    const backAngle = baseAngle + Math.PI;
+                    const a1 = backAngle + spread;
+                    const a2 = backAngle - spread;
+
+                    const w1x = +(tipPt.x + len * Math.cos(a1)).toFixed(2);
+                    const w1y = +(tipPt.y + len * Math.sin(a1)).toFixed(2);
+                    const w2x = +(tipPt.x + len * Math.cos(a2)).toFixed(2);
+                    const w2y = +(tipPt.y + len * Math.sin(a2)).toFixed(2);
+
+                    return `<polyline points="${w1x},${w1y} ${tipPt.x},${tipPt.y} ${w2x},${w2y}" fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+                };
+
+                // 等しいマーク（//）を円弧の中点付近に描画
+                const buildEqualTickMarks = (centerPt, radius, rad, color, tickLen = 4.5, gap = 2.4) => {
+                    const mid = ptAtAngle(centerPt, radius, rad);
+                    // 接線方向と法線（半径）方向
+                    const tanX = -Math.sin(rad);
+                    const tanY = Math.cos(rad);
+                    const radX = Math.cos(rad);
+                    const radY = Math.sin(rad);
+
+                    const c1x = mid.x - tanX * gap;
+                    const c1y = mid.y - tanY * gap;
+                    const c2x = mid.x + tanX * gap;
+                    const c2y = mid.y + tanY * gap;
+
+                    const half = tickLen / 2;
+                    const l1 = `<line x1="${+(c1x - radX * half).toFixed(2)}" y1="${+(c1y - radY * half).toFixed(2)}" x2="${+(c1x + radX * half).toFixed(2)}" y2="${+(c1y + radY * half).toFixed(2)}" stroke="${color}" stroke-width="1.3" stroke-linecap="round"/>`;
+                    const l2 = `<line x1="${+(c2x - radX * half).toFixed(2)}" y1="${+(c2y - radY * half).toFixed(2)}" x2="${+(c2x + radX * half).toFixed(2)}" y2="${+(c2y + radY * half).toFixed(2)}" stroke="${color}" stroke-width="1.3" stroke-linecap="round"/>`;
+
+                    return `${l1}${l2}`;
+                };
+
+                const buildArcWithArrows = (centerPt, radius, startRad, deltaRad, sweepFlag, color, label = "", labelRadius = 0, equalTick = false, tickOffsetRad = 0) => {
+                    const endRad = sweepFlag === 1 ? startRad + deltaRad : startRad - deltaRad;
+                    const sPt = ptAtAngle(centerPt, radius, startRad);
+                    const ePt = ptAtAngle(centerPt, radius, endRad);
+
+                    const sTanX = sweepFlag === 1 ? -Math.sin(startRad) : Math.sin(startRad);
+                    const sTanY = sweepFlag === 1 ? Math.cos(startRad) : -Math.cos(startRad);
+                    const eTanX = sweepFlag === 1 ? -Math.sin(endRad) : Math.sin(endRad);
+                    const eTanY = sweepFlag === 1 ? Math.cos(endRad) : -Math.cos(endRad);
+
+                    const headAtStart = buildArrowHead(sPt, -sTanX, -sTanY, color);
+                    const headAtEnd = buildArrowHead(ePt, eTanX, eTanY, color);
+
+                    const arcPath = `<path d="M ${sPt.x},${sPt.y} A ${radius},${radius} 0 0,${sweepFlag} ${ePt.x},${ePt.y}" fill="none" stroke="${color}" stroke-width="1.35"/>`;
+
+                    const midRad = sweepFlag === 1 ? startRad + deltaRad / 2 : startRad - deltaRad / 2;
+                    const tickSvg = equalTick
+                        ? buildEqualTickMarks(centerPt, radius, midRad + (sweepFlag === 1 ? tickOffsetRad : -tickOffsetRad), color)
+                        : "";
+
+                    let labelSvg = "";
+                    if (label && labelRadius > 0) {
+                        const lPt = ptAtAngle(centerPt, labelRadius, midRad);
+                        labelSvg = `<text x="${lPt.x}" y="${lPt.y}" font-size="8.2" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="${color}">${label}</text>`;
+                    }
+
+                    return `${arcPath}${headAtStart}${headAtEnd}${tickSvg}${labelSvg}`;
+                };
+
+                const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+
+                const arcOver = (label) =>
+                    `<span style="position:relative;display:inline-block;">${label}<span style="position:absolute;top:-0.28em;left:0;width:100%;text-align:center;font-size:0.7em;line-height:0.9;">⌒</span></span>`;
+
+                // パターン0：円周全体の長さから弧の長さを求める問題
+                const drawParallelArcLengthSvg = (opts) => {
+                    const {
+                        arcAC = 8,
+                        arcCD = 12,
+                        highlightExplanation = false,
+                        caption = ""
+                    } = opts;
+
+                    const cx = 125;
+                    const cy = 84;
+                    const r = 44;
+
+                    const O = { x: cx, y: cy };
+                    const A = ptOnCircle(cx, cy, r, -145);
+                    const B = ptOnCircle(cx, cy, r, -35);
+                    const C = ptOnCircle(cx, cy, r, 145);
+                    const D = ptOnCircle(cx, cy, r, 35);
+
+                    const [pO, pA, pB, pC, pD, lA, lB, lC, lD] = rotatePoints([
+                        O, A, B, C, D,
+                        outward(cx, cy, A, 13),
+                        outward(cx, cy, B, 13),
+                        outward(cx, cy, C, 13),
+                        outward(cx, cy, D, 13)
+                    ]);
+
+                    const acArcSvg = highlightExplanation
+                        ? `<path d="M ${pA.x},${pA.y} A ${r},${r} 0 0,0 ${pC.x},${pC.y}" fill="none" stroke="#dc2626" stroke-width="2.4"/>`
+                        : "";
+                    const bdArcSvg = highlightExplanation
+                        ? `<path d="M ${pB.x},${pB.y} A ${r},${r} 0 0,1 ${pD.x},${pD.y}" fill="none" stroke="#dc2626" stroke-width="2.4"/>`
+                        : "";
+
+                    const boundsPts = [pO, pA, pB, pC, pD, lA, lB, lC, lD, ...getCircleBounds(pO, r)];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 285px; height: auto; display: block; margin: 0 auto;">
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${r}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pB.x}" y2="${pB.y}" stroke="${highlightExplanation ? "#2563eb" : "#0f172a"}" stroke-width="1.7"/>
+                                <line x1="${pC.x}" y1="${pC.y}" x2="${pD.x}" y2="${pD.y}" stroke="${highlightExplanation ? "#2563eb" : "#0f172a"}" stroke-width="1.7"/>
+                                ${acArcSvg}
+                                ${bdArcSvg}
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                                <text x="${lD.x}" y="${lD.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+                                ${highlightExplanation ? `
+                                    <text x="${(pA.x + pC.x) / 2 - 14}" y="${(pA.y + pC.y) / 2}" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">${arcAC}cm</text>
+                                    <text x="${(pB.x + pD.x) / 2 + 14}" y="${(pB.y + pD.y) / 2}" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#dc2626">${arcAC}cm</text>
+                                    <text x="${(pC.x + pD.x) / 2}" y="${(pC.y + pD.y) / 2 + 13}" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f766e">${arcCD}cm</text>
+                                ` : ""}
+                            </svg>
+                            ${highlightExplanation && caption ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">${caption}</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                // パターン1：AD // BC、AB ＝ BC の四角形 ABCD が円 O に内接、AE は直径、∠ADC ＝ adcDeg°
+                const drawInscribedQuadArcRatioSvg = (opts = {}) => {
+                    const {
+                        adcDeg = 70,
+                        halfDeg = 35,
+                        adDeg = 35,
+                        beDeg = 55,
+                        ecDeg = 20,
+                        ratioText = "7 ： 11 ： 4",
+                        highlightExplanation = false
+                    } = opts;
+
+                    const cx = 125;
+                    const cy = 84;
+                    const r = 40;
+                    const O = { x: cx, y: cy };
+
+                    const A = ptOnCircle(cx, cy, r, -135);
+                    const B = ptOnCircle(cx, cy, r, -65);
+                    const C = ptOnCircle(cx, cy, r, 15);
+                    const D = ptOnCircle(cx, cy, r, 155);
+                    const E = ptOnCircle(cx, cy, r, 45);
+
+                    const [pO, pA, pB, pC, pD, pE, lO, lA, lB, lC, lD, lE] = rotatePoints([
+                        O, A, B, C, D, E,
+                        { x: cx + 7, y: cy - 7 },
+                        outward(cx, cy, A, 12),
+                        outward(cx, cy, B, 12),
+                        outward(cx, cy, C, 12),
+                        outward(cx, cy, D, 12),
+                        outward(cx, cy, E, 12)
+                    ]);
+
+                    const rActual = Math.hypot(pA.x - pO.x, pA.y - pO.y);
+
+                    // 1段目：角ADCに対応する弧（弧ABC）の両側矢印
+                    const rArrowInner = rActual + 6.5;
+                    const rTextInner = rActual + 14.5;
+
+                    // 2段目：弧AB・弧BCの両側矢印（弧ABCの外側）
+                    const rArrowOuter = rActual + 22;
+                    const rTextOuter = rActual + 30.5;
+
+                    const angA = angleFromCenter(pO, pA);
+                    const angB = angleFromCenter(pO, pB);
+                    const angC = angleFromCenter(pO, pC);
+                    const angD = angleFromCenter(pO, pD);
+
+                    const twoPi = Math.PI * 2;
+                    const deltaABC = ((angC - angA) % twoPi + twoPi) % twoPi;
+                    const deltaAB = ((angB - angA) % twoPi + twoPi) % twoPi;
+                    const deltaBC = ((angC - angB) % twoPi + twoPi) % twoPi;
+                    const deltaDA = ((angA - angD) % twoPi + twoPi) % twoPi;
+
+                    // 角ADCに対応する弧（弧ABC）の外側両側矢印と円周角
+                    const abcArrowSvg = buildArcWithArrows(pO, rArrowInner, angA, deltaABC, 1, "#d97706", `${adcDeg}°`, rTextInner, false);
+
+                    // そのさらに外側に 弧AB、弧BC に対応する両側矢印と円周角（弧BCの矢印に等しいマーク）
+                    const abArrowSvg = buildArcWithArrows(pO, rArrowOuter, angA, deltaAB, 1, "#dc2626", `${halfDeg}°`, rTextOuter, false);
+                    const bcArrowSvg = buildArcWithArrows(pO, rArrowOuter, angB, deltaBC, 1, "#2563eb", `${halfDeg}°`, rTextOuter, true, -0.16);
+
+                    // 弧AD の外側にも両側矢印と円周角の値（弧ADの矢印に等しいマーク）
+                    const adArrowSvg = buildArcWithArrows(pO, rArrowInner, angD, deltaDA, 1, "#0f766e", `${adDeg}°`, rTextInner, true, -0.18);
+
+                    const boundsPts = [
+                        pO, pA, pB, pC, pD, pE,
+                        lA, lB, lC, lD, lE,
+                        ...getCircleBounds(pO, rTextOuter + 5)
+                    ];
+
+                    return `
+                        <div style="margin: 10px 0 8px 0; text-align: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                            <svg viewBox="${getViewBox(boundsPts)}" style="width: 100%; max-width: 310px; height: auto; display: block; margin: 0 auto;">
+                                <circle cx="${pO.x}" cy="${pO.y}" r="${rActual.toFixed(2)}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+
+                                <!-- 直径 AE -->
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pE.x}" y2="${pE.y}" stroke="#2563eb" stroke-width="1.55" stroke-dasharray="3,2"/>
+                                <circle cx="${pO.x}" cy="${pO.y}" r="2" fill="#2563eb"/>
+                                <text x="${lO.x}" y="${lO.y}" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2563eb">O</text>
+
+                                <!-- 四角形 ABCD の辺（AD // BC, AB ＝ BC） -->
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pB.x}" y2="${pB.y}" stroke="#0f172a" stroke-width="1.65"/>
+                                <line x1="${pB.x}" y1="${pB.y}" x2="${pC.x}" y2="${pC.y}" stroke="#0f172a" stroke-width="1.65"/>
+                                <line x1="${pC.x}" y1="${pC.y}" x2="${pD.x}" y2="${pD.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="${pD.x}" y1="${pD.y}" x2="${pA.x}" y2="${pA.y}" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="${pA.x}" y1="${pA.y}" x2="${pE.x}" y2="${pE.y}" stroke="#0f766e" stroke-width="1.35"/>
+
+                                <!-- 点ラベル -->
+                                <text x="${lA.x}" y="${lA.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">A</text>
+                                <text x="${lB.x}" y="${lB.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">B</text>
+                                <text x="${lC.x}" y="${lC.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">C</text>
+                                <text x="${lD.x}" y="${lD.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">D</text>
+                                <text x="${lE.x}" y="${lE.y}" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#0f172a">E</text>
+
+                                ${highlightExplanation ? `${abcArrowSvg}${abArrowSvg}${bcArrowSvg}${adArrowSvg}` : ""}
+                            </svg>
+                            ${highlightExplanation ? `<div style="margin-top: 4px; font-size: 9.5px; font-weight: bold; color: #0f766e;">円周角の比：${halfDeg}° : ${beDeg}° : ${ecDeg}° ＝ ${ratioText}</div>` : ""}
+                        </div>
+                    `;
+                };
+
+                const pattern = Math.floor(Math.random() * 2);
+
+                // パターン0：円周全体の長さから弧の長さを求める問題
+                if (pattern === 0) {
+                    const cases = [
+                        { ac: 7, cd: 11, sum: 25 },
+                        { ac: 8, cd: 10, sum: 26 },
+                        { ac: 6, cd: 13, sum: 25 },
+                        { ac: 9, cd: 12, sum: 30 }
+                    ];
+                    const c = cases[Math.floor(Math.random() * cases.length)];
+                    const bd = c.ac;
+                    const ab = c.sum - c.ac - bd - c.cd;
+
+                    return {
+                        problem: `
+                            <div>
+                                円の周上に 4 点 A、B、C、D があり、弦 AB と弦 CD は平行（AB // CD）である。${arcOver("AC")} ＝ ${c.ac} cm、${arcOver("CD")} ＝ ${c.cd} cm、円周全体の長さが ${c.sum} cm のとき、${arcOver("AB")} の長さを求めなさい。
+                            </div>
+                            ${drawParallelArcLengthSvg({ arcAC: c.ac, arcCD: c.cd, highlightExplanation: false })}
+                        `,
+                        answer: `<strong>${ab} cm</strong>`,
+                        explanation: `
+                            <strong>① 平行な2弦の間にある弧は等しいことを使う</strong><br>
+                            AB // CD なので、2 弦によって切り取られる ${arcOver("AC")} と ${arcOver("BD")} の長さは等しい。<br>
+                            よって、${arcOver("BD")} ＝ ${arcOver("AC")} ＝ ${c.ac} cm である。<br><br>
+                            <strong>② 円周全体の長さから ${arcOver("AB")} を求める</strong><br>
+                            ${arcOver("AB")} ＝ ${c.sum} － (${c.ac} ＋ ${bd} ＋ ${c.cd}) ＝ <strong>${ab} cm</strong> である。
+                            ${drawParallelArcLengthSvg({
+                                arcAC: c.ac,
+                                arcCD: c.cd,
+                                highlightExplanation: true,
+                                caption: `${arcOver("BD")} ＝ ${arcOver("AC")} ＝ ${c.ac} cm より ${arcOver("AB")} ＝ ${c.sum} － (${c.ac} ＋ ${c.ac} ＋ ${c.cd}) ＝ ${ab} cm`
+                            })}
+                        `,
+                        selfCheck: [
+                            `${arcOver("AC")} と等しい弧が ${arcOver("BD")} になっているか？見直しでは平行な 2 弦 AB、CD の端どうしを結んで確認しよう。`,
+                            `円周全体 ${c.sum} cm から 3 つの弧（${arcOver("AC")}、${arcOver("BD")}、${arcOver("CD")}）を正しく引けたか？見直しでは ${c.ac} ＋ ${bd} ＋ ${c.cd} ＋ ${ab} ＝ ${c.sum} になるか確かめよう。`
+                        ]
+                    };
+                }
+
+                // パターン1：AD // BC、AB ＝ BC の四角形 ABCD が円 O に内接、AE は直径、∠ADC ＝ adcDeg°
+                const adcCandidates = [70, 60, 50, 80];
+                const adcDeg = adcCandidates[Math.floor(Math.random() * adcCandidates.length)];
+                const halfDeg = adcDeg / 2;
+                const adDeg = halfDeg;
+                const ecDeg = Math.max(10, 90 - adcDeg);
+                const beDeg = 90 - halfDeg;
+                const daeDeg = 90 - halfDeg;
+                const div = gcd(gcd(halfDeg, beDeg), ecDeg);
+                const r1 = halfDeg / div;
+                const r2 = beDeg / div;
+                const r3 = ecDeg / div;
+                const ratioText = `${r1} ： ${r2} ： ${r3}`;
+
+                return {
+                    problem: `
+                        <div>
+                            AD // BC、AB ＝ BC の四角形 ABCD が円 O に内接している。AE は直径で ∠ADC ＝ ${adcDeg}° のとき、次の問いに答えなさい。<br>
+                            ① ∠DAE の大きさ<br>
+                            ② ${arcOver("AB")} ： ${arcOver("BE")} ： ${arcOver("EC")}
+                        </div>
+                        ${drawInscribedQuadArcRatioSvg({ adcDeg, halfDeg, adDeg, beDeg, ecDeg, ratioText, highlightExplanation: false })}
+                    `,
+                    answer: `<strong>① ${daeDeg}°　② ${ratioText}</strong>`,
+                    explanation: `
+                        <strong>① 公式・性質を使って ∠DAE を求める</strong><br>
+                        ・AB ＝ BC より等しい弦に対する弧は等しいので、${arcOver("AB")} ＝ ${arcOver("BC")} である。<br>
+                        ・AD // BC より平行な 2 弦の間の弧は等しいので、${arcOver("AB")} ＝ ${arcOver("DC")} となり、${arcOver("AB")} ＝ ${arcOver("BC")} ＝ ${arcOver("DC")} となる。<br>
+                        ・∠ADC ＝ ${adcDeg}° は ${arcOver("ABC")}（＝ ${arcOver("AB")} ＋ ${arcOver("BC")}）に対する円周角なので、${arcOver("AB")} と ${arcOver("BC")} に対する円周角はそれぞれ ${adcDeg}° ÷ 2 ＝ <strong>${halfDeg}°</strong> である。<br>
+                        ・また、${arcOver("AD")} に対する円周角も <strong>${adDeg}°</strong> となり、${arcOver("AD")} と ${arcOver("BC")} に対する円周角は等しい。<br>
+                        ・AE は直径なので半円に対する円周角は 90° より、∠DAE ＝ 90° － ${halfDeg}° ＝ <strong>${daeDeg}°</strong> である。<br><br>
+                        <strong>② 各弧に対する円周角から弧の長さの比を求める</strong><br>
+                        ・${arcOver("AB")} に対する円周角は <strong>${halfDeg}°</strong> である。<br>
+                        ・${arcOver("BE")} に対する円周角は 90° － ${halfDeg}° ＝ <strong>${beDeg}°</strong> である。<br>
+                        ・${arcOver("EC")} に対する円周角は <strong>${ecDeg}°</strong> である。<br>
+                        ・同じ円では弧の長さは円周角に比例するので、<br>
+                        ${arcOver("AB")} ： ${arcOver("BE")} ： ${arcOver("EC")} ＝ ${halfDeg} ： ${beDeg} ： ${ecDeg} ＝ <strong>${ratioText}</strong> である。
+                        ${drawInscribedQuadArcRatioSvg({ adcDeg, halfDeg, adDeg, beDeg, ecDeg, ratioText, highlightExplanation: true })}
+                    `,
+                    selfCheck: [
+                        `AB ＝ BC と AD // BC から ${arcOver("AB")} ＝ ${arcOver("BC")} ＝ ${arcOver("DC")} が言え、円周角 ${halfDeg}° と直径 90° から ∠DAE ＝ ${daeDeg}° を求められたか？`,
+                        `${arcOver("BE")} と ${arcOver("EC")} に対する円周角をそれぞれ ${beDeg}°、${ecDeg}° と求め、${halfDeg} ： ${beDeg} ： ${ecDeg} を簡単にして ${ratioText} にできたか？`
+                    ]
+                };
+            }
+        },
+
+    };
+})();
