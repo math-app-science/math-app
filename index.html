@@ -6,12 +6,12 @@
     <title>数学公式＆演習アプリ</title>
 
     <!-- Google tag (gtag.js) ※ G-XXXXXXXXXX をご自身の測定IDに差し替えてください -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PBHVVR8Z"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'GTM-PBHVVR8Z');
+        gtag('config', 'G-XXXXXXXXXX');
     </script>
 
     <!-- 初期描画のチラつきを抑えるため、CSS読み込み前にテーマを反映 -->
@@ -352,6 +352,19 @@
             border-radius: 6px;
             margin-bottom: 10px;
         }
+
+        /* フッター・プライバシー表記 */
+        .app-footer {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .app-footer p {
+            margin: 0;
+        }
     </style>
 </head>
 <body>
@@ -443,6 +456,11 @@
         <!-- 4. 問題の更新ボタン -->
         <button type="button" onclick="refreshProblem()" style="background-color: #0284c7; color: white; border: none; border-radius: 5px; cursor: pointer;">問題の更新（別パターン生成）</button>
     </div>
+
+    <!-- フッター：プライバシー表記 -->
+    <footer class="app-footer">
+        <p><strong>プライバシーについて：</strong>本アプリでは学習状況や利用傾向の把握・改善のため、Google Analytics（GA4）を使用してアクセス情報や操作イベントを計測しています。氏名・メールアドレスなど個人を直接特定する情報は収集しません。</p>
+    </footer>
 </div>
 
 <!-- 共有用QRコードモーダル -->
