@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>数学公式＆演習アプリ</title>
 
+    <!-- Google tag (gtag.js) ※ G-XXXXXXXXXX をご自身の測定IDに差し替えてください -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PBHVVR8Z"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GTM-PBHVVR8Z');
+    </script>
+
     <!-- 初期描画のチラつきを抑えるため、CSS読み込み前にテーマを反映 -->
     <script>
         (function () {
@@ -530,6 +539,18 @@
 <script src="formulas/other.js"></script>
 
 <script>
+    /**
+     * Google Analytics（GA4）安全送信ヘルパー
+     * 広告ブロッカーやオフライン環境でもエラーを起こさずイベントを送信する
+     */
+    function trackEvent(eventName, params = {}) {
+        try {
+            if (typeof window.gtag === "function") {
+                window.gtag("event", eventName, params);
+            }
+        } catch (e) {}
+    }
+
     const THEME_STORAGE_KEY = "math_app_theme_mode";
     let currentThemeMode = window.__themeMode || "auto";
 
@@ -554,6 +575,7 @@
             localStorage.setItem(THEME_STORAGE_KEY, mode);
         } catch (e) {}
         applyTheme(mode);
+        trackEvent("theme_change", { theme_mode: mode });
     }
 
     if (window.matchMedia) {
@@ -639,6 +661,11 @@
         } else {
             completedUnitKeys.delete(key);
         }
+        trackEvent("exercise_done_toggle", {
+            category: currentExData.category,
+            unit: currentExData.unit,
+            checked: cb.checked
+        });
     }
 
     function resetCompletedUnits() {
@@ -673,6 +700,11 @@
         document.getElementById('copyUrlBtn').textContent = "リンクをコピー";
         document.getElementById('qrOverlay').style.display = 'block';
         document.getElementById('qrPopup').style.display = 'block';
+
+        trackEvent("open_qr_modal", {
+            category: isUnitPage ? currentData.actualCategory : "top",
+            unit: isUnitPage ? currentData.actualUnit : "top"
+        });
     }
 
     function closeQrModal() {
@@ -695,6 +727,7 @@
             document.body.removeChild(tempInput);
             document.getElementById('copyUrlBtn').textContent = "コピーしました！";
         }
+        trackEvent("copy_share_url", { share_url: shareUrl });
     }
 
     function applyQueryParams() {
@@ -717,7 +750,7 @@
         });
         if (targetOption) {
             unitSelect.value = targetOption.value;
-            loadFormulaContent();
+            loadFormulaContent("shared_url");
         }
     }
 
@@ -851,7 +884,7 @@
         }
     }
 
-    function loadFormulaContent() {
+    function loadFormulaContent(source = "dropdown") {
         const selectedLevel = document.getElementById('levelSelect').value;
         const catSelect = document.getElementById('categorySelect').value;
         const unitVal = document.getElementById('unitSelect').value;
@@ -906,6 +939,14 @@
             currentData.activeAnswer = (generated && generated.answer) ? generated.answer : extractAnswer(expl);
             currentData.activeExplanation = expl;
 
+            // GA4へ単元閲覧イベントを送信
+            trackEvent("view_unit", {
+                category: cat,
+                unit: unit,
+                level: currentData.level || "",
+                source: source
+            });
+
             renderMath('learningArea');
         } else {
             showEmptyState("（データ準備中）");
@@ -932,6 +973,11 @@
             document.getElementById('answerBox').classList.add('hidden');
             document.getElementById('explanationBox').classList.add('hidden');
 
+            trackEvent("refresh_problem", {
+                category: currentData.actualCategory || "",
+                unit: currentData.actualUnit || ""
+            });
+
             renderMath('learningArea');
         } else {
             alert("この単元のランダム生成はまだ準備されていません。");
@@ -943,6 +989,13 @@
         box.classList.toggle('hidden');
         if (!box.classList.contains('hidden')) {
             renderMath('answerBox');
+            if (currentData) {
+                trackEvent("view_answer", {
+                    mode: "learning",
+                    category: currentData.actualCategory || "",
+                    unit: currentData.actualUnit || ""
+                });
+            }
         }
     }
 
@@ -951,6 +1004,13 @@
         box.classList.toggle('hidden');
         if (!box.classList.contains('hidden')) {
             renderMath('explanationBox');
+            if (currentData) {
+                trackEvent("view_explanation", {
+                    mode: "learning",
+                    category: currentData.actualCategory || "",
+                    unit: currentData.actualUnit || ""
+                });
+            }
         }
     }
 
@@ -1002,6 +1062,13 @@
         explRes.innerHTML = "【解説】<br>" + currentExData.explanation;
         explRes.classList.add('hidden');
 
+        // GA4へ演習単元の出題イベントを送信
+        trackEvent("exercise_view_unit", {
+            category: targetCategory,
+            unit: randomSubKey,
+            level: currentExData.level
+        });
+
         renderMath('exercisePopup');
     }
 
@@ -1026,6 +1093,7 @@
     function startExercise() {
         document.getElementById('overlay').style.display = 'block';
         document.getElementById('exercisePopup').style.display = 'block';
+        trackEvent("start_exercise");
         nextExercise();
     }
 
@@ -1091,6 +1159,13 @@
         formulaRes.classList.toggle('hidden');
         if (!formulaRes.classList.contains('hidden')) {
             renderMath('exFormulaResult');
+            if (currentExData) {
+                trackEvent("view_formula", {
+                    mode: "exercise",
+                    category: currentExData.category || "",
+                    unit: currentExData.unit || ""
+                });
+            }
         }
     }
 
@@ -1099,6 +1174,13 @@
         ansRes.classList.toggle('hidden');
         if (!ansRes.classList.contains('hidden')) {
             renderMath('exAnswerResult');
+            if (currentExData) {
+                trackEvent("view_answer", {
+                    mode: "exercise",
+                    category: currentExData.category || "",
+                    unit: currentExData.unit || ""
+                });
+            }
         }
     }
 
@@ -1107,6 +1189,13 @@
         explRes.classList.toggle('hidden');
         if (!explRes.classList.contains('hidden')) {
             renderMath('exExplanationResult');
+            if (currentExData) {
+                trackEvent("view_explanation", {
+                    mode: "exercise",
+                    category: currentExData.category || "",
+                    unit: currentExData.unit || ""
+                });
+            }
         }
     }
 
