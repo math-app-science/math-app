@@ -559,9 +559,13 @@
 <script>
     /**
      * Google Analytics（GA4）安全送信ヘルパー
-     * unit / unit_name を相互補完し、GA4 カスタムディメンション（unit_name / category / level）での集計をしやすくする
+     * formula_utils.js の trackMathEvent / buildUnitAnalyticsParams と挙動を統一する
      */
     function trackEvent(eventName, params = {}) {
+        if (typeof window.trackMathEvent === "function") {
+            window.trackMathEvent(eventName, params);
+            return;
+        }
         try {
             if (typeof window.gtag === "function") {
                 const enrichedParams = { ...params };
@@ -573,6 +577,23 @@
                 window.gtag("event", eventName, enrichedParams);
             }
         } catch (e) {}
+    }
+
+    function getUnitAnalyticsParams(unitName, unitData = {}, extra = {}) {
+        if (typeof window.buildUnitAnalyticsParams === "function") {
+            return window.buildUnitAnalyticsParams(unitName, unitData, extra);
+        }
+        const params = {
+            ...extra,
+            category: extra.category || (unitData && (unitData.actualCategory || unitData.category)) || "",
+            unit: unitName || "",
+            unit_name: unitName || "",
+            level: extra.level || (unitData && unitData.level) || ""
+        };
+        if (params.pattern === "" || params.pattern === undefined || params.pattern === null) {
+            delete params.pattern;
+        }
+        return params;
     }
 
     const THEME_STORAGE_KEY = "math_app_theme_mode";
@@ -685,13 +706,10 @@
         } else {
             completedUnitKeys.delete(key);
         }
-        trackEvent("exercise_done_toggle", {
+        trackEvent("exercise_done_toggle", getUnitAnalyticsParams(currentExData.unit, currentExData, {
             category: currentExData.category,
-            unit: currentExData.unit,
-            unit_name: currentExData.unit,
-            level: currentExData.level || "",
             checked: cb.checked
-        });
+        }));
     }
 
     function resetCompletedUnits() {
@@ -864,4 +882,385 @@
     function showLearningState() {
         const emptyEl = document.getElementById('emptyStateArea');
         const learnEl = document.getElementById('learningArea');
-        if (emptyEl) empty
+        if (emptyEl) emptyEl.classList.add('hidden');
+        if (learnEl) learnEl.classList.remove('hidden');
+    }
+
+    function updateUnits(skipLoad = false) {
+        if (typeof formulaData === "undefined" || Object.keys(formulaData).length === 0) {
+            showEmptyState("公式データを読み込めませんでした。分割ファイルの配置をご確認ください。");
+            return;
+        }
+        const selectedLevel = document.getElementById('levelSelect').value;
+        const cat = document.getElementById('categorySelect').value;
+        const unitSelect = document.getElementById('unitSelect');
+        unitSelect.innerHTML = '';
+        activeCategoryMap = {};
+        unitIndexMap = {};
+
+        const placeholderOpt = document.createElement('option');
+        placeholderOpt.value = "";
+        placeholderOpt.textContent = "-- 単元を選択してください --";
+        unitSelect.appendChild(placeholderOpt);
+
+        let targetCategories = [];
+        if (cat === "全て") {
+            targetCategories = Object.keys(formulaData);
+        } else if (formulaData[cat]) {
+            targetCategories = [cat];
+        }
+
+        let count = 1;
+        targetCategories.forEach(category => {
+            Object.keys(formulaData[category]).forEach(unit => {
+                const levelStr = formulaData[category][unit].level || "";
+                const matchesLevel = (selectedLevel === "全て") || levelStr.includes(selectedLevel);
+
+                if (matchesLevel) {
+                    let optVal = cat === "全て" ? `${category}___${unit}` : unit;
+                    let optText = cat === "全て" ? `${count}. [${category}] ${unit}` : `${count}. ${unit}`;
+
+                    let opt = document.createElement('option');
+                    opt.value = optVal;
+                    opt.textContent = optText;
+                    unitSelect.appendChild(opt);
+
+                    activeCategoryMap[optVal] = category;
+                    unitIndexMap[optVal] = count;
+                    count++;
+                }
+            });
+        });
+
+        if (!skipLoad) {
+            loadFormulaContent();
+        }
+    }
+
+    function loadFormulaContent(source = "dropdown") {
+        const selectedLevel = document.getElementById('levelSelect').value;
+        const catSelect = document.getElementById('categorySelect').value;
+        const unitVal = document.getElementById('unitSelect').value;
+
+        if (!unitVal) {
+            showEmptyState("単元を選択すると、公式・問題・答え・解説が表示されます。");
+            return;
+        }
+
+        let cat = catSelect;
+        let unit = unitVal;
+
+        if (catSelect === "全て") {
+            cat = activeCategoryMap[unitVal];
+            unit = unitVal.split("___")[1];
+        }
+
+        const currentNumber = unitIndexMap[unitVal] || 1;
+
+        if (selectedLevel === "全て" && catSelect === "全て" && formulaData[cat] && formulaData[cat][unit]) {
+            const itemLevel = formulaData[cat][unit].level || "";
+            document.getElementById('formulaTitle').textContent = `【公式】 No.${currentNumber} ${itemLevel}`;
+        } else {
+            document.getElementById('formulaTitle').textContent = `【公式】 No.${currentNumber}`;
+        }
+
+        if (formulaData[cat] && formulaData[cat][unit]) {
+            showLearningState();
+            currentData = formulaData[cat][unit];
+            currentData.actualCategory = cat;
+            currentData.actualUnit = unit;
+
+            document.getElementById('displayFormula').innerHTML = currentData.formula;
+
+            let generated = null;
+            let prob = "";
+            let expl = "";
+            if (typeof currentData.generateRandom === "function") {
+                generated = currentData.generateRandom();
+                prob = generated.problem;
+                expl = generated.explanation;
+            } else {
+                prob = currentData.problem;
+                expl = currentData.explanation;
+            }
+
+            document.getElementById('displayProblem').innerHTML = prob;
+            document.getElementById('displayAnswer').innerHTML = buildAnswerAndCheckHtml(currentData, generated, expl);
+            document.getElementById('displayExplanation').innerHTML = expl;
+
+            currentData.activeProblem = prob;
+            currentData.activeAnswer = (generated && generated.answer) ? generated.answer : extractAnswer(expl);
+            currentData.activeExplanation = expl;
+            currentData.activePattern = (generated && typeof generated.pattern !== "undefined") ? generated.pattern : "";
+
+            trackEvent("view_unit", getUnitAnalyticsParams(unit, currentData, {
+                category: cat,
+                source: source,
+                pattern: currentData.activePattern
+            }));
+
+            renderMath('learningArea');
+        } else {
+            showEmptyState("（データ準備中）");
+        }
+        document.getElementById('answerBox').classList.add('hidden');
+        document.getElementById('explanationBox').classList.add('hidden');
+    }
+
+    function refreshProblem() {
+        if (currentData && typeof currentData.generateRandom === "function") {
+            let generated = currentData.generateRandom();
+            currentData.activeProblem = generated.problem;
+            currentData.activeAnswer = generated.answer || extractAnswer(generated.explanation);
+            currentData.activeExplanation = generated.explanation;
+            currentData.activePattern = (typeof generated.pattern !== "undefined") ? generated.pattern : "";
+
+            document.getElementById('displayProblem').innerHTML = generated.problem;
+            document.getElementById('displayAnswer').innerHTML = buildAnswerAndCheckHtml(
+                currentData,
+                generated,
+                generated.explanation
+            );
+            document.getElementById('displayExplanation').innerHTML = generated.explanation;
+
+            document.getElementById('answerBox').classList.add('hidden');
+            document.getElementById('explanationBox').classList.add('hidden');
+
+            trackEvent("refresh_problem", getUnitAnalyticsParams(currentData.actualUnit || "", currentData, {
+                category: currentData.actualCategory || "",
+                pattern: currentData.activePattern
+            }));
+
+            renderMath('learningArea');
+        } else {
+            alert("この単元のランダム生成はまだ準備されていません。");
+        }
+    }
+
+    function toggleAnswer() {
+        const box = document.getElementById('answerBox');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+            renderMath('answerBox');
+            if (currentData) {
+                trackEvent("view_answer", getUnitAnalyticsParams(currentData.actualUnit || "", currentData, {
+                    mode: "learning",
+                    category: currentData.actualCategory || "",
+                    pattern: currentData.activePattern
+                }));
+            }
+        }
+    }
+
+    function toggleExplanation() {
+        const box = document.getElementById('explanationBox');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+            renderMath('explanationBox');
+            if (currentData) {
+                trackEvent("view_explanation", getUnitAnalyticsParams(currentData.actualUnit || "", currentData, {
+                    mode: "learning",
+                    category: currentData.actualCategory || "",
+                    pattern: currentData.activePattern
+                }));
+            }
+        }
+    }
+
+    function renderExerciseProblem(targetCategory, randomSubKey, targetItem, source = "random_next") {
+        let gen = null;
+        let prob = "";
+        let expl = "";
+
+        if (typeof targetItem.generateRandom === "function") {
+            gen = targetItem.generateRandom();
+            prob = gen.problem;
+            expl = gen.explanation;
+        } else {
+            prob = targetItem.problem;
+            expl = targetItem.explanation;
+        }
+
+        const patternVal = (gen && typeof gen.pattern !== "undefined") ? gen.pattern : "";
+
+        currentExData = {
+            category: targetCategory,
+            unit: randomSubKey,
+            level: targetItem.level || "",
+            pattern: patternVal,
+            formula: targetItem.formula || "",
+            problem: prob,
+            answer: (gen && gen.answer) ? gen.answer : extractAnswer(expl),
+            explanation: expl,
+            unitData: targetItem,
+            generated: gen
+        };
+
+        document.getElementById('exUnitName').textContent = `${targetCategory} / ${randomSubKey}`;
+        document.getElementById('exLevelName').textContent = currentExData.level;
+        document.getElementById('exProblem').innerHTML = currentExData.problem;
+
+        syncDoneCheckbox();
+
+        const formulaRes = document.getElementById('exFormulaResult');
+        formulaRes.innerHTML = "【公式】<br>" + currentExData.formula;
+        formulaRes.classList.add('hidden');
+
+        const ansRes = document.getElementById('exAnswerResult');
+        ansRes.innerHTML = "<h4>【答え】</h4>" + buildAnswerAndCheckHtml(
+            currentExData.unitData,
+            { ...(currentExData.generated || {}), answer: currentExData.answer },
+            currentExData.explanation
+        );
+        ansRes.classList.add('hidden');
+
+        const explRes = document.getElementById('exExplanationResult');
+        explRes.innerHTML = "【解説】<br>" + currentExData.explanation;
+        explRes.classList.add('hidden');
+
+        trackEvent("exercise_view_unit", getUnitAnalyticsParams(randomSubKey, targetItem, {
+            category: targetCategory,
+            level: currentExData.level,
+            source: source,
+            pattern: patternVal
+        }));
+
+        renderMath('exercisePopup');
+    }
+
+    function refreshSameUnitExercise() {
+        if (!currentExData || !currentExData.category || !currentExData.unit) {
+            nextExercise();
+            return;
+        }
+        const cat = currentExData.category;
+        const unit = currentExData.unit;
+        const targetItem = (formulaData[cat] && formulaData[cat][unit])
+            ? formulaData[cat][unit]
+            : currentExData.unitData;
+
+        if (!targetItem) {
+            nextExercise();
+            return;
+        }
+        renderExerciseProblem(cat, unit, targetItem, "refresh_same_unit");
+    }
+
+    function startExercise() {
+        document.getElementById('overlay').style.display = 'block';
+        document.getElementById('exercisePopup').style.display = 'block';
+        trackEvent("start_exercise");
+        nextExercise();
+    }
+
+    function closeExercise() {
+        document.getElementById('overlay').style.display = 'none';
+        document.getElementById('exercisePopup').style.display = 'none';
+    }
+
+    function nextExercise() {
+        if (typeof formulaData === "undefined") return;
+        const selectedLevel = document.getElementById('exLevelSelect').value;
+        let selectedCategory = document.getElementById('exCategorySelect').value;
+
+        let targetCategories = [];
+        if (!selectedCategory || selectedCategory === "全て") {
+            targetCategories = Object.keys(formulaData);
+        } else {
+            targetCategories = [selectedCategory];
+        }
+
+        let matchedUnits = [];
+        targetCategories.forEach(cat => {
+            if (formulaData[cat]) {
+                Object.keys(formulaData[cat]).forEach(unit => {
+                    const levelStr = formulaData[cat][unit].level || "";
+                    const matchesLevel = (selectedLevel === "全て") || levelStr.includes(selectedLevel);
+
+                    if (matchesLevel) {
+                        matchedUnits.push({ category: cat, unit: unit });
+                    }
+                });
+            }
+        });
+
+        if (matchedUnits.length === 0) {
+            alert("条件に一致する問題がありません。条件を変更してください。");
+            return;
+        }
+
+        const remainingUnits = matchedUnits.filter(
+            pair => !completedUnitKeys.has(getUnitKey(pair.category, pair.unit))
+        );
+
+        if (remainingUnits.length === 0) {
+            const shouldReset = confirm("この条件の問題はすべて「できた」になっています。「できた」記録をリセットして最初から出題しますか？");
+            if (shouldReset) {
+                completedUnitKeys.clear();
+                nextExercise();
+            }
+            return;
+        }
+
+        const selectedPair = remainingUnits[Math.floor(Math.random() * remainingUnits.length)];
+        const targetCategory = selectedPair.category;
+        const randomSubKey = selectedPair.unit;
+        const targetItem = formulaData[targetCategory][randomSubKey];
+
+        renderExerciseProblem(targetCategory, randomSubKey, targetItem, "random_next");
+    }
+
+    function togglePopupFormula() {
+        const formulaRes = document.getElementById('exFormulaResult');
+        formulaRes.classList.toggle('hidden');
+        if (!formulaRes.classList.contains('hidden')) {
+            renderMath('exFormulaResult');
+            if (currentExData) {
+                trackEvent("view_formula", getUnitAnalyticsParams(currentExData.unit || "", currentExData, {
+                    mode: "exercise",
+                    category: currentExData.category || "",
+                    pattern: currentExData.pattern
+                }));
+            }
+        }
+    }
+
+    function togglePopupAnswer() {
+        const ansRes = document.getElementById('exAnswerResult');
+        ansRes.classList.toggle('hidden');
+        if (!ansRes.classList.contains('hidden')) {
+            renderMath('exAnswerResult');
+            if (currentExData) {
+                trackEvent("view_answer", getUnitAnalyticsParams(currentExData.unit || "", currentExData, {
+                    mode: "exercise",
+                    category: currentExData.category || "",
+                    pattern: currentExData.pattern
+                }));
+            }
+        }
+    }
+
+    function togglePopupExplanation() {
+        const explRes = document.getElementById('exExplanationResult');
+        explRes.classList.toggle('hidden');
+        if (!explRes.classList.contains('hidden')) {
+            renderMath('exExplanationResult');
+            if (currentExData) {
+                trackEvent("view_explanation", getUnitAnalyticsParams(currentExData.unit || "", currentExData, {
+                    mode: "exercise",
+                    category: currentExData.category || "",
+                    pattern: currentExData.pattern
+                }));
+            }
+        }
+    }
+
+    window.onload = function () {
+        applyTheme(currentThemeMode);
+        updateUnits();
+        applyQueryParams();
+    };
+</script>
+
+</body>
+</html>Z
