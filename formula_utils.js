@@ -212,3 +212,48 @@ window.createFigureRotator = function(options = {}) {
 
     return { deg, rotatePoint, rotatePoints, getViewBox };
 };
+
+/**
+ * 単元・カテゴリ・レベル・パターン情報を整えて GA4 パラメータを生成する共通ヘルパー
+ * @param {string} unitName - 単元名
+ * @param {Object} [unitData={}] - 単元データ（category, level など）
+ * @param {Object} [extra={}] - 追加パラメータ（pattern, source, mode など）
+ */
+window.buildUnitAnalyticsParams = function(unitName, unitData = {}, extra = {}) {
+    const resolvedUnit = unitName || extra.unit_name || extra.unit || "";
+    const resolvedCategory = extra.category || (unitData && (unitData.actualCategory || unitData.category)) || "";
+    const resolvedLevel = extra.level || (unitData && unitData.level) || "";
+
+    const params = {
+        ...extra,
+        category: resolvedCategory,
+        unit: resolvedUnit,
+        unit_name: resolvedUnit,
+        level: resolvedLevel
+    };
+
+    if (params.pattern === "" || params.pattern === undefined || params.pattern === null) {
+        delete params.pattern;
+    }
+
+    return params;
+};
+
+/**
+ * GA4 イベントを安全に送信する共通ヘルパー
+ * @param {string} eventName - イベント名
+ * @param {Object} [params={}] - イベントパラメータ
+ */
+window.trackMathEvent = function(eventName, params = {}) {
+    try {
+        if (typeof window.gtag === "function") {
+            const normalized = { ...params };
+            if (normalized.unit && !normalized.unit_name) {
+                normalized.unit_name = normalized.unit;
+            } else if (normalized.unit_name && !normalized.unit) {
+                normalized.unit = normalized.unit_name;
+            }
+            window.gtag("event", eventName, normalized);
+        }
+    } catch (e) {}
+};
