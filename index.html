@@ -225,6 +225,36 @@
             color-scheme: light;
         }
 
+        /* 「円の折り返し」SVG 切替スタイル */
+        .fold-box[data-fold-state="before"] .fold-layer-after,
+        .fold-box[data-fold-state="before"] .fold-cap-after {
+            display: none;
+            visibility: hidden;
+            opacity: 0;
+        }
+        .fold-box[data-fold-state="after"] .fold-layer-before,
+        .fold-box[data-fold-state="after"] .fold-cap-before {
+            display: none;
+            visibility: hidden;
+            opacity: 0;
+        }
+        .fold-box[data-fold-state="before"] .fold-btn-before {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .fold-box[data-fold-state="before"] .fold-btn-after {
+            background: #ffffff;
+            color: #059669;
+        }
+        .fold-box[data-fold-state="after"] .fold-btn-before {
+            background: #ffffff;
+            color: #2563eb;
+        }
+        .fold-box[data-fold-state="after"] .fold-btn-after {
+            background: #059669;
+            color: #ffffff;
+        }
+
         .empty-notice {
             background: var(--empty-bg);
             border: 1px dashed var(--border-color);
@@ -557,6 +587,25 @@
 <script src="formulas/other.js"></script>
 
 <script>
+    /**
+     * 「円の折り返し」SVG 切替バインド（イベント委譲・重複登録防止）
+     */
+    (function initFoldCircleToggle() {
+        if (window.__foldBoxBound) return;
+        window.__foldBoxBound = true;
+
+        document.addEventListener("click", function (e) {
+            const target = e.target && e.target.closest ? e.target.closest("[data-fold-target]") : null;
+            if (!target) return;
+            const box = target.closest(".fold-box");
+            if (!box) return;
+            const nextState = target.getAttribute("data-fold-target");
+            if (nextState === "before" || nextState === "after") {
+                box.setAttribute("data-fold-state", nextState);
+            }
+        });
+    })();
+
     /**
      * Google Analytics（GA4）安全送信ヘルパー
      * formula_utils.js の trackMathEvent / buildUnitAnalyticsParams と挙動を統一する
@@ -1263,4 +1312,4 @@
 </script>
 
 </body>
-</html>Z
+</html>
