@@ -84,6 +84,9 @@
 
             --input-bg: #ffffff;
             --input-text: #0f172a;
+
+            --badge-bg: #dc2626;
+            --badge-text: #ffffff;
         }
 
         :root[data-theme="dark"] {
@@ -117,6 +120,9 @@
 
             --input-bg: #1e293b;
             --input-text: #f8fafc;
+
+            --badge-bg: #ef4444;
+            --badge-text: #ffffff;
         }
 
         body {
@@ -155,7 +161,6 @@
             margin: 20px 0;
         }
 
-        /* トップヘッダー（タイトル ＋ テーマ選択 ＋ 共有QRボタン） */
         .top-header {
             display: flex;
             justify-content: space-between;
@@ -173,6 +178,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            flex-wrap: wrap;
         }
         .theme-select {
             width: auto;
@@ -187,6 +193,7 @@
             cursor: pointer;
         }
         .qr-btn {
+            position: relative;
             width: auto;
             margin: 0;
             padding: 7px 12px;
@@ -205,8 +212,72 @@
         .qr-btn:hover {
             background: var(--btn-sub-hover);
         }
+        .unread-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 1;
+            box-sizing: border-box;
+        }
 
-        /* 枠からはみ出さないよう word-break と overflow-x を設定 */
+        .changelog-release {
+            border: 1px solid var(--border-subtle);
+            background: var(--card-bg);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .changelog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .changelog-version {
+            font-weight: bold;
+            color: var(--text-strong);
+            font-size: 15px;
+        }
+        .changelog-date {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .changelog-summary {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+        .changelog-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13px;
+        }
+        .changelog-list li {
+            margin-bottom: 4px;
+        }
+        .changelog-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+        .tag-add { background: #dcfce7; color: #166534; }
+        .tag-improve { background: #dbeafe; color: #1d4ed8; }
+        .tag-fix { background: #fef3c7; color: #92400e; }
+
         .card {
             background: var(--card-bg);
             padding: 15px;
@@ -220,7 +291,6 @@
             color: var(--text-strong);
         }
 
-        /* 図はダークモードでも色を変えない */
         svg {
             color-scheme: light;
         }
@@ -228,31 +298,91 @@
         /* 「円の折り返し」SVG 切替スタイル */
         .fold-box[data-fold-state="before"] .fold-layer-after,
         .fold-box[data-fold-state="before"] .fold-cap-after {
-            display: none;
-            visibility: hidden;
-            opacity: 0;
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
         }
         .fold-box[data-fold-state="after"] .fold-layer-before,
         .fold-box[data-fold-state="after"] .fold-cap-before {
-            display: none;
-            visibility: hidden;
-            opacity: 0;
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
         }
         .fold-box[data-fold-state="before"] .fold-btn-before {
-            background: #2563eb;
-            color: #ffffff;
+            background: #2563eb !important;
+            color: #ffffff !important;
         }
         .fold-box[data-fold-state="before"] .fold-btn-after {
-            background: #ffffff;
-            color: #059669;
+            background: #ffffff !important;
+            color: #059669 !important;
         }
         .fold-box[data-fold-state="after"] .fold-btn-before {
-            background: #ffffff;
-            color: #2563eb;
+            background: #ffffff !important;
+            color: #2563eb !important;
         }
         .fold-box[data-fold-state="after"] .fold-btn-after {
-            background: #059669;
-            color: #ffffff;
+            background: #059669 !important;
+            color: #ffffff !important;
+        }
+
+        /* 「円と直径と線対称」SVG 切替スタイル */
+        .sym-box[data-sym-state="before"] .sym-layer-after,
+        .sym-box[data-sym-state="before"] .sym-cap-after {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+        .sym-box[data-sym-state="after"] .sym-layer-before,
+        .sym-box[data-sym-state="after"] .sym-cap-before {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+        .sym-box[data-sym-state="before"] .sym-btn-before {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+        .sym-box[data-sym-state="before"] .sym-btn-after {
+            background: #ffffff !important;
+            color: #059669 !important;
+        }
+        .sym-box[data-sym-state="after"] .sym-btn-before {
+            background: #ffffff !important;
+            color: #2563eb !important;
+        }
+        .sym-box[data-sym-state="after"] .sym-btn-after {
+            background: #059669 !important;
+            color: #ffffff !important;
+        }
+
+        /* 「直径と接線→角の二等分線」独立図形の切替スタイル */
+        .bisector-box[data-bis-state="before"] .bis-layer-after,
+        .bisector-box[data-bis-state="before"] .bis-cap-after {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+        .bisector-box[data-bis-state="after"] .bis-layer-before,
+        .bisector-box[data-bis-state="after"] .bis-cap-before {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+        .bisector-box[data-bis-state="before"] .bis-btn-before {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+        .bisector-box[data-bis-state="before"] .bis-btn-after {
+            background: #ffffff !important;
+            color: #7c3aed !important;
+        }
+        .bisector-box[data-bis-state="after"] .bis-btn-before {
+            background: #ffffff !important;
+            color: #2563eb !important;
+        }
+        .bisector-box[data-bis-state="after"] .bis-btn-after {
+            background: #7c3aed !important;
+            color: #ffffff !important;
         }
 
         .empty-notice {
@@ -286,7 +416,6 @@
             color: var(--check-text);
         }
 
-        /* 演習モード「できた」チェックエリア */
         .done-bar {
             display: flex;
             justify-content: space-between;
@@ -330,7 +459,6 @@
             background: var(--btn-sub-hover);
         }
 
-        /* QR描画エリア（QRコードは読み取りやすさ優先で白背景固定） */
         .qr-box {
             background: #ffffff;
             padding: 12px;
@@ -383,7 +511,6 @@
             margin-bottom: 10px;
         }
 
-        /* フッター・プライバシー表記 */
         .app-footer {
             margin-top: 24px;
             padding-top: 14px;
@@ -400,7 +527,6 @@
 <body>
 
 <div class="container">
-    <!-- トップヘッダー：左にタイトル、右上にテーマ選択 ＋ 共有QRボタン -->
     <div class="top-header">
         <h1>数学公式アプリ</h1>
         <div class="header-actions">
@@ -409,6 +535,10 @@
                 <option value="light">ライト</option>
                 <option value="dark">ダーク</option>
             </select>
+            <button type="button" class="qr-btn" onclick="openChangelogModal()" title="更新履歴を表示">
+                更新履歴
+                <span id="changelogBadge" class="unread-badge hidden">NEW</span>
+            </button>
             <button type="button" class="qr-btn" onclick="openQrModal()" title="共有用QRコードを表示">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="7" height="7" rx="1"/>
@@ -421,11 +551,9 @@
         </div>
     </div>
 
-    <!-- トップ画面：問題演習ボタン -->
     <button type="button" onclick="startExercise()" style="background-color: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer;">問題演習モードへ</button>
     <hr>
 
-    <!-- ① プルダウン選択エリア -->
     <h3>公式・学習モード</h3>
     <label for="levelSelect">レベル：</label>
     <select id="levelSelect" onchange="updateUnits()">
@@ -447,53 +575,50 @@
     </select>
 
     <label for="unitSelect">単元：</label>
-    <select id="unitSelect" onchange="loadFormulaContent()">
-        <!-- JSで動的に書き換え -->
-    </select>
+    <select id="unitSelect" onchange="loadFormulaContent()"></select>
 
-    <!-- 単元未選択時の案内（初期表示） -->
     <div id="emptyStateArea" class="empty-notice">
         単元を選択すると、公式・問題・答え・解説が表示されます。
     </div>
 
-    <!-- ② 公式・問題表示エリア -->
     <div id="learningArea" class="hidden">
         <div class="card">
             <h4 id="formulaTitle">【公式】</h4>
             <div id="displayFormula">-</div>
         </div>
 
-        <!-- 1. 問題 -->
         <div class="card">
             <h4>【問題】</h4>
             <div id="displayProblem">-</div>
         </div>
 
-        <!-- 2. 答えボタンとボックス -->
         <button type="button" onclick="toggleAnswer()" style="background-color: #f59e0b; color: white; border: none; border-radius: 5px; cursor: pointer;">答えを見る</button>
         <div id="answerBox" class="card hidden">
             <h4>【答え】</h4>
             <div id="displayAnswer">-</div>
         </div>
 
-        <!-- 3. 解説ボタンとボックス -->
         <button type="button" onclick="toggleExplanation()" style="background-color: #10b981; color: white; border: none; border-radius: 5px; cursor: pointer;">解説を見る</button>
         <div id="explanationBox" class="card hidden">
             <h4>【解説】</h4>
             <div id="displayExplanation">-</div>
         </div>
 
-        <!-- 4. 問題の更新ボタン -->
         <button type="button" onclick="refreshProblem()" style="background-color: #0284c7; color: white; border: none; border-radius: 5px; cursor: pointer;">問題の更新（別パターン生成）</button>
     </div>
 
-    <!-- フッター：プライバシー表記 -->
     <footer class="app-footer">
         <p><strong>プライバシーについて：</strong>本アプリでは学習状況や利用傾向の把握・改善のため、Google Analytics（GA4）を使用してアクセス情報や操作イベントを計測しています。氏名・メールアドレスなど個人を直接特定する情報は収集しません。</p>
     </footer>
 </div>
 
-<!-- 共有用QRコードモーダル -->
+<div class="overlay" id="changelogOverlay" onclick="closeChangelogModal()"></div>
+<div class="popup" id="changelogPopup">
+    <h3 style="margin-top: 0;">更新履歴</h3>
+    <div id="changelogListContainer"></div>
+    <button type="button" onclick="closeChangelogModal()" style="margin-top: 8px; cursor: pointer; background: var(--btn-sub-bg); color: var(--btn-sub-text); border: 1px solid var(--border-color); border-radius: 4px; padding: 10px;">閉じる</button>
+</div>
+
 <div class="overlay" id="qrOverlay" onclick="closeQrModal()"></div>
 <div class="popup" id="qrPopup" style="max-width: 320px; text-align: center;">
     <h3 style="margin-top: 0;">共有用QRコード</h3>
@@ -505,12 +630,10 @@
     <button type="button" onclick="closeQrModal()" style="margin-top: 6px; cursor: pointer; background: var(--btn-sub-bg); color: var(--btn-sub-text); border: 1px solid var(--border-color); border-radius: 4px; padding: 10px;">閉じる</button>
 </div>
 
-<!-- ③ 問題演習モード用ポップアップ -->
 <div class="overlay" id="overlay" onclick="closeExercise()"></div>
 <div class="popup" id="exercisePopup">
     <h2 style="margin-top: 0;">ランダム問題演習</h2>
 
-    <!-- レベル・カテゴリ選択フィルター -->
     <div class="filter-group">
         <label style="font-size: 14px; font-weight: bold;">【出題条件の絞り込み】</label>
         <div style="display: flex; gap: 10px;">
@@ -541,12 +664,10 @@
 
     <p><strong>単元:</strong> <span id="exUnitName">-</span> (レベル: <span id="exLevelName">-</span>)</p>
 
-    <!-- 1. 問題 -->
     <div class="card">
         <div id="exProblem">-</div>
     </div>
 
-    <!-- 「できた」チェックバー -->
     <div class="done-bar">
         <label class="done-label">
             <input type="checkbox" id="exDoneCheckbox" onchange="toggleCurrentDone()">
@@ -555,30 +676,22 @@
         <button type="button" class="reset-done-btn" onclick="resetCompletedUnits()" title="できた記録をすべて解除">記録リセット</button>
     </div>
 
-    <!-- 公式確認ボタンと切り替え用領域 -->
     <button type="button" onclick="togglePopupFormula()" style="background-color: #64748b; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 5px;">公式を確認</button>
     <div id="exFormulaResult" class="hidden card" style="font-weight: bold; margin-top: 5px;"></div>
 
-    <!-- 2. 答えボタンと切り替え用領域 -->
     <button type="button" onclick="togglePopupAnswer()" style="background-color: #f59e0b; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 5px;">答えを見る</button>
     <div id="exAnswerResult" class="hidden card" style="margin-top: 5px;"></div>
 
-    <!-- 3. 解説ボタンと切り替え用領域 -->
     <button type="button" onclick="togglePopupExplanation()" style="background-color: #10b981; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 5px;">解説を見る</button>
     <div id="exExplanationResult" class="hidden card" style="margin-top: 5px;"></div>
 
-    <!-- 解説ボタンの直下：同じ公式で問題を更新 -->
     <button type="button" onclick="refreshSameUnitExercise()" style="background-color: #0284c7; color: white; border: none; border-radius: 4px; margin-top: 10px; cursor: pointer;">同じ公式で問題を更新</button>
-
-    <!-- 次の問題へボタン -->
     <button type="button" onclick="nextExercise()" style="background-color: #2563eb; color: white; border: none; border-radius: 4px; margin-top: 5px; cursor: pointer;">次の問題へ</button>
     <button type="button" onclick="closeExercise()" style="margin-top: 5px; cursor: pointer; background: var(--btn-sub-bg); color: var(--btn-sub-text); border: 1px solid var(--border-color); border-radius: 4px; padding: 10px;">閉じる</button>
 </div>
 
-<!-- 共通ヘルパーを formulas フォルダ内の全ファイルより先に読み込む -->
+<script src="./changelog.js"></script>
 <script src="./formula_utils.js"></script>
-
-<!-- 分割された公式データの読み込み（6カテゴリ対応） -->
 <script src="formulas/algebra.js"></script>
 <script src="formulas/function.js"></script>
 <script src="formulas/line_figure.js"></script>
@@ -588,28 +701,44 @@
 
 <script>
     /**
-     * 「円の折り返し」SVG 切替バインド（イベント委譲・重複登録防止）
+     * SVG 切替バインド（円の折り返し / 円と直径と線対称 / 角の二等分線）
      */
-    (function initFoldCircleToggle() {
-        if (window.__foldBoxBound) return;
-        window.__foldBoxBound = true;
+    (function initDiagramToggles() {
+        if (window.__diagramTogglesBound) return;
+        window.__diagramTogglesBound = true;
 
         document.addEventListener("click", function (e) {
-            const target = e.target && e.target.closest ? e.target.closest("[data-fold-target]") : null;
+            const target = e.target && e.target.closest ? e.target.closest("[data-fold-target], [data-sym-target], [data-bis-target]") : null;
             if (!target) return;
-            const box = target.closest(".fold-box");
-            if (!box) return;
-            const nextState = target.getAttribute("data-fold-target");
-            if (nextState === "before" || nextState === "after") {
-                box.setAttribute("data-fold-state", nextState);
+
+            if (target.hasAttribute("data-fold-target")) {
+                const box = target.closest(".fold-box");
+                const nextState = target.getAttribute("data-fold-target");
+                if (box && (nextState === "before" || nextState === "after")) {
+                    box.setAttribute("data-fold-state", nextState);
+                }
+                return;
             }
-        });
+
+            if (target.hasAttribute("data-sym-target")) {
+                const box = target.closest(".sym-box");
+                const nextState = target.getAttribute("data-sym-target");
+                if (box && (nextState === "before" || nextState === "after")) {
+                    box.setAttribute("data-sym-state", nextState);
+                }
+                return;
+            }
+
+            if (target.hasAttribute("data-bis-target")) {
+                const box = target.closest(".bisector-box");
+                const nextState = target.getAttribute("data-bis-target");
+                if (box && (nextState === "before" || nextState === "after")) {
+                    box.setAttribute("data-bis-state", nextState);
+                }
+            }
+        }, true);
     })();
 
-    /**
-     * Google Analytics（GA4）安全送信ヘルパー
-     * formula_utils.js の trackMathEvent / buildUnitAnalyticsParams と挙動を統一する
-     */
     function trackEvent(eventName, params = {}) {
         if (typeof window.trackMathEvent === "function") {
             window.trackMathEvent(eventName, params);
@@ -643,6 +772,99 @@
             delete params.pattern;
         }
         return params;
+    }
+
+    /* 更新履歴（changelog.js 連携 + 未読バッジ） */
+    const CHANGELOG_SEEN_KEY = "math_app_last_seen_changelog";
+
+    function getChangelogList() {
+        return Array.isArray(window.CHANGELOG) ? window.CHANGELOG : [];
+    }
+
+    function getLatestChangelogVersion() {
+        const list = getChangelogList();
+        return (list[0] && list[0].version) ? String(list[0].version) : "";
+    }
+
+    function getUnreadChangelogCount() {
+        const list = getChangelogList();
+        if (list.length === 0) return 0;
+        let lastSeen = "";
+        try {
+            lastSeen = localStorage.getItem(CHANGELOG_SEEN_KEY) || "";
+        } catch (e) {}
+        if (!lastSeen) return list.length;
+        const idx = list.findIndex(item => String(item.version) === lastSeen);
+        return idx === -1 ? list.length : idx;
+    }
+
+    function updateChangelogBadge() {
+        const badge = document.getElementById("changelogBadge");
+        if (!badge) return;
+        const unread = getUnreadChangelogCount();
+        if (unread > 0) {
+            badge.textContent = unread > 9 ? "9+" : String(unread);
+            badge.classList.remove("hidden");
+        } else {
+            badge.classList.add("hidden");
+        }
+    }
+
+    function renderChangelogList() {
+        const container = document.getElementById("changelogListContainer");
+        if (!container) return;
+        const list = getChangelogList();
+
+        if (list.length === 0) {
+            container.innerHTML = `<div class="empty-notice" style="margin-top:0;">更新履歴データ（changelog.js）はまだ登録されていません。</div>`;
+            return;
+        }
+
+        const labelMap = {
+            add: { text: "追加", cls: "tag-add" },
+            improve: { text: "改善", cls: "tag-improve" },
+            fix: { text: "修正", cls: "tag-fix" }
+        };
+
+        container.innerHTML = list.map(release => {
+            const entries = Array.isArray(release.entries) ? release.entries : [];
+            const itemsHtml = entries.map(entry => {
+                const meta = labelMap[entry.type] || { text: "更新", cls: "tag-improve" };
+                const targetText = entry.target ? `<strong>[${entry.target}]</strong> ` : "";
+                return `<li><span class="changelog-tag ${meta.cls}">${meta.text}</span>${targetText}${entry.text || ""}</li>`;
+            }).join("");
+
+            return `
+                <div class="changelog-release">
+                    <div class="changelog-header">
+                        <span class="changelog-version">v${release.version || ""}</span>
+                        <span class="changelog-date">${release.date || ""}</span>
+                    </div>
+                    ${release.summary ? `<div class="changelog-summary">${release.summary}</div>` : ""}
+                    ${itemsHtml ? `<ul class="changelog-list">${itemsHtml}</ul>` : ""}
+                </div>
+            `;
+        }).join("");
+    }
+
+    function openChangelogModal() {
+        renderChangelogList();
+        document.getElementById("changelogOverlay").style.display = "block";
+        document.getElementById("changelogPopup").style.display = "block";
+
+        const latest = getLatestChangelogVersion();
+        if (latest) {
+            try {
+                localStorage.setItem(CHANGELOG_SEEN_KEY, latest);
+            } catch (e) {}
+        }
+        updateChangelogBadge();
+        trackEvent("open_changelog", { latest_version: latest });
+    }
+
+    function closeChangelogModal() {
+        document.getElementById("changelogOverlay").style.display = "none";
+        document.getElementById("changelogPopup").style.display = "none";
     }
 
     const THEME_STORAGE_KEY = "math_app_theme_mode";
@@ -686,10 +908,6 @@
         }
     }
 
-    /**
-     * 分割された window.FORMULAS（フラット形式）、window.MathProblems（カテゴリ別形式）、
-     * および既存の window.formulaData をアプリ内で使う formulaData[category][unit] 形式へ統合する。
-     */
     const formulaData = (() => {
         const merged = (typeof window.formulaData === "object" && window.formulaData !== null)
             ? { ...window.formulaData }
@@ -1306,6 +1524,7 @@
 
     window.onload = function () {
         applyTheme(currentThemeMode);
+        updateChangelogBadge();
         updateUnits();
         applyQueryParams();
     };
