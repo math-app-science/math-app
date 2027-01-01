@@ -1,6 +1,32 @@
 window.CHANGELOG = [
   {
     date: "2027-01-01",
+    version: "1.9.0",
+    unit: "円錐",
+    category: "立体図形",
+    level: "基礎",
+    summary: "円錐の体積・側面積・表面積の公式と3パターンのランダム出題（formulas/space.js）を追加",
+    changes: [
+      "公式・展開図SVG（弧と底面円の接点調整、ラベルの白縁・配置改善）および selfCheck を追加",
+      "generateRandom（3パターン：三平方の定理で高さを求める体積計算、表面積、展開図の中心角、_lastPattern による連続重複防止、GA4計測 cone_random_generated）を実装",
+      "体積問題の解説に h = √(l² - r²) の算出ステップを明記"
+    ]
+  },
+  {
+    date: "2027-01-01",
+    version: "1.8.0",
+    unit: "立体の対角線",
+    category: "立体図形",
+    level: "基礎",
+    summary: "直方体・立方体の対角線公式と4パターンのランダム出題（formulas/space.js）を追加",
+    changes: [
+      "公式・SVG図（直方体・立方体）および selfCheck を追加",
+      "generateRandom（4パターン：対角線の算出・辺/高さの逆算、_lastPattern による連続重複防止、GA4計測 diagonal_random_generated）を実装",
+      "SVGラベルのルート表記を √ 形式に統一し、対角線の長さを対角線中点付近へ配置"
+    ]
+  },
+  {
+    date: "2027-01-01",
     version: "1.7.1",
     unit: "球の体積と表面積",
     category: "空間図形",
