@@ -578,7 +578,7 @@
           },
           "正四面体": {
             category: "立体図形",
-            level: "公立",
+            level: "公立・難関私立",
             formula: `
               <div style="line-height: 1.75;">
                 <strong>正四面体の高さ・体積・表面積（1辺 $a$）：</strong><br>
