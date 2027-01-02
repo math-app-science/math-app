@@ -1,4 +1,16 @@
-window.CHANGELOG = [ {
+window.CHANGELOG = [
+  {
+    version: "v2.1.0",
+    date: "2027-01-02",
+    summary: "立体図形に「全ての長さが等しい正四角錐」を追加（10パターン・断面図SVG・メネラウス解説対応）立体図形1個あたりの容量がデンジャラス",
+    entries: [
+      { type: "add", target: "立体図形 / 全ての長さが等しい正四角錐", text: "formulas/space.js に高さ（√2/2・a）と ∠AOC＝∠BOD＝90° の公式・導出・△OAC強調SVG・selfCheck を追加" },
+      { type: "add", target: "立体図形 / 全ての長さが等しい正四角錐", text: "generateRandom を全10パターン（高さ・角度・展開表面積・体積・内接球半径・外接球半径・AM・OE:EB・AEMF面積・P:Q体積比）へ実装" },
+      { type: "add", target: "立体図形 / 全ての長さが等しい正四角錐", text: "内接球・外接球の立体図および切断断面図（△OPQ内接円・△OAC外接円・メネラウス定理用△OAC）を追加" },
+      { type: "fix", target: "立体図形 / 全ての長さが等しい正四角錐", text: "P:Q体積比の解説に残っていた ext 表記を修正し、外接球断面図の R 表記を分数SVG表示へ整形" }
+    ]
+  },
+  {
     version: "v2.0.0",
     date: "2027-01-02",
     summary: "正四面体の図解・インタラクティブ切り替え・ランダム出題の拡充（大作になった。娘が折り紙の箱でフラクタル作ってる。どうした。）",
